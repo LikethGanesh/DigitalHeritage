@@ -2475,6 +2475,20 @@ h1, h2, h3, h4, .royal-heading {
   filter: drop-shadow(0 24px 48px rgba(0, 0, 0, 0.65));
 }
 
+.chatbot-glass-window .stage::after {
+  content: "";
+  position: absolute;
+  left: calc(98 * var(--u));
+  top: calc(500 * var(--u));
+  width: calc(1465 * var(--u));
+  height: calc(1312 * var(--u));
+  border-radius: calc(28 * var(--u));
+  background: linear-gradient(135deg, rgba(255, 244, 214, 0.14) 0%, rgba(255, 244, 214, 0.03) 38%, transparent 62%);
+  box-shadow: inset 0 1px 1px rgba(255, 242, 204, 0.25);
+  pointer-events: none;
+  z-index: 3;
+}
+
 .chatbot-glass-window button,
 .chatbot-glass-window input,
 .chatbot-glass-window .log {
@@ -2513,7 +2527,12 @@ h1, h2, h3, h4, .royal-heading {
 }
 
 .chatbot-glass-window .log.live {
-  background: linear-gradient(#563317, #392212);
+  background: linear-gradient(180deg, rgba(86, 51, 23, 0.72), rgba(57, 34, 18, 0.8));
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border-radius: calc(28 * var(--u));
+  border: 1px solid rgba(255, 222, 160, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 235, 190, 0.18), inset 0 0 24px rgba(0, 0, 0, 0.28);
   padding-bottom: calc(40 * var(--u));
 }
 
@@ -2538,21 +2557,24 @@ h1, h2, h3, h4, .royal-heading {
   margin: calc(36 * var(--u)) 0 calc(36 * var(--u)) calc(70 * var(--u));
   padding: calc(40 * var(--u)) calc(64 * var(--u));
   border-radius: calc(48 * var(--u));
-  border: 1px solid #6e3a22;
-  background: #3e1710;
+  border: 1px solid rgba(226, 180, 100, 0.34);
+  background: rgba(62, 23, 16, 0.68);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
   color: #f8e8d2;
   font-size: calc(50 * var(--u));
   line-height: 1.5;
   overflow-wrap: anywhere;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  box-shadow: inset 0 1px 0 rgba(255, 235, 190, 0.16), 0 8px 24px rgba(0, 0, 0, 0.28);
 }
 
 .chatbot-glass-window .chat-bubble.user {
   margin-left: auto;
   margin-right: calc(70 * var(--u));
-  background: #6b451f;
-  border-color: #a9793d;
+  background: rgba(107, 69, 31, 0.72);
+  border-color: rgba(240, 198, 116, 0.45);
   color: #f8e8d2;
+  box-shadow: inset 0 1px 0 rgba(255, 240, 200, 0.22), 0 8px 24px rgba(0, 0, 0, 0.25);
 }
 
 .chatbot-glass-window .bot-bubble-header {

@@ -42,6 +42,8 @@ def sync_once():
         return False
 
     push_res = run_git(["push", "origin", "main"])
+    if push_res.returncode != 0 and "SSL" in (push_res.stderr or ""):
+        push_res = run_git(["-c", "http.sslBackend=schannel", "push", "origin", "main"])
     if push_res.returncode == 0:
         print(f"[{timestamp}] Synced to GitHub -> {commit_msg}", flush=True)
         return True

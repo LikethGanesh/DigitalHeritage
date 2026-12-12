@@ -51,7 +51,7 @@ def _post_json(url, payload, timeout=25):
 
 
 def call_gemini_text(query, api_key, history=None):
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key={api_key}"
     system_instruction = (
         "You are Lipi AI (ಲಿಪಿ ಎಐ), the warm, intelligent Royal Cultural Archivist and AI Guide of Kala Smriti — "
         "a digital heritage sanctuary celebrating Karnataka's 2,000+ years of history, architecture, cuisine, and living arts.\n\n"
@@ -93,21 +93,25 @@ def call_gemini_text(query, api_key, history=None):
 
 
 def call_nano_banana_image(prompt, api_key):
-    # Nano Banana: Gemini 2.5 Flash Image
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent?key={api_key}"
-    payload = {
-        "contents": [{"parts": [{"text": f"{prompt}, authentic Karnataka royal heritage, warm golden hour lighting, detailed architectural photography, no text or watermarks"}]}],
-        "generationConfig": {
-            "responseModalities": ["IMAGE"]
-        }
-    }
-    res = _post_json(url, payload, timeout=30)
-    parts = res.get("candidates", [{}])[0].get("content", {}).get("parts", [])
-    for part in parts:
-        inline = part.get("inlineData") or part.get("inline_data")
-        if inline and inline.get("data"):
-            mime = inline.get("mimeType") or inline.get("mime_type") or "image/png"
-            return f"data:{mime};base64,{inline['data']}"
+    # Nano Banana: try gemini-3.1-flash-image, fallback to gemini-nano-banana-2.1
+    for img_model in ('gemini-3.1-flash-image', 'gemini-nano-banana-2.1'):
+        try:
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{img_model}:generateContent?key={api_key}"
+            payload = {
+                "contents": [{"parts": [{"text": f"{prompt}, authentic Karnataka royal heritage, warm golden hour lighting, detailed architectural photography, no text or watermarks"}]}],
+                "generationConfig": {
+                    "responseModalities": ["IMAGE"]
+                }
+            }
+            res = _post_json(url, payload, timeout=30)
+            parts = res.get("candidates", [{}])[0].get("content", {}).get("parts", [])
+            for part in parts:
+                inline = part.get("inlineData") or part.get("inline_data")
+                if inline and inline.get("data"):
+                    mime = inline.get("mimeType") or inline.get("mime_type") or "image/png"
+                    return f"data:{mime};base64,{inline['data']}"
+        except Exception:
+            continue
     return None
 
 
@@ -145,8 +149,8 @@ class CORSHTTPRequestHandler(http.server.SimpleHTTPRequestHandler):
             self._send_json(200, {
                 'ok': True,
                 'configured': has_key,
-                'text_model': 'gemini-2.5-flash',
-                'image_model': 'gemini-2.5-flash-image (Nano Banana)'
+                'text_model': 'gemini-3.5-flash-lite',
+                'image_model': 'gemini-3.1-flash-image (Nano Banana)'
             })
             return
         super().do_GET()

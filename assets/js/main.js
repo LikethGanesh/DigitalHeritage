@@ -811,7 +811,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const videoTimeDisplay = document.getElementById('videoTimeDisplay');
   const videoSeekSlider = document.getElementById('videoSeekSlider');
   const videoMuteBtn = document.getElementById('videoMuteBtn');
-  const videoFullscreenBtn = document.getElementById('videoFullscreenBtn');
 
   function formatVideoTime(sec) {
     if (!Number.isFinite(sec) || sec < 0) return '0:00';
@@ -823,6 +822,9 @@ document.addEventListener('DOMContentLoaded', () => {
   function syncVideoControlsUI() {
     if (!introVideoEl) return;
     const isPaused = introVideoEl.paused || introVideoEl.ended;
+    if (introCinemaScreen) {
+      introCinemaScreen.classList.toggle('is-playing', !isPaused);
+    }
     if (videoPlayPauseBtn) {
       const playIcon = videoPlayPauseBtn.querySelector('.ctrl-icon-play');
       const pauseIcon = videoPlayPauseBtn.querySelector('.ctrl-icon-pause');
@@ -874,13 +876,19 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
 
-    if (videoFullscreenBtn && introCinemaScreen) {
-      videoFullscreenBtn.addEventListener('click', () => {
-        if (document.fullscreenElement) {
-          document.exitFullscreen().catch(() => {});
-        } else if (introCinemaScreen.requestFullscreen) {
-          introCinemaScreen.requestFullscreen().catch(() => {});
-        }
+    if (introCinemaScreen) {
+      let controlsHideTimer = null;
+      const revealTemporarily = () => {
+        introCinemaScreen.classList.add('controls-active');
+        clearTimeout(controlsHideTimer);
+        controlsHideTimer = setTimeout(() => {
+          introCinemaScreen.classList.remove('controls-active');
+        }, 1800);
+      };
+      introCinemaScreen.addEventListener('touchstart', revealTemporarily, { passive: true });
+      introCinemaScreen.addEventListener('mouseleave', () => {
+        clearTimeout(controlsHideTimer);
+        introCinemaScreen.classList.remove('controls-active');
       });
     }
 

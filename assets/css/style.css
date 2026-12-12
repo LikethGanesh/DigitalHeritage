@@ -4022,6 +4022,22 @@ body.is-skeleton-loading .royal-navbar .nav-item-link::after {
   border: 1px solid rgba(217, 169, 89, 0.3);
   box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
   z-index: 4;
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.28s ease, transform 0.28s ease;
+}
+
+.intro-cinema-screen.is-playing .intro-custom-controls {
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+}
+
+.intro-cinema-screen.is-playing:hover .intro-custom-controls,
+.intro-cinema-screen.is-playing.controls-active .intro-custom-controls {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
 }
 
 .intro-ctrl-btn {

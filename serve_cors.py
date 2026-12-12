@@ -17,10 +17,10 @@ mimetypes.add_type('video/mp4', '.mp4')
 mimetypes.add_type('audio/mpeg', '.mp3')
 
 
-def get_gemini_api_key():
-    key = os.environ.get('GEMINI_API_KEY', '').strip()
-    if key:
-        return key
+def _get_env_var(var_name):
+    val = os.environ.get(var_name, '').strip()
+    if val:
+        return val
     env_path = os.path.join(DIRECTORY, '.env')
     if os.path.isfile(env_path):
         try:
@@ -29,13 +29,21 @@ def get_gemini_api_key():
                     line = line.strip()
                     if not line or line.startswith('#'):
                         continue
-                    if line.startswith('GEMINI_API_KEY='):
-                        val = line.split('=', 1)[1].strip().strip('"').strip("'")
-                        if val:
-                            return val
+                    if line.startswith(f'{var_name}='):
+                        v = line.split('=', 1)[1].strip().strip('"').strip("'")
+                        if v:
+                            return v
         except Exception:
             pass
     return ''
+
+
+def get_gemini_api_key():
+    return _get_env_var('GEMINI_API_KEY')
+
+
+def get_hf_token():
+    return _get_env_var('HF_TOKEN')
 
 
 def _post_json(url, payload, timeout=25):
@@ -92,6 +100,32 @@ def call_gemini_text(query, api_key, history=None):
     return json.loads(text)
 
 
+def call_hf_flux_image(prompt, hf_token):
+    if not hf_token:
+        return None
+    import base64
+    url = "https://router.huggingface.co/hf-inference/models/black-forest-labs/FLUX.1-schnell"
+    payload = {"inputs": f"{prompt}, authentic Karnataka royal heritage, warm golden hour lighting, detailed architectural photography"}
+    req = urllib.request.Request(
+        url,
+        data=json.dumps(payload).encode('utf-8'),
+        headers={
+            'Content-Type': 'application/json',
+            'Authorization': f'Bearer {hf_token}'
+        },
+        method='POST'
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=35) as resp:
+            ctype = resp.headers.get('Content-Type', 'image/jpeg').split(';')[0].strip()
+            raw = resp.read()
+            if raw and ctype.startswith('image/'):
+                return f"data:{ctype};base64,{base64.b64encode(raw).decode('ascii')}"
+    except Exception:
+        pass
+    return None
+
+
 def call_nano_banana_image(prompt, api_key):
     # Nano Banana: try gemini-3.1-flash-image, gemini-2.5-flash-image, gemini-nano-banana-2.1
     quota_exceeded = False
@@ -117,6 +151,11 @@ def call_nano_banana_image(prompt, api_key):
             continue
         except Exception:
             continue
+
+    # Free AI fallback: Hugging Face FLUX.1-schnell (if HF_TOKEN is configured)
+    hf_img = call_hf_flux_image(prompt, get_hf_token())
+    if hf_img:
+        return hf_img, False
     return None, quota_exceeded
 
 

@@ -3411,6 +3411,13 @@ body.is-skeleton-loading .royal-navbar .nav-item-link::after {
   z-index: 0;
   overflow: hidden;
   color: rgba(194, 139, 72, 0.28);
+  background:
+    linear-gradient(180deg, rgba(28, 13, 11, 0.35) 0%, rgba(28, 13, 11, 0.2) 50%, rgba(28, 13, 11, 0.45) 100%),
+    url('../images/hampi_ui_background.jpg') center center / cover no-repeat;
+}
+
+.ks-temple-pillar {
+  display: none;
 }
 
 [data-theme="day"] .ks-heritage-backdrop {

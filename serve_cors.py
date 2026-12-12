@@ -77,7 +77,8 @@ def call_gemini_text(query, api_key, history=None):
         "- title: short 2-5 word title\n"
         "- reply: 2-4 clear, engaging sentences using light HTML <strong> tags for key names\n"
         "- needs_image: boolean (true ONLY for visual heritage subjects like monuments, places, food, or crafts; false for greetings or simple identity/chat questions)\n"
-        "- image_prompt: concise visual description for image generation when needs_image is true, else empty string"
+        "- image_prompt: concise visual description for image generation when needs_image is true, else empty string\n"
+        "- image_search_query: concise 2-4 word photo search term for Wikimedia Commons (e.g., 'Chikmagalur coffee plantation', 'Vittala Stone Chariot Hampi', 'Mysore Pak sweet') when needs_image is true, else empty string"
     )
     contents = []
     if isinstance(history, list):
@@ -106,7 +107,7 @@ def call_hf_flux_image(prompt, hf_token):
         return None
     import base64
     url = "https://router.huggingface.co/hf-inference/models/black-forest-labs/FLUX.1-schnell"
-    payload = {"inputs": f"{prompt}, authentic Karnataka royal heritage, warm golden hour lighting, detailed architectural photography"}
+    payload = {"inputs": f"{prompt}, authentic Karnataka heritage, warm golden hour lighting, high detail photography"}
     req = urllib.request.Request(
         url,
         data=json.dumps(payload).encode('utf-8'),
@@ -127,40 +128,83 @@ def call_hf_flux_image(prompt, hf_token):
     return None
 
 
-def fetch_wikimedia_image(topic):
-    if not topic:
+def _search_commons_photo(q, headers):
+    if not q:
         return None
-    headers = {'User-Agent': 'KalaSmriti/1.0 (Karnataka Heritage Archive)'}
     try:
-        # Try direct summary lookup first
-        q = urllib.parse.quote(topic.strip().replace(' ', '_'))
-        req = urllib.request.Request(f'https://en.wikipedia.org/api/rest_v1/page/summary/{q}', headers=headers)
-        with urllib.request.urlopen(req, timeout=8) as r:
-            d = json.loads(r.read().decode('utf-8'))
-            img = (d.get('thumbnail') or {}).get('source') or (d.get('originalimage') or {}).get('source')
-            if img:
-                return img
-    except Exception:
-        pass
-
-    try:
-        # Fallback to Wikipedia search -> summary thumbnail
-        sr = urllib.parse.quote(topic.strip())
-        s_url = f'https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch={sr}&utf8=&format=json'
-        with urllib.request.urlopen(urllib.request.Request(s_url, headers=headers), timeout=8) as r:
-            s_data = json.loads(r.read().decode('utf-8'))
-            hits = (s_data.get('query') or {}).get('search') or []
-            if hits:
-                title = urllib.parse.quote(hits[0]['title'].replace(' ', '_'))
-                with urllib.request.urlopen(urllib.request.Request(f'https://en.wikipedia.org/api/rest_v1/page/summary/{title}', headers=headers), timeout=8) as r2:
-                    d2 = json.loads(r2.read().decode('utf-8'))
-                    return (d2.get('thumbnail') or {}).get('source') or (d2.get('originalimage') or {}).get('source')
+        url = (
+            'https://commons.wikimedia.org/w/api.php?action=query&generator=search'
+            '&gsrnamespace=6&gsrsearch=' + urllib.parse.quote(q.strip()) +
+            '&gsrlimit=8&prop=imageinfo&iiprop=url|mime|size&iiurlwidth=800&format=json'
+        )
+        with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=8) as r:
+            data = json.loads(r.read().decode('utf-8'))
+        pages = (data.get('query') or {}).get('pages') or {}
+        bad_words = ('map', 'flag', 'logo', 'icon', 'diagram', 'coat_of_arms', 'locator', 'signature', 'seal')
+        for p in sorted(pages.values(), key=lambda x: x.get('index', 999)):
+            title = (p.get('title') or '').lower()
+            info = (p.get('imageinfo') or [{}])[0]
+            mime = info.get('mime', '')
+            w = info.get('width', 0)
+            if mime in ('image/jpeg', 'image/png', 'image/webp') and w >= 400 and not any(b in title for b in bad_words):
+                return info.get('thumburl') or info.get('url')
     except Exception:
         pass
     return None
 
 
-def call_nano_banana_image(prompt, api_key, fallback_topic=''):
+def fetch_wikimedia_image(topic, raw_query=''):
+    if not topic and not raw_query:
+        return None
+    headers = {'User-Agent': 'KalaSmriti/1.0 (Karnataka Heritage Archive)'}
+
+    # 1. Prefer Wikimedia Commons subject photo search (avoids generic state/city thumbnails)
+    for candidate in (topic, raw_query):
+        if candidate:
+            img = _search_commons_photo(candidate, headers)
+            if img:
+                return img
+
+    # 2. Fallback to Wikipedia direct summary / search (skipping generic state pages unless asked)
+    generic_pages = {'karnataka', 'india', 'south india', 'history of karnataka'}
+    raw_lower = (raw_query or '').strip().lower()
+    for candidate in (topic, raw_query):
+        if not candidate:
+            continue
+        try:
+            q = urllib.parse.quote(candidate.strip().replace(' ', '_'))
+            req = urllib.request.Request(f'https://en.wikipedia.org/api/rest_v1/page/summary/{q}', headers=headers)
+            with urllib.request.urlopen(req, timeout=8) as r:
+                d = json.loads(r.read().decode('utf-8'))
+                if (d.get('title') or '').lower() in generic_pages and raw_lower not in generic_pages:
+                    continue
+                img = (d.get('thumbnail') or {}).get('source') or (d.get('originalimage') or {}).get('source')
+                if img:
+                    return img
+        except Exception:
+            pass
+
+    try:
+        sr = urllib.parse.quote((topic or raw_query).strip())
+        s_url = f'https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch={sr}&utf8=&format=json'
+        with urllib.request.urlopen(urllib.request.Request(s_url, headers=headers), timeout=8) as r:
+            s_data = json.loads(r.read().decode('utf-8'))
+            hits = (s_data.get('query') or {}).get('search') or []
+            for hit in hits[:4]:
+                if hit['title'].lower() in generic_pages and raw_lower not in generic_pages:
+                    continue
+                title = urllib.parse.quote(hit['title'].replace(' ', '_'))
+                with urllib.request.urlopen(urllib.request.Request(f'https://en.wikipedia.org/api/rest_v1/page/summary/{title}', headers=headers), timeout=8) as r2:
+                    d2 = json.loads(r2.read().decode('utf-8'))
+                    img = (d2.get('thumbnail') or {}).get('source') or (d2.get('originalimage') or {}).get('source')
+                    if img:
+                        return img
+    except Exception:
+        pass
+    return None
+
+
+def call_nano_banana_image(prompt, api_key, fallback_topic='', raw_query=''):
     # Nano Banana: try gemini-3.1-flash-image, gemini-2.5-flash-image, gemini-nano-banana-2.1
     quota_exceeded = False
     for img_model in ('gemini-3.1-flash-image', 'gemini-2.5-flash-image', 'gemini-nano-banana-2.1'):
@@ -192,7 +236,7 @@ def call_nano_banana_image(prompt, api_key, fallback_topic=''):
         return hf_img, False
 
     # Watermark-free authentic photo fallback via Wikimedia Commons / Wikipedia
-    wiki_img = fetch_wikimedia_image(fallback_topic or prompt)
+    wiki_img = fetch_wikimedia_image(fallback_topic or prompt, raw_query=raw_query)
     if wiki_img:
         return wiki_img, quota_exceeded
     return None, quota_exceeded
@@ -303,7 +347,8 @@ class CORSHTTPRequestHandler(http.server.SimpleHTTPRequestHandler):
                 img_data_url, image_quota_exceeded = call_nano_banana_image(
                     text_res['image_prompt'],
                     api_key,
-                    fallback_topic=text_res.get('title') or query
+                    fallback_topic=text_res.get('image_search_query') or text_res.get('title') or query,
+                    raw_query=query
                 )
 
             payload = {

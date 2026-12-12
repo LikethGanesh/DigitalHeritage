@@ -1600,6 +1600,12 @@ h1, h2, h3, h4, .royal-heading {
   padding: 0.25rem 0.25rem 0;
 }
 
+@media (min-width: 1025px) {
+  .monument-controls-sidebar {
+    padding-right: 170px;
+  }
+}
+
 .monument-chip-btn {
   background: transparent;
   border: 1px solid transparent;

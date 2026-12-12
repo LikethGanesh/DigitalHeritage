@@ -443,7 +443,7 @@
     </div>
 
     <div class="monument-3d-layout">
-      <!-- Centered Monument Selector Dock -->
+      <!-- Zone 1: Unified Top Control Bar (Monuments + Lighting) -->
       <div class="monument-stage-topbar">
         <div class="monument-select-stack" role="tablist" aria-label="Select Heritage Marvel">
           <button class="monument-chip-btn active" data-model="chariot">
@@ -456,9 +456,15 @@
             <span>🕌 Gol Gumbaz</span>
           </button>
         </div>
+
+        <div class="lighting-chip-bar" role="group" aria-label="Lighting Mode">
+          <button class="lighting-mode-chip active" data-light="day">☀️ Daylight</button>
+          <button class="lighting-mode-chip" data-light="night">🌙 Evening</button>
+          <button class="lighting-mode-chip" data-light="wireframe">📐 Wireframe</button>
+        </div>
       </div>
 
-      <!-- Centerpiece 3D Museum Pedestal Stage -->
+      <!-- Zone 2: Unobstructed 3D Museum Pedestal Canvas -->
       <div class="monument-viewport-container">
         <canvas id="monument3DCanvas"></canvas>
         <div class="monument-pedestal-glow" aria-hidden="true"></div>
@@ -467,20 +473,23 @@
           <div class="monument-loader-spinner"></div>
           <div class="monument-loader-label" id="monumentLoaderLabel">Loading 3D Monument...</div>
         </div>
+      </div>
 
-        <!-- Top-Right Lighting Capsule -->
-        <div class="monument-stage-lighting">
-          <div class="lighting-chip-bar" role="group" aria-label="Lighting Mode">
-            <button class="lighting-mode-chip active" data-light="day">☀️ Daylight</button>
-            <button class="lighting-mode-chip" data-light="night">🌙 Evening</button>
-            <button class="lighting-mode-chip" data-light="wireframe">📐 Wireframe</button>
+      <!-- Zone 3: Bottom Exhibit Plaque & Camera Controls -->
+      <div class="monument-controls-sidebar">
+        <div class="monument-fact-card">
+          <div class="fact-card-header">
+            <span class="fact-card-kicker">✦ Architectural Plaque</span>
+            <h4 class="fact-card-title" id="monumentFactTitle">Vittala Stone Chariot (Hampi)</h4>
+            <div class="monument-viewport-hint">
+              🖱️ Drag to orbit 360° • Scroll to zoom • Right-click to pan
+            </div>
           </div>
-        </div>
 
-        <div class="monument-viewport-hud">
-          <div class="monument-viewport-hint">
-            🖱️ Drag to orbit 360° • Scroll to zoom • Right-click to pan
-          </div>
+          <p class="fact-card-desc" id="monumentFactDesc">
+            Carved out of granite boulders in 16th century CE during King Krishnadevaraya's reign, this magnificent shrine dedicated to Garuda once had stone wheels that rotated freely on their axles. Featured on India's ₹50 currency note.
+          </p>
+
           <div class="monument-aux-controls">
             <button class="btn-aux-action" id="toggleAutoRotateBtn">
               <span>Pause ⏸</span>
@@ -489,19 +498,6 @@
               <span>Reset View ⟲</span>
             </button>
           </div>
-        </div>
-      </div>
-
-      <!-- Airy Exhibit Plaque Footer -->
-      <div class="monument-controls-sidebar">
-        <div class="monument-fact-card">
-          <div class="fact-card-header">
-            <span class="fact-card-kicker">✦ Architectural Plaque</span>
-            <h4 class="fact-card-title" id="monumentFactTitle">Vittala Stone Chariot (Hampi)</h4>
-          </div>
-          <p class="fact-card-desc" id="monumentFactDesc">
-            Carved out of granite boulders in 16th century CE during King Krishnadevaraya's reign, this magnificent shrine dedicated to Garuda once had stone wheels that rotated freely on their axles. Featured on India's ₹50 currency note.
-          </p>
         </div>
       </div>
     </div>

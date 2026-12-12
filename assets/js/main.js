@@ -290,7 +290,7 @@ document.addEventListener('DOMContentLoaded', () => {
     { title: 'Interactive 3D Monument Viewer', type: 'section', target: '#monuments3d', category: '🏛️ 3D Studio', desc: 'Rotate, zoom, and inspect photogrammetric 3D models with day/golden/night lighting' },
     { title: 'Temple Flute Song Ambiance', type: 'audio', target: '#audioPill', category: '🎵 Flute Melodies', desc: 'Ambient royal temple flute background music with cascading song notes' },
     { title: 'Karnataka Interactive Heritage Map', type: 'section', target: '#map', category: '🗺️ Map Exploration', desc: 'Explore historical dynasties, temples, and geographic districts across Karnataka' },
-    { title: 'Ask Lipi AI Assistant', type: 'lipi', target: '#chatbotGlassWindow', category: '🤖 Heritage AI', desc: 'Consult ancient inscriptions and Karnataka historical intelligence' }
+    { title: 'Ask Lipi AI Assistant', type: 'lipi', target: '#lipi', category: '🤖 Heritage AI', desc: 'Consult ancient inscriptions and Karnataka historical intelligence' }
   ];
 
   // Initialize Animated Lottie Search Icon
@@ -1813,35 +1813,38 @@ function buildStoneChariotModel(group) {
   // ══════════════════════════════════════════════════════════════
   const lipiStandingTrigger = document.getElementById('lipiStandingTrigger');
   const lipiSpeechBubble = document.getElementById('lipiSpeechBubble');
-  const chatbotWindow = document.getElementById('chatbotGlassWindow');
-  const chatbotCloseBtn = document.getElementById('chatbotCloseBtn');
+  const lipiRoot = document.getElementById('lipi');
+  const lipiCloseBtn = lipiRoot ? lipiRoot.querySelector('.close') : null;
   const heroLipiBtn = document.getElementById('heroLipiBtn');
   const navLipiTrigger = document.getElementById('navLipiTrigger');
-  const chatbotForm = document.getElementById('chatbotForm');
-  const chatUserInput = document.getElementById('chatUserInput');
-  const chatbotMessagesFeed = document.getElementById('chatbotMessagesFeed');
+  const lipiForm = lipiRoot ? lipiRoot.querySelector('form') : null;
+  const lipiInput = lipiRoot ? lipiRoot.querySelector('input') : null;
+  const lipiLog = lipiRoot ? lipiRoot.querySelector('.log') : null;
   const varnamaleContainer = document.getElementById('lipiVarnamaleContainer');
 
   function openLipiChat() {
-    if (chatbotWindow) {
-      chatbotWindow.classList.add('open');
-      if (chatUserInput) chatUserInput.focus();
+    if (lipiRoot) {
+      lipiRoot.hidden = false;
+      if (lipiStandingTrigger) lipiStandingTrigger.hidden = true;
+      if (lipiInput) lipiInput.focus();
     }
   }
 
   function toggleLipiChat() {
-    if (chatbotWindow) {
-      chatbotWindow.classList.toggle('open');
-      if (chatbotWindow.classList.contains('open') && chatUserInput) {
-        chatUserInput.focus();
+    if (lipiRoot) {
+      if (lipiRoot.hidden) {
+        openLipiChat();
+      } else {
+        closeLipiChat();
       }
     }
   }
 
   function closeLipiChat(e) {
     if (e) e.stopPropagation();
-    if (chatbotWindow) {
-      chatbotWindow.classList.remove('open');
+    if (lipiRoot) {
+      lipiRoot.hidden = true;
+      if (lipiStandingTrigger) lipiStandingTrigger.hidden = false;
     }
   }
 
@@ -1870,8 +1873,8 @@ function buildStoneChariotModel(group) {
     });
   }
 
-  if (chatbotCloseBtn) {
-    chatbotCloseBtn.addEventListener('click', closeLipiChat);
+  if (lipiCloseBtn) {
+    lipiCloseBtn.addEventListener('click', closeLipiChat);
   }
 
   // ══════════════════════════════════════════════════════════════
@@ -2051,59 +2054,49 @@ function buildStoneChariotModel(group) {
 
   // Append User Message
   function appendUserBubble(text) {
-    if (!chatbotMessagesFeed) return;
+    if (!lipiLog) return;
     const bubble = document.createElement('div');
-    bubble.className = 'chat-bubble user';
+    bubble.className = 'msg user';
     bubble.textContent = text;
-    chatbotMessagesFeed.appendChild(bubble);
-    chatbotMessagesFeed.scrollTop = chatbotMessagesFeed.scrollHeight;
+    lipiLog.classList.add('live');
+    lipiLog.appendChild(bubble);
+    lipiLog.scrollTop = lipiLog.scrollHeight;
   }
 
   // Show Typing Indicator
   function showTypingIndicator() {
-    if (!chatbotMessagesFeed) return null;
+    if (!lipiLog) return null;
     const bubble = document.createElement('div');
-    bubble.className = 'chat-bubble bot typing-indicator';
+    bubble.className = 'msg bot';
     bubble.id = 'lipiTypingIndicator';
-    bubble.innerHTML = `
-      <div class="bot-bubble-header">
-        <img src="assets/images/lipi_avatar.png" alt="Lipi" class="inline-bot-avatar" />
-        <span class="bot-name-label">Lipi AI</span>
-      </div>
-      <div class="typing-dots"><span></span><span></span><span></span></div>
-    `;
-    chatbotMessagesFeed.appendChild(bubble);
-    chatbotMessagesFeed.scrollTop = chatbotMessagesFeed.scrollHeight;
+    bubble.textContent = 'Typing…';
+    lipiLog.classList.add('live');
+    lipiLog.appendChild(bubble);
+    lipiLog.scrollTop = lipiLog.scrollHeight;
     return bubble;
   }
 
-  // Append Bot Answer WITH Image Every Single Time
+  // Append Bot Answer WITH Image When Provided
   function appendBotAnswerWithImage(text, imageUrl, imageCaption, fallbackUrl) {
     const typing = document.getElementById('lipiTypingIndicator');
     if (typing) typing.remove();
 
-    if (!chatbotMessagesFeed) return;
+    if (!lipiLog) return;
     const bubble = document.createElement('div');
-    bubble.className = 'chat-bubble bot';
+    bubble.className = 'msg bot';
 
     const safeCaption = escapeHtml(imageCaption || 'Karnataka Heritage Record');
     const safeFallback = fallbackUrl ? `onerror="this.onerror=null;this.src='${fallbackUrl}';"` : `onerror="this.parentElement.style.display='none';"`;
 
-    bubble.innerHTML = `
-      <div class="bot-bubble-header">
-        <img src="assets/images/lipi_avatar.png" alt="Lipi" class="inline-bot-avatar" />
-        <span class="bot-name-label">Lipi AI</span>
-      </div>
-      <div class="bot-bubble-content">
-        ${text}
-      </div>
-      <div class="chat-generated-image">
-        <img src="${imageUrl}" alt="${safeCaption}" loading="lazy" ${safeFallback} />
-      </div>
-    `;
+    const imgHtml = imageUrl
+      ? `<div class="lipi-msg-img-wrap"><img src="${imageUrl}" alt="${safeCaption}" loading="lazy" ${safeFallback} /></div>`
+      : '';
 
-    chatbotMessagesFeed.appendChild(bubble);
-    chatbotMessagesFeed.scrollTop = chatbotMessagesFeed.scrollHeight;
+    bubble.innerHTML = `<div class="bot-bubble-content">${text}</div>${imgHtml}`;
+
+    lipiLog.classList.add('live');
+    lipiLog.appendChild(bubble);
+    lipiLog.scrollTop = lipiLog.scrollHeight;
   }
 
   const lipiQueryCache = new Map();
@@ -2308,28 +2301,30 @@ function buildStoneChariotModel(group) {
   }
 
 
-  if (chatbotForm && chatUserInput && chatbotMessagesFeed) {
-    chatbotForm.addEventListener('submit', (e) => {
+  if (lipiForm && lipiInput && lipiLog) {
+    lipiForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      const query = chatUserInput.value.trim();
+      const query = lipiInput.value.trim();
       if (!query) return;
 
       // Add user message
       appendUserBubble(query);
-      chatUserInput.value = '';
+      lipiInput.value = '';
 
       processLipiQuery(query);
     });
   }
 
-  document.querySelectorAll('.lipi-explore-chip').forEach((chip) => {
-    chip.addEventListener('click', () => {
-      const q = chip.dataset.query;
-      if (!q) return;
-      appendUserBubble(q);
-      processLipiQuery(q);
+  if (lipiRoot) {
+    lipiRoot.querySelectorAll('.chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const q = chip.dataset.q;
+        if (!q) return;
+        appendUserBubble(q);
+        processLipiQuery(q);
+      });
     });
-  });
+  }
 
   // ══════════════════════════════════════════════════════════════
   // 6. CUSTOM FLOATING OVERLAY SCROLLBAR

@@ -3403,7 +3403,7 @@ body.is-skeleton-loading .royal-navbar .nav-item-link::after {
   opacity: 0.92;
 }
 
-/* ═══════════════ ARCHITECTURAL HERITAGE MANDALA & TEMPLE PILLARS BACKDROP ═══════════════ */
+/* ═══════════════ ARCHITECTURAL HERITAGE BACKGROUND & AMBIENT MOTION ═══════════════ */
 .ks-heritage-backdrop {
   position: fixed;
   inset: 0;
@@ -3411,13 +3411,96 @@ body.is-skeleton-loading .royal-navbar .nav-item-link::after {
   z-index: 0;
   overflow: hidden;
   color: rgba(194, 139, 72, 0.28);
+}
+
+.ks-heritage-bg-layer {
+  position: absolute;
+  inset: -3%;
   background:
     linear-gradient(180deg, rgba(28, 13, 11, 0.35) 0%, rgba(28, 13, 11, 0.2) 50%, rgba(28, 13, 11, 0.45) 100%),
     url('../images/hampi_ui_background.jpg') center center / cover no-repeat;
+  will-change: transform;
+  animation: ksTempleBreath 28s ease-in-out infinite alternate;
 }
 
-.ks-temple-pillar {
-  display: none;
+.ks-temple-sunbeams {
+  position: absolute;
+  inset: -15% -10%;
+  background:
+    radial-gradient(ellipse 45% 60% at 22% 28%, rgba(236, 182, 92, 0.14) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 55% at 78% 36%, rgba(217, 136, 62, 0.12) 0%, transparent 72%),
+    linear-gradient(118deg, transparent 22%, rgba(242, 198, 116, 0.08) 34%, transparent 46%, rgba(242, 198, 116, 0.06) 58%, transparent 70%);
+  mix-blend-mode: screen;
+  will-change: transform, opacity;
+  animation: ksSunbeamDrift 16s ease-in-out infinite alternate;
+}
+
+.ks-temple-motes {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.ks-mote {
+  position: absolute;
+  left: var(--x, 50%);
+  bottom: -16px;
+  width: var(--s, 4px);
+  height: var(--s, 4px);
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffe6a8 0%, #d99b43 60%, transparent 100%);
+  box-shadow: 0 0 10px 2px rgba(242, 194, 102, 0.45);
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: ksMoteRise var(--d, 15s) linear var(--delay, 0s) infinite;
+}
+
+@keyframes ksTempleBreath {
+  0% {
+    transform: scale(1.01) translate3d(0%, 0%, 0);
+  }
+  50% {
+    transform: scale(1.055) translate3d(-0.8%, -0.5%, 0);
+  }
+  100% {
+    transform: scale(1.03) translate3d(0.8%, 0.4%, 0);
+  }
+}
+
+@keyframes ksSunbeamDrift {
+  0% {
+    transform: translate3d(-2%, -1%, 0) scale(1);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translate3d(1.5%, 1%, 0) scale(1.04);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate3d(3%, -0.5%, 0) scale(1.02);
+    opacity: 0.72;
+  }
+}
+
+@keyframes ksMoteRise {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.6);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.85;
+  }
+  50% {
+    transform: translate3d(18px, -48vh, 0) scale(1.05);
+    opacity: 0.7;
+  }
+  85% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate3d(-14px, -104vh, 0) scale(0.75);
+    opacity: 0;
+  }
 }
 
 [data-theme="day"] .ks-heritage-backdrop {
@@ -3431,7 +3514,12 @@ body.is-skeleton-loading .royal-navbar .nav-item-link::after {
     transform: none;
     transition: none;
   }
-  .ks-ambient-motes {
+  .ks-ambient-motes,
+  .ks-temple-motes {
     display: none;
+  }
+  .ks-heritage-bg-layer,
+  .ks-temple-sunbeams {
+    animation: none;
   }
 }

@@ -1100,60 +1100,107 @@
   <!-- ══════════════════════════════════════════════════════════════
        9. ROYAL FOOTER
        ══════════════════════════════════════════════════════════════ -->
-  <footer class="royal-footer">
-    <div class="footer-top-grid">
-      <div>
-        <a href="#hero" class="brand-wrapper" style="margin-bottom: 1rem;">
-          <img src="assets/images/kala_smriti_crest.png" alt="Kala Smriti" class="brand-crest">
-          <div class="brand-title-group">
-            <span class="brand-main-title">KALA SMRITI</span>
-            <span class="brand-sub-title">Royal Heritage of Karnataka</span>
-          </div>
-        </a>
-        <p class="footer-brand-desc">
-          An interactive digital heritage archive honoring Karnataka's golden dynasties, sacred stone temples, living traditions, and architectural marvels.
-        </p>
-      </div>
-
-      <div>
-        <div class="footer-col-title">Monuments</div>
-        <ul class="footer-links-list">
-          <li><a href="#monuments3d" class="footer-link">Vittala Stone Chariot</a></li>
-          <li><a href="#monuments3d" class="footer-link">Amba Vilas Palace</a></li>
-          <li><a href="#monuments3d" class="footer-link">Gol Gumbaz Dome</a></li>
-          <li><a href="#heritage" class="footer-link">Badami Cave Temples</a></li>
-          <li><a href="#heritage" class="footer-link">Belur Chennakeshava</a></li>
-        </ul>
-      </div>
-
-      <div>
-        <div class="footer-col-title">Culture &amp; Living</div>
-        <ul class="footer-links-list">
-          <li><a href="#food" class="footer-link">Royal Mysore Pak</a></li>
-          <li><a href="#food" class="footer-link">Bisi Bele Bath</a></li>
-          <li><a href="#crafts" class="footer-link">Channapatna Wooden Toys</a></li>
-          <li><a href="#crafts" class="footer-link">Mysore Pure Silk</a></li>
-          <li><a href="#crafts" class="footer-link">Bidriware Metalwork</a></li>
-        </ul>
-      </div>
-
-      <div>
-        <div class="footer-col-title">UNESCO Sites</div>
-        <ul class="footer-links-list">
-          <li><a href="#heritage" class="footer-link">Hampi Monuments (1986)</a></li>
-          <li><a href="#heritage" class="footer-link">Pattadakal Temples (1987)</a></li>
-          <li><a href="#heritage" class="footer-link">Hoysala Ensembles (2023)</a></li>
-          <li><a href="#heritage" class="footer-link">Western Ghats Forests</a></li>
-        </ul>
-      </div>
+  <footer class="royal-footer" id="royalFooter">
+    <div class="footer-ornament-bar" aria-hidden="true">
+      <span class="footer-ornament-line"></span>
+      <span class="footer-ornament-diamond">✦</span>
+      <span class="footer-ornament-line"></span>
     </div>
 
-    <div class="footer-bottom-bar">
-      <div>
-        <span style="color:var(--accent-gold); font-weight:700;">"Eternal Glory to Karnataka Heritage &amp; Living Culture"</span>
+    <div class="footer-inner">
+      <div class="footer-hero-band">
+        <div class="footer-brand-block">
+          <a href="#hero" class="brand-wrapper footer-brand-link">
+            <img src="assets/images/kala_smriti_crest.png" alt="Kala Smriti" class="brand-crest">
+            <div class="brand-title-group">
+              <span class="brand-main-title">KALA SMRITI</span>
+              <span class="brand-sub-title">Royal Heritage of Karnataka</span>
+            </div>
+          </a>
+          <p class="footer-brand-desc">
+            An interactive digital heritage archive honoring Karnataka's golden dynasties, sacred stone temples, living traditions, and architectural marvels.
+          </p>
+          <div class="footer-stats-pills">
+            <span class="footer-stat-pill">31 Districts</span>
+            <span class="footer-stat-pill">3 UNESCO Sites</span>
+            <span class="footer-stat-pill">3D GLB Archive</span>
+          </div>
+        </div>
+
+        <div class="footer-action-panel">
+          <div class="footer-action-kicker">Interactive Experience</div>
+          <h3 class="footer-action-title">Continue Your Journey</h3>
+          <p class="footer-action-copy">
+            Revisit the cinematic prologue, converse with Lipi AI in Kannada or English, or return to the grand courtyard.
+          </p>
+          <div class="footer-action-buttons">
+            <button type="button" class="footer-pill-btn primary" onclick="document.getElementById('introPillBtn')?.click()">
+              <span>▶ Watch Intro</span>
+            </button>
+            <button type="button" class="footer-pill-btn" onclick="document.getElementById('lipiToggleBtn')?.click()">
+              <span>✦ Ask Lipi AI</span>
+            </button>
+            <a href="#hero" class="footer-pill-btn">
+              <span>↑ Top</span>
+            </a>
+          </div>
+        </div>
       </div>
-      <div>
-        <span>© 2026 Kala Smriti. Crafted with Hampi Royal Heritage System.</span>
+
+      <div class="footer-nav-matrix">
+        <div class="footer-nav-col">
+          <div class="footer-col-title">Monuments</div>
+          <ul class="footer-links-list">
+            <li><a href="#monuments3d" class="footer-link">Vittala Stone Chariot</a></li>
+            <li><a href="#monuments3d" class="footer-link">Amba Vilas Palace</a></li>
+            <li><a href="#monuments3d" class="footer-link">Gol Gumbaz Dome</a></li>
+            <li><a href="#heritage" class="footer-link">Badami Cave Temples</a></li>
+            <li><a href="#heritage" class="footer-link">Belur Chennakeshava</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-nav-col">
+          <div class="footer-col-title">Culture &amp; Living</div>
+          <ul class="footer-links-list">
+            <li><a href="#food" class="footer-link">Royal Mysore Pak</a></li>
+            <li><a href="#food" class="footer-link">Bisi Bele Bath</a></li>
+            <li><a href="#crafts" class="footer-link">Kinhal Lacquered Woodcraft</a></li>
+            <li><a href="#crafts" class="footer-link">Mysore Pure Silk</a></li>
+            <li><a href="#crafts" class="footer-link">Bidriware Metalwork</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-nav-col">
+          <div class="footer-col-title">UNESCO Sites</div>
+          <ul class="footer-links-list">
+            <li><a href="#heritage" class="footer-link">Hampi Monuments (1986)</a></li>
+            <li><a href="#heritage" class="footer-link">Pattadakal Temples (1987)</a></li>
+            <li><a href="#heritage" class="footer-link">Hoysala Ensembles (2023)</a></li>
+            <li><a href="#heritage" class="footer-link">Western Ghats Forests</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-nav-col">
+          <div class="footer-col-title">Explore Archive</div>
+          <ul class="footer-links-list">
+            <li><a href="#monuments3d" class="footer-link">3D Architectural Engine</a></li>
+            <li><a href="#map" class="footer-link">Geo-Cultural Map</a></li>
+            <li><a href="#heritage" class="footer-link">Sacred Sites Gallery</a></li>
+            <li><a href="#food" class="footer-link">Royal Gastronomy</a></li>
+            <li><a href="#crafts" class="footer-link">GI-Tagged Handicrafts</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom-bar">
+        <div class="footer-motto">
+          <span class="footer-motto-kn">ಕಲಾ ಸ್ಮೃತಿ</span>
+          <span class="footer-motto-sep">·</span>
+          <span>"Eternal Glory to Karnataka Heritage &amp; Living Culture"</span>
+        </div>
+        <div class="footer-copyright">
+          <span>© 2026 Kala Smriti · Crafted with Hampi Royal Heritage System</span>
+        </div>
       </div>
     </div>
   </footer>

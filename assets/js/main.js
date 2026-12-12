@@ -803,6 +803,94 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ══════════════════════════════════════════════════════════════
+  // CUSTOM CINEMA VIDEO CONTROLS (NO 3-DOTS MENU)
+  // ══════════════════════════════════════════════════════════════
+  const introVideoEl = document.getElementById('introVideoPlayer');
+  const introCinemaScreen = document.getElementById('introCinemaScreen');
+  const videoPlayPauseBtn = document.getElementById('videoPlayPauseBtn');
+  const videoTimeDisplay = document.getElementById('videoTimeDisplay');
+  const videoSeekSlider = document.getElementById('videoSeekSlider');
+  const videoMuteBtn = document.getElementById('videoMuteBtn');
+  const videoFullscreenBtn = document.getElementById('videoFullscreenBtn');
+
+  function formatVideoTime(sec) {
+    if (!Number.isFinite(sec) || sec < 0) return '0:00';
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    return `${m}:${s < 10 ? '0' : ''}${s}`;
+  }
+
+  function syncVideoControlsUI() {
+    if (!introVideoEl) return;
+    const isPaused = introVideoEl.paused || introVideoEl.ended;
+    if (videoPlayPauseBtn) {
+      const playIcon = videoPlayPauseBtn.querySelector('.ctrl-icon-play');
+      const pauseIcon = videoPlayPauseBtn.querySelector('.ctrl-icon-pause');
+      if (playIcon) playIcon.style.display = isPaused ? '' : 'none';
+      if (pauseIcon) pauseIcon.style.display = isPaused ? 'none' : '';
+    }
+    if (videoMuteBtn) {
+      const volIcon = videoMuteBtn.querySelector('.ctrl-icon-vol');
+      const mutedIcon = videoMuteBtn.querySelector('.ctrl-icon-muted');
+      if (volIcon) volIcon.style.display = introVideoEl.muted ? 'none' : '';
+      if (mutedIcon) mutedIcon.style.display = introVideoEl.muted ? '' : 'none';
+    }
+    const dur = introVideoEl.duration || 0;
+    const cur = introVideoEl.currentTime || 0;
+    if (videoTimeDisplay) {
+      videoTimeDisplay.textContent = `${formatVideoTime(cur)} / ${formatVideoTime(dur)}`;
+    }
+    if (videoSeekSlider && dur > 0) {
+      const pct = (cur / dur) * 100;
+      videoSeekSlider.value = pct;
+      videoSeekSlider.style.background = `linear-gradient(90deg, #E2B464 ${pct}%, rgba(255,255,255,0.18) ${pct}%)`;
+    }
+  }
+
+  if (introVideoEl) {
+    const toggleVideoPlay = () => {
+      if (introVideoEl.paused || introVideoEl.ended) {
+        introVideoEl.play().catch(() => {});
+      } else {
+        introVideoEl.pause();
+      }
+    };
+    introVideoEl.addEventListener('click', toggleVideoPlay);
+    if (videoPlayPauseBtn) videoPlayPauseBtn.addEventListener('click', toggleVideoPlay);
+
+    if (videoMuteBtn) {
+      videoMuteBtn.addEventListener('click', () => {
+        introVideoEl.muted = !introVideoEl.muted;
+        syncVideoControlsUI();
+      });
+    }
+
+    if (videoSeekSlider) {
+      videoSeekSlider.addEventListener('input', () => {
+        const dur = introVideoEl.duration || 0;
+        if (dur > 0) {
+          introVideoEl.currentTime = (parseFloat(videoSeekSlider.value) / 100) * dur;
+        }
+      });
+    }
+
+    if (videoFullscreenBtn && introCinemaScreen) {
+      videoFullscreenBtn.addEventListener('click', () => {
+        if (document.fullscreenElement) {
+          document.exitFullscreen().catch(() => {});
+        } else if (introCinemaScreen.requestFullscreen) {
+          introCinemaScreen.requestFullscreen().catch(() => {});
+        }
+      });
+    }
+
+    ['play', 'pause', 'timeupdate', 'loadedmetadata', 'volumechange', 'ended'].forEach((evt) => {
+      introVideoEl.addEventListener(evt, syncVideoControlsUI);
+    });
+    syncVideoControlsUI();
+  }
+
+  // ══════════════════════════════════════════════════════════════
   // 2. NAVBAR SCROLL EFFECT
   // ══════════════════════════════════════════════════════════════
   const royalNavbar = document.getElementById('royalNavbar');

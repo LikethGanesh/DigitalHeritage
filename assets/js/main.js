@@ -2052,6 +2052,7 @@ function buildStoneChariotModel(group) {
   // Append User Message
   function appendUserBubble(text) {
     if (!chatbotMessagesFeed) return;
+    chatbotMessagesFeed.classList.add('live');
     const bubble = document.createElement('div');
     bubble.className = 'chat-bubble user';
     bubble.textContent = text;
@@ -2062,6 +2063,7 @@ function buildStoneChariotModel(group) {
   // Show Typing Indicator
   function showTypingIndicator() {
     if (!chatbotMessagesFeed) return null;
+    chatbotMessagesFeed.classList.add('live');
     const bubble = document.createElement('div');
     bubble.className = 'chat-bubble bot typing-indicator';
     bubble.id = 'lipiTypingIndicator';
@@ -2083,6 +2085,7 @@ function buildStoneChariotModel(group) {
     if (typing) typing.remove();
 
     if (!chatbotMessagesFeed) return;
+    chatbotMessagesFeed.classList.add('live');
     const bubble = document.createElement('div');
     bubble.className = 'chat-bubble bot';
 

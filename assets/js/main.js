@@ -991,6 +991,192 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
 
+    // 3D Part Hover Raycaster & Architectural Popover
+    const hoverInfoEl = document.getElementById('monumentHoverInfo');
+    const hoverTitleEl = document.getElementById('monumentHoverTitle');
+    const hoverDescEl = document.getElementById('monumentHoverDesc');
+    const raycaster = new THREE.Raycaster();
+    const pointerNDC = new THREE.Vector2();
+    const hitBox = new THREE.Box3();
+    let isPointerDragging = false;
+    let hoverRafPending = false;
+    let lastClientX = 0;
+    let lastClientY = 0;
+
+    function getPartInfoForHit(modelType, point, box) {
+      const dx = Math.max(box.max.x - box.min.x, 0.001);
+      const dy = Math.max(box.max.y - box.min.y, 0.001);
+      const dz = Math.max(box.max.z - box.min.z, 0.001);
+      const nx = (point.x - box.min.x) / dx;
+      const ny = (point.y - box.min.y) / dy;
+      const nz = (point.z - box.min.z) / dz;
+
+      if (modelType === 'chariot') {
+        if (ny >= 0.70) {
+          return {
+            title: 'Dravidian Vimana & Shikhara',
+            desc: 'Stepped Vijayanagara-style tower crowned with intricate granite and stucco mouldings.'
+          };
+        }
+        if (ny >= 0.44) {
+          return {
+            title: 'Garuda Sanctum & Colonnade',
+            desc: 'Sacred shrine built for Garuda, Lord Vishnu’s vahana, facing the main Vittala temple.'
+          };
+        }
+        if (ny >= 0.14 && Math.abs(nx - 0.5) < 0.28 && nz > 0.25 && nz < 0.75) {
+          return {
+            title: 'Monolithic Stone Wheels',
+            desc: 'Carved from solid granite with lotus-petal hubs; historically rotated freely on stone axles.'
+          };
+        }
+        if (ny < 0.38 && (nz >= 0.70 || nx >= 0.68)) {
+          return {
+            title: 'Twin Stone Elephants',
+            desc: 'Carved granite elephants stand guard at the prow, replacing earlier horse sculptures.'
+          };
+        }
+        if (ny >= 0.12 && ny < 0.44) {
+          return {
+            title: 'Monolithic Stone Wheels',
+            desc: 'Carved from solid granite with lotus-petal hubs; historically rotated freely on stone axles.'
+          };
+        }
+        return {
+          title: 'Carved Granite Plinth',
+          desc: 'Monolithic stone base adorned with friezes of Vijayanagara war horses and floral motifs.'
+        };
+      }
+
+      if (modelType === 'palace') {
+        if (ny >= 0.62 && Math.abs(nx - 0.5) < 0.24) {
+          return {
+            title: 'Central Golden Dome & Kalasha',
+            desc: 'Five-story central tower crowned with a gilded dome blending Vijayanagara & Mughal forms.'
+          };
+        }
+        if (ny >= 0.48) {
+          return {
+            title: 'Chhatri Towers & Peacock Domes',
+            desc: 'Octagonal corner pavilions topped with red terracotta and stained-glass cupolas.'
+          };
+        }
+        if (ny >= 0.22) {
+          return {
+            title: 'Indo-Saracenic Colonnade',
+            desc: 'Designed by Henry Irwin in 1912, uniting Hindu, Rajput, Gothic, and Islamic arches.'
+          };
+        }
+        return {
+          title: 'Royal Durbar Courtyard',
+          desc: 'Home to the famed Dasara Durbar Hall and the golden throne of the Wadiyar dynasty.'
+        };
+      }
+
+      if (modelType === 'dome') {
+        if (ny >= 0.62) {
+          return {
+            title: 'Unsupported Hemispherical Dome',
+            desc: '44m-wide dome resting on intersecting arches—one of the world’s largest unsupported domes.'
+          };
+        }
+        if (ny >= 0.48 && Math.abs(nx - 0.5) < 0.26) {
+          return {
+            title: 'Whispering Gallery',
+            desc: 'Circular acoustic gallery where even a soft whisper echoes up to 11 times across 37m.'
+          };
+        }
+        if (Math.abs(nx - 0.5) >= 0.28 || Math.abs(nz - 0.5) >= 0.28) {
+          return {
+            title: 'Seven-Story Corner Minarets',
+            desc: 'Octagonal seven-tiered towers housing spiral staircases to the panoramic roof gallery.'
+          };
+        }
+        return {
+          title: 'Grand Pointed Arch Facade',
+          desc: 'Deccan Adil Shahi stonework framing the monumental central mausoleum chamber.'
+        };
+      }
+
+      return null;
+    }
+
+    function hideHoverInfo() {
+      if (hoverInfoEl) {
+        hoverInfoEl.classList.remove('visible');
+        hoverInfoEl.setAttribute('aria-hidden', 'true');
+      }
+      monumentCanvas.style.cursor = isPointerDragging ? 'grabbing' : 'grab';
+    }
+
+    function updateHoverRaycast() {
+      hoverRafPending = false;
+      if (isPointerDragging || !currentModelGroup || !currentModelGroup.children.length || !hoverInfoEl) {
+        hideHoverInfo();
+        return;
+      }
+
+      const rect = monumentCanvas.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return;
+
+      pointerNDC.x = ((lastClientX - rect.left) / rect.width) * 2 - 1;
+      pointerNDC.y = -((lastClientY - rect.top) / rect.height) * 2 + 1;
+
+      raycaster.setFromCamera(pointerNDC, monCamera);
+      const intersects = raycaster.intersectObjects(currentModelGroup.children, true);
+
+      if (!intersects.length) {
+        hideHoverInfo();
+        return;
+      }
+
+      hitBox.setFromObject(currentModelGroup);
+      const info = getPartInfoForHit(currentModelType, intersects[0].point, hitBox);
+      if (!info) {
+        hideHoverInfo();
+        return;
+      }
+
+      if (hoverTitleEl) hoverTitleEl.textContent = info.title;
+      if (hoverDescEl) hoverDescEl.textContent = info.desc;
+
+      const relX = lastClientX - rect.left;
+      const relY = lastClientY - rect.top;
+      const popW = hoverInfoEl.offsetWidth || 250;
+      const popH = hoverInfoEl.offsetHeight || 96;
+      const clampedX = Math.min(Math.max(12, relX + 18), Math.max(12, rect.width - popW - 14));
+      const clampedY = Math.min(Math.max(12, relY - popH - 12), Math.max(12, rect.height - popH - 14));
+
+      hoverInfoEl.style.left = `${clampedX}px`;
+      hoverInfoEl.style.top = `${clampedY}px`;
+      hoverInfoEl.classList.add('visible');
+      hoverInfoEl.setAttribute('aria-hidden', 'false');
+      monumentCanvas.style.cursor = 'help';
+    }
+
+    monumentCanvas.addEventListener('pointerdown', () => {
+      isPointerDragging = true;
+      hideHoverInfo();
+    });
+
+    window.addEventListener('pointerup', () => {
+      isPointerDragging = false;
+    });
+
+    monumentCanvas.addEventListener('pointerleave', () => {
+      isPointerDragging = false;
+      hideHoverInfo();
+    });
+
+    monumentCanvas.addEventListener('pointermove', (e) => {
+      lastClientX = e.clientX;
+      lastClientY = e.clientY;
+      if (!hoverRafPending) {
+        hoverRafPending = true;
+        requestAnimationFrame(updateHoverRaycast);
+      }
+    });
+
     // Animation Loop
     function animateMonument() {
       requestAnimationFrame(animateMonument);

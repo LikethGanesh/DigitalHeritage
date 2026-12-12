@@ -2322,6 +2322,15 @@ function buildStoneChariotModel(group) {
     });
   }
 
+  document.querySelectorAll('.lipi-explore-chip').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      const q = chip.dataset.query;
+      if (!q) return;
+      appendUserBubble(q);
+      processLipiQuery(q);
+    });
+  });
+
   // ══════════════════════════════════════════════════════════════
   // 6. CUSTOM FLOATING OVERLAY SCROLLBAR
   // ══════════════════════════════════════════════════════════════

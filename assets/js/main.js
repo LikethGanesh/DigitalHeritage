@@ -2096,6 +2096,41 @@ function buildStoneChariotModel(group) {
   }
 
   const lipiQueryCache = new Map();
+  const lipiChatHistory = [];
+
+  function getConversationalReply(lowerQuery) {
+    if (/\b(your name|who are you|what are you|introduce yourself)\b/i.test(lowerQuery)) {
+      return {
+        title: 'Lipi AI · Royal Cultural Archivist',
+        reply: 'Namaskara! My name is <strong>Lipi AI</strong> (ಲಿಪಿ ಎಐ), your Royal Cultural Archivist for <strong>Kala Smriti</strong>. I can answer questions about Karnataka’s temples, 3D monuments, royal cuisine, GI-tagged crafts, or guide you through our archive!'
+      };
+    }
+    if (/^(hi|hello|hey|namaskara|namaste|good morning|good afternoon|good evening)\b/i.test(lowerQuery)) {
+      return {
+        title: 'Namaskara from Lipi AI',
+        reply: 'Namaskara! 🙏 I am <strong>Lipi AI</strong>. Ask me anything—from simple questions about who I am to deep stories about <strong>Hampi</strong>, <strong>Mysore Palace</strong>, <strong>Gol Gumbaz</strong>, or Karnataka’s royal traditions.'
+      };
+    }
+    if (/\b(how are you|how r u|whats up|what's up)\b/i.test(lowerQuery)) {
+      return {
+        title: 'Lipi AI',
+        reply: 'I am doing wonderfully, thank you for asking! Ready to explore <strong>2,000+ years of Karnataka’s golden heritage</strong> with you. What would you like to discover today?'
+      };
+    }
+    if (/\b(what can you do|help me|how to use|features)\b/i.test(lowerQuery)) {
+      return {
+        title: 'How Lipi AI Can Help',
+        reply: 'I can tell you about <strong>31 Karnataka districts</strong>, <strong>Vittala Stone Chariot</strong>, <strong>Amba Vilas Palace</strong>, <strong>Gol Gumbaz</strong>, royal dishes like <strong>Mysore Pak</strong>, and GI crafts like <strong>Kinhal Woodcraft</strong>. Just ask any question!'
+      };
+    }
+    if (/\b(thank you|thanks|dhanyavadagalu|dhanyavaad)\b/i.test(lowerQuery)) {
+      return {
+        title: 'You Are Welcome!',
+        reply: 'Dhanyavadagalu! 🙏 Anytime you want to explore more of Karnataka’s heritage, I am right here.'
+      };
+    }
+    return null;
+  }
 
   // Process User Queries with Backend Gemini + Nano Banana, with Local/Wiki Fallback
   async function processLipiQuery(query) {
@@ -2117,13 +2152,16 @@ function buildStoneChariotModel(group) {
         const apiRes = await fetch('/api/lipi', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ query: cleanQuery })
+          body: JSON.stringify({ query: cleanQuery, history: lipiChatHistory.slice(-6) })
         });
         if (apiRes.ok) {
           const apiData = await apiRes.json();
           if (apiData.ok && apiData.reply) {
+            lipiChatHistory.push({ role: 'user', text: cleanQuery });
+            lipiChatHistory.push({ role: 'model', text: apiData.reply });
             const matchedLocal = heritageKnowledge.find(item => item.keywords.some(k => lower.includes(k)));
-            const fallbackImg = matchedLocal?.image || synthesizeHeritageImageUrl(apiData.title || cleanQuery);
+            const needsImg = apiData.needs_image !== false;
+            const fallbackImg = needsImg ? (matchedLocal?.image || synthesizeHeritageImageUrl(apiData.title || cleanQuery)) : '';
             const primaryImg = apiData.image || fallbackImg;
             const title = apiData.title || cleanQuery;
             lipiQueryCache.set(lower, { cleanAnswer: apiData.reply, primaryImg, pageTitle: title, fallbackImg });
@@ -2136,7 +2174,17 @@ function buildStoneChariotModel(group) {
       }
     }
 
-    // 2. Check Pre-curated Royal Heritage Knowledge Base
+    // 2. Conversational & Identity Training Fallback (when API key is not yet set)
+    const convMatch = getConversationalReply(lower);
+    if (convMatch) {
+      setTimeout(() => {
+        lipiQueryCache.set(lower, { cleanAnswer: convMatch.reply, primaryImg: '', pageTitle: convMatch.title, fallbackImg: '' });
+        appendBotAnswerWithImage(convMatch.reply, '', convMatch.title, '');
+      }, 40);
+      return;
+    }
+
+    // 3. Check Pre-curated Royal Heritage Knowledge Base
     const matched = heritageKnowledge.find(item => item.keywords.some(k => lower.includes(k)));
     if (matched) {
       setTimeout(() => {

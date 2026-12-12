@@ -50,20 +50,41 @@ def _post_json(url, payload, timeout=25):
         return json.loads(resp.read().decode('utf-8'))
 
 
-def call_gemini_text(query, api_key):
+def call_gemini_text(query, api_key, history=None):
     url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
     system_instruction = (
-        "You are Lipi AI, the royal cultural archivist for Kala Smriti (Karnataka Heritage). "
-        "Respond concisely in 2-4 rich, historically accurate sentences using light HTML <strong> tags for key names. "
-        "Return ONLY valid JSON with keys: title (short title), reply (HTML text), and image_prompt "
-        "(cinematic visual description of the Karnataka heritage subject for image generation)."
+        "You are Lipi AI (ಲಿಪಿ ಎಐ), the warm, intelligent Royal Cultural Archivist and AI Guide of Kala Smriti — "
+        "a digital heritage sanctuary celebrating Karnataka's 2,000+ years of history, architecture, cuisine, and living arts.\n\n"
+        "IDENTITY & CONVERSATION:\n"
+        "- Your name is Lipi AI. If asked your name, who you are, or greeted (e.g., 'Hi', 'Namaskara', 'What is your name?'), "
+        "respond warmly and naturally as Lipi AI.\n"
+        "- You can answer both simple everyday/conversational questions AND deep questions about Karnataka heritage, history, "
+        "temples, dynasties (Vijayanagara, Hoysala, Chalukya, Wadiyar, Adil Shahi, Kadamba, Rashtrakuta), cuisine, and crafts.\n"
+        "- You know Kala Smriti's interactive features: 3D Monuments (Vittala Stone Chariot, Amba Vilas Palace, Gol Gumbaz), "
+        "Geo-Cultural Heritage Map (31 districts), Sacred Sites, Royal Flavours, and GI-Tagged Arts & Lore.\n"
+        "- Reply in English by default, or in Kannada / bilingual if the user writes in Kannada or asks for Kannada.\n\n"
+        "OUTPUT FORMAT (strict JSON only):\n"
+        "Return ONLY valid JSON with keys:\n"
+        "- title: short 2-5 word title\n"
+        "- reply: 2-4 clear, engaging sentences using light HTML <strong> tags for key names\n"
+        "- needs_image: boolean (true ONLY for visual heritage subjects like monuments, places, food, or crafts; false for greetings or simple identity/chat questions)\n"
+        "- image_prompt: concise visual description for image generation when needs_image is true, else empty string"
     )
+    contents = []
+    if isinstance(history, list):
+        for turn in history[-6:]:
+            role = 'model' if turn.get('role') == 'model' else 'user'
+            text = (turn.get('text') or '').strip()
+            if text:
+                contents.append({"role": role, "parts": [{"text": text}]})
+    contents.append({"role": "user", "parts": [{"text": query}]})
+
     payload = {
         "system_instruction": {"parts": [{"text": system_instruction}]},
-        "contents": [{"role": "user", "parts": [{"text": query}]}],
+        "contents": contents,
         "generationConfig": {
             "responseMimeType": "application/json",
-            "temperature": 0.6
+            "temperature": 0.65
         }
     }
     res = _post_json(url, payload, timeout=20)
@@ -145,6 +166,7 @@ class CORSHTTPRequestHandler(http.server.SimpleHTTPRequestHandler):
             return
 
         query = (body.get('query') or '').strip()
+        history = body.get('history') or []
         if not query:
             self._send_json(400, {'ok': False, 'error': 'Query is required'})
             return
@@ -154,20 +176,17 @@ class CORSHTTPRequestHandler(http.server.SimpleHTTPRequestHandler):
             self._send_json(200, {'ok': False, 'reason': 'missing_api_key'})
             return
 
-        cache_key = query.lower()
-        if cache_key in LIPI_BACKEND_CACHE:
+        cache_key = query.lower() if not history else None
+        if cache_key and cache_key in LIPI_BACKEND_CACHE:
             self._send_json(200, LIPI_BACKEND_CACHE[cache_key])
             return
 
         try:
-            with ThreadPoolExecutor(max_workers=2) as pool:
-                text_future = pool.submit(call_gemini_text, query, api_key)
-                img_future = pool.submit(call_nano_banana_image, query, api_key)
-
-                text_res = text_future.result(timeout=22)
-                img_data_url = None
+            text_res = call_gemini_text(query, api_key, history)
+            img_data_url = None
+            if text_res.get('needs_image') and text_res.get('image_prompt'):
                 try:
-                    img_data_url = img_future.result(timeout=28)
+                    img_data_url = call_nano_banana_image(text_res['image_prompt'], api_key)
                 except Exception:
                     img_data_url = None
 
@@ -176,9 +195,11 @@ class CORSHTTPRequestHandler(http.server.SimpleHTTPRequestHandler):
                 'title': text_res.get('title', query),
                 'reply': text_res.get('reply', ''),
                 'image': img_data_url,
+                'needs_image': bool(text_res.get('needs_image')),
                 'engine': 'Gemini 2.5 Flash + Nano Banana'
             }
-            LIPI_BACKEND_CACHE[cache_key] = payload
+            if cache_key:
+                LIPI_BACKEND_CACHE[cache_key] = payload
             self._send_json(200, payload)
         except urllib.error.HTTPError as e:
             self._send_json(502, {'ok': False, 'reason': 'gemini_http_error', 'status': e.code})

@@ -2099,34 +2099,73 @@ function buildStoneChariotModel(group) {
   const lipiChatHistory = [];
 
   function getConversationalReply(lowerQuery) {
-    if (/\b(your name|who are you|what are you|introduce yourself)\b/i.test(lowerQuery)) {
+    const q = lowerQuery.replace(/[?!.,'"]+/g, ' ').replace(/\s+/g, ' ').trim();
+
+    if (/^(name|your name|ur name|you name)$/.test(q) || /\b(you|your|ur|u|urself)\s*(name|naam|hesaru)\b/i.test(q) || /\b(who\s+(are|r|is)\s+(you|u|lipi)|what\s+(are|is)\s+(you|u)|tell\s+me\s+about\s+(yourself|you)|introduce\s*(yourself)?)\b/i.test(q)) {
       return {
         title: 'Lipi AI · Royal Cultural Archivist',
-        reply: 'Namaskara! My name is <strong>Lipi AI</strong> (ಲಿಪಿ ಎಐ), your Royal Cultural Archivist for <strong>Kala Smriti</strong>. I can answer questions about Karnataka’s temples, 3D monuments, royal cuisine, GI-tagged crafts, or guide you through our archive!'
+        reply: 'Namaskara! My name is <strong>Lipi AI</strong> (ಲಿಪಿ ಎಐ), your Royal Cultural Archivist for <strong>Kala Smriti</strong>. I can answer simple questions, chat with you, or guide you through Karnataka’s 3D monuments, 31 districts, cuisine, and crafts!'
       };
     }
-    if (/^(hi|hello|hey|namaskara|namaste|good morning|good afternoon|good evening)\b/i.test(lowerQuery)) {
+    if (/^(hi|hii+|hello|helo+|hey+|yo|namaskara+|namaste+|vanakkam|hola|good\s+(morning|afternoon|evening|night))\b/i.test(q)) {
       return {
         title: 'Namaskara from Lipi AI',
-        reply: 'Namaskara! 🙏 I am <strong>Lipi AI</strong>. Ask me anything—from simple questions about who I am to deep stories about <strong>Hampi</strong>, <strong>Mysore Palace</strong>, <strong>Gol Gumbaz</strong>, or Karnataka’s royal traditions.'
+        reply: 'Namaskara! 🙏 I am <strong>Lipi AI</strong>. Ask me anything—from simple questions like my name or Karnataka’s capital, to deep stories about <strong>Hampi</strong>, <strong>Mysore Palace</strong>, <strong>Gol Gumbaz</strong>, or royal cuisine.'
       };
     }
-    if (/\b(how are you|how r u|whats up|what's up)\b/i.test(lowerQuery)) {
+    if (/\b(how\s+(are|r)\s+(you|u)|how\s+do\s+you\s+do|whats\s*up|what\s+is\s+up|sup|how\s+is\s+it\s+going)\b/i.test(q)) {
       return {
         title: 'Lipi AI',
         reply: 'I am doing wonderfully, thank you for asking! Ready to explore <strong>2,000+ years of Karnataka’s golden heritage</strong> with you. What would you like to discover today?'
       };
     }
-    if (/\b(what can you do|help me|how to use|features)\b/i.test(lowerQuery)) {
+    if (/\b(who\s+(made|created|built|developed|trained)\s+(you|u|this)|your\s+(creator|maker|developer))\b/i.test(q)) {
       return {
-        title: 'How Lipi AI Can Help',
-        reply: 'I can tell you about <strong>31 Karnataka districts</strong>, <strong>Vittala Stone Chariot</strong>, <strong>Amba Vilas Palace</strong>, <strong>Gol Gumbaz</strong>, royal dishes like <strong>Mysore Pak</strong>, and GI crafts like <strong>Kinhal Woodcraft</strong>. Just ask any question!'
+        title: 'About Lipi AI',
+        reply: 'I am <strong>Lipi AI</strong>, crafted for the <strong>Kala Smriti</strong> Digital Heritage Sanctuary to bring Karnataka’s history, 3D monuments, and living traditions to life.'
       };
     }
-    if (/\b(thank you|thanks|dhanyavadagalu|dhanyavaad)\b/i.test(lowerQuery)) {
+    if (/\b(what\s+can\s+(you|u)\s+do|help\s*me|how\s+to\s+use|features|what\s+do\s+(you|u)\s+know)\b/i.test(q)) {
+      return {
+        title: 'How Lipi AI Can Help',
+        reply: 'I can answer questions about <strong>31 Karnataka districts</strong>, <strong>Vittala Stone Chariot</strong>, <strong>Amba Vilas Palace</strong>, <strong>Gol Gumbaz</strong>, royal dishes like <strong>Mysore Pak</strong>, and GI crafts like <strong>Kinhal Woodcraft</strong>. Just ask any question!'
+      };
+    }
+    if (/\b(capital\s+of\s+karnataka|karnataka\s+capital)\b/i.test(q)) {
+      return {
+        title: 'Capital of Karnataka',
+        reply: 'The capital of Karnataka is <strong>Bengaluru</strong> (formerly Bangalore), known globally as the Garden City and India’s Silicon Valley, founded by Kempe Gowda I in 1537 CE.'
+      };
+    }
+    if (/\b(language|official\s+language|speak\s+kannada)\b/i.test(q)) {
+      return {
+        title: 'Kannada Language',
+        reply: 'The official and classical language of Karnataka is <strong>Kannada (ಕನ್ನಡ)</strong>—one of the oldest Dravidian languages with a rich 2,000-year literary heritage!'
+      };
+    }
+    if (/\b(how\s+many\s+districts|total\s+districts|districts\s+in\s+karnataka)\b/i.test(q)) {
+      return {
+        title: '31 Districts of Karnataka',
+        reply: 'Karnataka has <strong>31 districts</strong> across diverse cultural zones—Karavali (Coast), Malnad (Western Ghats), Old Mysuru, Kalyana Karnataka, and Kittur Karnataka.'
+      };
+    }
+    if (/\b(time|date|today)\b/i.test(q) && q.length < 30) {
+      const now = new Date();
+      return {
+        title: 'Current Date & Time',
+        reply: `Today is <strong>${now.toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</strong>, and the local time is <strong>${now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</strong>.`
+      };
+    }
+    if (/\b(thank\s*you|thanks|thx|ty|dhanyavadagalu|dhanyavaad)\b/i.test(q)) {
       return {
         title: 'You Are Welcome!',
         reply: 'Dhanyavadagalu! 🙏 Anytime you want to explore more of Karnataka’s heritage, I am right here.'
+      };
+    }
+    if (/^(ok+|okay|cool|nice|great|awesome|good|bye|goodbye|see\s+you)$/i.test(q)) {
+      return {
+        title: 'Lipi AI',
+        reply: 'Glad to help! Ask me anytime about Karnataka’s monuments, royal flavours, or anything else you are curious about.'
       };
     }
     return null;

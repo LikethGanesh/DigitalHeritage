@@ -2099,7 +2099,6 @@ function buildStoneChariotModel(group) {
       </div>
       <div class="chat-generated-image">
         <img src="${imageUrl}" alt="${safeCaption}" loading="lazy" ${safeFallback} />
-        <div class="chat-image-caption">🏛️ ${safeCaption}</div>
       </div>
     `;
 

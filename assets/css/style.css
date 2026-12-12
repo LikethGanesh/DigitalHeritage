@@ -2440,7 +2440,7 @@ h1, h2, h3, h4, .royal-heading {
 
 /* Chatbot Glass Container (Exact Ornate Artwork Frame) */
 .chatbot-glass-window {
-  --art: url('../images/lipi_chat_frame.png');
+  --art: url('../images/lipi_chat_frame.png?v=2');
   pointer-events: none;
   visibility: hidden;
   position: relative;

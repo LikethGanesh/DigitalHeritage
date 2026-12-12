@@ -560,10 +560,11 @@
           </p>
 
           <div class="monument-aux-controls">
-            <button class="btn-aux-action" id="toggleAutoRotateBtn">
-              <span>Pause ⏸</span>
+            <button type="button" class="btn-aux-action" id="toggleAutoRotateBtn">
+              <span id="toggleAutoRotateLabel">Pause</span>
+              <span class="btn-aux-lottie" id="playPauseLottie" aria-hidden="true"></span>
             </button>
-            <button class="btn-aux-action" id="resetCameraBtn">
+            <button type="button" class="btn-aux-action" id="resetCameraBtn">
               <span>Reset View ⟲</span>
             </button>
           </div>

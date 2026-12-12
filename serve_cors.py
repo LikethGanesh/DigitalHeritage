@@ -153,6 +153,33 @@ class CORSHTTPRequestHandler(http.server.SimpleHTTPRequestHandler):
 
     def do_POST(self):
         path = self.path.split('?')[0]
+        if path == '/api/lipi/config':
+            try:
+                length = int(self.headers.get('Content-Length', 0))
+                raw = self.rfile.read(length).decode('utf-8') if length > 0 else '{}'
+                body = json.loads(raw)
+                new_key = (body.get('api_key') or '').strip()
+            except Exception:
+                self._send_json(400, {'ok': False, 'error': 'Invalid JSON'})
+                return
+
+            if not new_key or len(new_key) < 10:
+                self._send_json(400, {'ok': False, 'error': 'Valid Gemini API key is required'})
+                return
+
+            env_path = os.path.join(DIRECTORY, '.env')
+            lines = []
+            if os.path.isfile(env_path):
+                with open(env_path, 'r', encoding='utf-8') as f:
+                    lines = [ln for ln in f.read().splitlines() if not ln.strip().startswith('GEMINI_API_KEY=')]
+            lines.append(f'GEMINI_API_KEY={new_key}')
+            with open(env_path, 'w', encoding='utf-8') as f:
+                f.write('\n'.join(lines) + '\n')
+            os.environ['GEMINI_API_KEY'] = new_key
+            LIPI_BACKEND_CACHE.clear()
+            self._send_json(200, {'ok': True, 'configured': True})
+            return
+
         if path != '/api/lipi':
             self._send_json(404, {'ok': False, 'error': 'Not found'})
             return

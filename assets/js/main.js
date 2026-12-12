@@ -2198,6 +2198,7 @@ function buildStoneChariotModel(group) {
     }
 
     // 1. Try Backend Gemini 2.5 Flash + Nano Banana (gemini-2.5-flash-image)
+    let backendMissingKey = false;
     if (window.location.protocol !== 'file:') {
       try {
         const apiRes = await fetch('/api/lipi', {
@@ -2219,6 +2220,9 @@ function buildStoneChariotModel(group) {
             appendBotAnswerWithImage(apiData.reply, primaryImg, title, fallbackImg);
             return;
           }
+          if (apiData.reason === 'missing_api_key') {
+            backendMissingKey = true;
+          }
         }
       } catch (err) {
         console.warn('Lipi backend unavailable, falling back to local archives:', err);
@@ -2235,9 +2239,12 @@ function buildStoneChariotModel(group) {
       return;
     }
 
-    // 3. Check Pre-curated Royal Heritage Knowledge Base
+    // 3. Check Pre-curated Royal Heritage Knowledge Base (skip if user asked a specific distance/route/timing/custom question)
+    const isSpecificQuestion = /\b(km|kilometer|kilometre|distance|far|how\s+long|how\s+to\s+reach|route|train|bus|flight|weather|ticket|price|fee|timing|open|close|when|why)\b/i.test(lower);
     const isImageQuery = /\b(image|photo|picture|pic|draw|generate|show\s+me)\b/i.test(lower);
-    const matched = heritageKnowledge.find(item => item.keywords.some(k => lower.includes(k)));
+    const matched = !isSpecificQuestion
+      ? heritageKnowledge.find(item => item.keywords.some(k => lower.includes(k)))
+      : null;
     if (matched) {
       setTimeout(() => {
         const fallbackImg = synthesizeHeritageImageUrl(matched.title || cleanQuery);
@@ -2251,6 +2258,12 @@ function buildStoneChariotModel(group) {
           fallbackImg
         );
       }, 40);
+      return;
+    }
+
+    if (backendMissingKey && isSpecificQuestion) {
+      const setupReply = `To answer specific questions like <strong>"${escapeHtml(cleanQuery)}"</strong> with live intelligence, Lipi AI needs a <strong>Google AI Studio API Key</strong> (<code>GEMINI_API_KEY</code>). Please paste your Gemini API key in our chat so I can connect it right away!`;
+      appendBotAnswerWithImage(setupReply, '', 'Connect Google AI Studio Key', '');
       return;
     }
 

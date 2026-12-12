@@ -1455,16 +1455,18 @@ h1, h2, h3, h4, .royal-heading {
 
 .monument-stage-topbar {
   display: flex;
-  justify-content: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
   align-items: center;
+  gap: 0.75rem 1rem;
 }
 
 .monument-select-stack {
   display: inline-flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.45rem;
-  padding: 0.4rem;
+  gap: 0.35rem;
+  padding: 0.35rem;
   background: rgba(24, 10, 9, 0.72);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
@@ -1545,14 +1547,10 @@ h1, h2, h3, h4, .royal-heading {
 }
 
 .monument-viewport-hint {
-  font-size: 0.76rem;
-  color: var(--sandstone);
-  background: rgba(20, 8, 7, 0.72);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(217, 169, 89, 0.22);
-  padding: 0.44rem 0.95rem;
-  border-radius: var(--radius-pill);
-  pointer-events: none;
+  font-size: 0.72rem;
+  color: var(--accent-gold);
+  opacity: 0.85;
+  margin-top: 0.2rem;
 }
 
 .monument-loader {
@@ -1673,15 +1671,15 @@ h1, h2, h3, h4, .royal-heading {
 
 .monument-fact-card {
   display: grid;
-  grid-template-columns: minmax(240px, 0.85fr) 1.5fr;
+  grid-template-columns: minmax(230px, 0.9fr) 1.4fr auto;
   align-items: center;
   gap: 1.5rem;
-  background: rgba(24, 10, 9, 0.68);
+  background: rgba(24, 10, 9, 0.72);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(217, 169, 89, 0.22);
+  border: 1px solid rgba(217, 169, 89, 0.24);
   border-radius: 20px;
-  padding: 1.15rem 1.5rem;
+  padding: 1.15rem 1.4rem;
 }
 
 .fact-card-header {

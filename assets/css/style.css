@@ -1688,6 +1688,67 @@ h1, h2, h3, h4, .royal-heading {
   letter-spacing: 0.04em;
 }
 
+/* 3D Hover Part Info Popover */
+.monument-hover-info {
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: 260px;
+  padding: 0.72rem 0.95rem;
+  background: rgba(22, 9, 8, 0.9);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(217, 169, 89, 0.45);
+  border-radius: 14px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+  z-index: 12;
+  opacity: 0;
+  transform: translate3d(0, 6px, 0) scale(0.96);
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+.monument-hover-info.visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.hover-info-kicker {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent-gold, #D9A959);
+  margin-bottom: 0.18rem;
+}
+
+.hover-info-title {
+  font-family: var(--font-serif);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--sandstone, #F5EBD1);
+  margin-bottom: 0.22rem;
+}
+
+.hover-info-desc {
+  font-size: 0.76rem;
+  line-height: 1.45;
+  color: rgba(245, 235, 209, 0.84);
+}
+
+[data-theme="day"] .monument-hover-info {
+  background: rgba(255, 249, 239, 0.94);
+  border-color: rgba(138, 73, 48, 0.4);
+}
+
+[data-theme="day"] .hover-info-title {
+  color: #2B120F;
+}
+
+[data-theme="day"] .hover-info-desc {
+  color: #5C2E24;
+}
+
 /* Exhibit Plaque Below Stage */
 .monument-controls-sidebar {
   padding: 0.25rem 0 0;

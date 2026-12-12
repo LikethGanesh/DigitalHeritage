@@ -394,9 +394,19 @@
       </div>
 
       <!-- Mobile Menu Button -->
-      <button class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Open Navigation">☰</button>
+      <button type="button" class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Open Navigation" aria-expanded="false" aria-controls="mobileNavDrawer">☰</button>
     </div>
   </header>
+
+  <!-- Mobile / Narrow-Viewport Navigation Drawer -->
+  <nav class="mobile-nav-drawer" id="mobileNavDrawer" aria-label="Mobile Navigation" hidden>
+    <a href="#monuments3d" class="mobile-drawer-link">🏛️ 3D Monuments</a>
+    <a href="#map" class="mobile-drawer-link">🗺️ Heritage Map</a>
+    <a href="#heritage" class="mobile-drawer-link">🛕 Sacred Sites</a>
+    <a href="#food" class="mobile-drawer-link">🍲 Royal Flavours</a>
+    <a href="#crafts" class="mobile-drawer-link">🎭 Arts &amp; Lore</a>
+    <a href="#hero" class="mobile-drawer-link" onclick="document.getElementById('lipiToggleBtn')?.click()">✍️ Ask Lipi AI</a>
+  </nav>
 
   <!-- ══════════════════════════════════════════════════════════════
        2. HERO SECTION — HAMPI ROYAL HERITAGE

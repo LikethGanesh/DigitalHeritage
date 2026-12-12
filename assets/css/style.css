@@ -2440,7 +2440,7 @@ h1, h2, h3, h4, .royal-heading {
 
 /* Chatbot Glass Container (Exact Ornate Artwork Frame) */
 .chatbot-glass-window {
-  --art: url('../images/lipi_chat_frame.jpg');
+  --art: url('../images/lipi_chat_frame.webp');
   pointer-events: none;
   visibility: hidden;
   position: relative;
@@ -2458,6 +2458,12 @@ h1, h2, h3, h4, .royal-heading {
   visibility: visible;
   opacity: 1;
   transform: translateY(0) scale(1);
+  pointer-events: none;
+}
+
+.chatbot-glass-window.open .log,
+.chatbot-glass-window.open button,
+.chatbot-glass-window.open input {
   pointer-events: auto;
 }
 
@@ -2466,9 +2472,7 @@ h1, h2, h3, h4, .royal-heading {
   position: relative;
   aspect-ratio: 1659 / 2212;
   background: var(--art) center / 100% 100% no-repeat;
-  border-radius: calc(44 * var(--u));
-  overflow: hidden;
-  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.68);
+  filter: drop-shadow(0 24px 48px rgba(0, 0, 0, 0.65));
 }
 
 .chatbot-glass-window button,

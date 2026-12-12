@@ -2730,7 +2730,10 @@ h1, h2, h3, h4, .royal-heading {
 
 .chatbot-glass-window input:focus,
 .chatbot-glass-window input:not(:placeholder-shown) {
-  background: #533722;
+  background: rgba(83, 55, 34, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: calc(72 * var(--u));
 }
 
 @media (max-width: 600px) {

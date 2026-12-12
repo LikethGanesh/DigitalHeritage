@@ -929,6 +929,18 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
 
+    // Monument 3D Loader (Lottie ost loader)
+    const monumentLoaderLottie = document.getElementById('monumentLoaderLottie');
+    if (monumentLoaderLottie && window.lottie) {
+      window.lottie.loadAnimation({
+        container: monumentLoaderLottie,
+        renderer: 'svg',
+        loop: true,
+        autoplay: true,
+        path: 'assets/animations/monument_loader.json'
+      }).setSpeed(1.3);
+    }
+
     // Auto-Rotate Button (Lottie Play <-> Pause morph)
     const rotateBtn = document.getElementById('toggleAutoRotateBtn');
     const rotateLabel = document.getElementById('toggleAutoRotateLabel');

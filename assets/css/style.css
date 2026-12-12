@@ -1666,17 +1666,19 @@ h1, h2, h3, h4, .royal-heading {
   transition: opacity 0.3s ease;
 }
 
-.monument-loader-spinner {
-  width: 42px;
-  height: 42px;
-  border: 3px solid rgba(194, 139, 72, 0.2);
-  border-top-color: var(--accent-gold);
-  border-radius: 50%;
-  animation: spinLoader 0.85s linear infinite;
+.monument-loader-lottie {
+  width: 56px;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
 }
 
-@keyframes spinLoader {
-  to { transform: rotate(360deg); }
+.monument-loader-lottie svg {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
 }
 
 .monument-loader-label {

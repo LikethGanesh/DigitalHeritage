@@ -1,0 +1,2096 @@
+/* ═════════════════════════════════════════════════════════════════════════
+   KALA SMRITI — HAMPI ROYAL HERITAGE APPLICATION ENGINE
+   ═════════════════════════════════════════════════════════════════════════ */
+
+document.addEventListener('DOMContentLoaded', () => {
+  // ══════════════════════════════════════════════════════════════
+  // 3. ROYAL AUDIO AMBIANCE CONTROLLER (TEMPLE FLUTE)
+  // ══════════════════════════════════════════════════════════════
+  const audioEl = document.getElementById('heritageAudio');
+  const audioToggleBtn = document.getElementById('audioToggleBtn');
+  const audioPill = document.getElementById('audioPill');
+  const audioVolumeSlider = document.getElementById('audioVolumeSlider');
+  const audioVolDownBtn = document.getElementById('audioVolDownBtn');
+  const audioVolUpBtn = document.getElementById('audioVolUpBtn');
+  const audioNotesContainer = document.getElementById('audioNotesContainer');
+
+  let isAudioPlaying = false;
+  let songNotesInterval = null;
+  const songNoteSymbols = ['♪', '♫', '♬', '♩', '✦', '♪', '♫'];
+
+  function emitSongNote(isBurst = false) {
+    if (!audioNotesContainer) return;
+    const symbol = songNoteSymbols[Math.floor(Math.random() * songNoteSymbols.length)];
+    const noteEl = document.createElement('span');
+    noteEl.className = 'floating-song-note';
+    noteEl.textContent = symbol;
+
+    // Distribute along the pill (concentrate 15% to 80%)
+    const posX = isBurst ? (12 + Math.random() * 75) : (20 + Math.random() * 60);
+    const size = isBurst ? (14 + Math.random() * 8) : (13 + Math.random() * 7);
+    const dur = isBurst ? (1.5 + Math.random() * 0.7) : (1.8 + Math.random() * 0.9);
+
+    const drift1 = (Math.random() - 0.5) * 16;
+    const drift2 = drift1 + (Math.random() - 0.5) * 22;
+    const drift3 = drift2 + (Math.random() - 0.5) * 26;
+
+    const rot1 = (Math.random() - 0.5) * 28;
+    const rot2 = (Math.random() - 0.5) * 38;
+    const rot3 = (Math.random() - 0.5) * 48;
+
+    noteEl.style.setProperty('--note-x', `${posX}%`);
+    noteEl.style.setProperty('--note-size', `${size}px`);
+    noteEl.style.setProperty('--note-dur', `${dur}s`);
+    noteEl.style.setProperty('--drift-1-x', `${drift1}px`);
+    noteEl.style.setProperty('--drift-2-x', `${drift2}px`);
+    noteEl.style.setProperty('--drift-3-x', `${drift3}px`);
+    noteEl.style.setProperty('--rot-1', `${rot1}deg`);
+    noteEl.style.setProperty('--rot-2', `${rot2}deg`);
+    noteEl.style.setProperty('--rot-3', `${rot3}deg`);
+
+    audioNotesContainer.appendChild(noteEl);
+
+    setTimeout(() => {
+      noteEl.remove();
+    }, dur * 1000);
+  }
+
+  function startSongNotesStream() {
+    if (songNotesInterval) clearInterval(songNotesInterval);
+    // Initial burst of 3 musical notes ascending
+    for (let i = 0; i < 3; i++) {
+      setTimeout(() => emitSongNote(true), i * 110);
+    }
+    songNotesInterval = setInterval(() => {
+      if (isAudioPlaying) {
+        emitSongNote(false);
+      }
+    }, 360);
+  }
+
+  function stopSongNotesStream() {
+    if (songNotesInterval) {
+      clearInterval(songNotesInterval);
+      songNotesInterval = null;
+    }
+  }
+
+  // Hover over audio pill: slight musical note flourish
+  if (audioPill) {
+    audioPill.addEventListener('mouseenter', () => {
+      emitSongNote(true);
+      setTimeout(() => emitSongNote(true), 140);
+    });
+  }
+
+  if (audioEl && audioToggleBtn) {
+    audioEl.volume = 0.25;
+
+    audioToggleBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleAudio();
+    });
+
+    if (audioVolumeSlider) {
+      audioVolumeSlider.addEventListener('input', (e) => {
+        const vol = parseFloat(e.target.value);
+        audioEl.volume = vol;
+        if (vol === 0 && isAudioPlaying) {
+          toggleAudio(false);
+        } else if (vol > 0 && !isAudioPlaying) {
+          toggleAudio(true);
+        }
+      });
+    }
+
+    function stepVolume(delta) {
+      const next = Math.min(1, Math.max(0, Math.round((audioEl.volume + delta) * 20) / 20));
+      audioEl.volume = next;
+      if (audioVolumeSlider) audioVolumeSlider.value = next;
+      if (next === 0 && isAudioPlaying) {
+        toggleAudio(false);
+      } else if (next > 0 && !isAudioPlaying) {
+        toggleAudio(true);
+      }
+    }
+
+    if (audioVolDownBtn) {
+      audioVolDownBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        stepVolume(-0.15);
+      });
+    }
+    if (audioVolUpBtn) {
+      audioVolUpBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        stepVolume(0.15);
+      });
+    }
+  }
+
+  function toggleAudio(forceState) {
+    if (!audioEl) return;
+    const shouldPlay = forceState !== undefined ? forceState : !isAudioPlaying;
+
+    if (shouldPlay) {
+      audioEl.play().then(() => {
+        isAudioPlaying = true;
+        if (audioToggleBtn) {
+          audioToggleBtn.setAttribute('aria-pressed', 'true');
+          audioToggleBtn.setAttribute('aria-label', 'Pause');
+        }
+        if (audioPill) audioPill.classList.add('audio-playing', 'on');
+        startSongNotesStream();
+      }).catch(err => {
+        console.warn('Audio autoplay blocked by browser policy:', err);
+      });
+    } else {
+      audioEl.pause();
+      isAudioPlaying = false;
+      if (audioToggleBtn) {
+        audioToggleBtn.setAttribute('aria-pressed', 'false');
+        audioToggleBtn.setAttribute('aria-label', 'Play');
+      }
+      if (audioPill) audioPill.classList.remove('audio-playing', 'on');
+      stopSongNotesStream();
+    }
+  }
+
+
+  // Start temple flute audio on first gesture or on preloader interaction
+  function unlockAudioOnInteraction() {
+    toggleAudio(true);
+    window.removeEventListener('click', unlockAudioOnInteraction);
+    window.removeEventListener('keydown', unlockAudioOnInteraction);
+    window.removeEventListener('touchstart', unlockAudioOnInteraction);
+  }
+  window.addEventListener('click', unlockAudioOnInteraction, { once: true });
+  window.addEventListener('keydown', unlockAudioOnInteraction, { once: true });
+  window.addEventListener('touchstart', unlockAudioOnInteraction, { once: true });
+
+  // Attempt initial audio boot
+  toggleAudio(true);
+
+  // ══════════════════════════════════════════════════════════════
+  // ROYAL INSTANT HERITAGE SEARCH BAR ENGINE (WITH ANIMATED LOTTIE)
+  // ══════════════════════════════════════════════════════════════
+  const navSearchBar = document.getElementById('navSearchBar');
+  const navSearchInput = document.getElementById('navSearchInput');
+  const navSearchClear = document.getElementById('navSearchClear');
+  const navSearchDropdown = document.getElementById('navSearchDropdown');
+  const navSearchLottie = document.getElementById('navSearchLottie');
+
+  let searchLottieAnim = null;
+  let selectedSearchIndex = -1;
+
+  // Curated searchable heritage catalog
+  const heritageSearchIndex = [
+    { title: 'Vittala Stone Chariot (Hampi)', type: 'monument', model: 'chariot', target: '#monuments3d', category: '🏛️ 3D Monument', desc: '16th century Garuda shrine with rotating stone wheels & musical pillars' },
+    { title: 'Amba Vilas Palace (Mysore)', type: 'monument', model: 'palace', target: '#monuments3d', category: '🏛️ 3D Monument', desc: 'Seat of Wadiyars with stained glass, rosewood ceilings & 97,000 bulbs' },
+    { title: 'Gol Gumbaz (Vijayapura)', type: 'monument', model: 'dome', target: '#monuments3d', category: '🏛️ 3D Monument', desc: 'World’s 2nd largest dome with 11-fold acoustic Whispering Gallery' },
+    { title: 'Chennakeshava Temple (Belur)', type: 'section', target: '#heritage', category: '🛕 Sacred Ensemble', desc: 'Soapstone masterpiece of Hoysala architecture with 42 Madanika statues' },
+    { title: 'Badami Cave Temples', type: 'section', target: '#heritage', category: '🛕 Chalukya Heritage', desc: '6th-century cliff-cut red sandstone sanctuaries overlooking Agastya Lake' },
+    { title: 'Pattadakal UNESCO Temples', type: 'section', target: '#heritage', category: '🛕 UNESCO Site', desc: 'Fusion of Nagara and Dravidian temple architecture on Malaprabha river' },
+    { title: 'Gommateshwara Bahubali Monolith', type: 'section', target: '#heritage', category: '🛕 Sacred Heritage', desc: '57-ft monolithic granite Gommateshwara statue sculpted in 981 CE' },
+    { title: 'Chitradurga Stone Fortress', type: 'section', target: '#heritage', category: '🏰 Forts & Legends', desc: 'Yelu Suttina Kote seven-fold citadel preserved by heroine Onake Obavva' },
+    { title: 'Royal Mysore Pak', type: 'section', target: '#food', category: '🍲 Royal Flavour', desc: 'Ghee-soaked gram flour delicacy born in the royal kitchens of Wadiyar kings' },
+    { title: 'Bisi Bele Bath', type: 'section', target: '#food', category: '🍲 Heritage Cuisine', desc: 'Aromatic spicy hot lentil rice cooked with pure desi ghee and tamarind' },
+    { title: 'Ragi Mudde & Saaru', type: 'section', target: '#food', category: '🍲 Earthy Nutrition', desc: 'Steamed finger millet spheres with aromatic spiced lentil greens saaru' },
+    { title: 'Dharwad Peda', type: 'section', target: '#food', category: '🍲 GI-Tagged Sweet', desc: 'Caramelized reduced milk confection dusted in powdered bura sugar' },
+    { title: 'Davangere Benne Dosa', type: 'section', target: '#food', category: '🍲 Iconic Breakfast', desc: 'Crisp golden wood-fired crepe generously basted in freshly churned butter' },
+    { title: 'Channapatna Wooden Toys', type: 'section', target: '#crafts', category: '🎨 GI-Tagged Craft', desc: 'Ivory-wood turned traditional toys lacquered with non-toxic vegetable dyes' },
+    { title: 'Kinhal Lacquered Woodcraft', type: 'section', target: '#crafts', category: '🎨 Chitragar Legacy', desc: 'Vijayanagara empire wooden figurines coated with liquid gold and tamarind paste' },
+    { title: 'Mysore Pure Silk', type: 'section', target: '#crafts', category: '🎨 Royal Weaves', desc: 'Lustrous Mulberry silk sarees woven with authentic pure gold zari borders' },
+    { title: 'Bidriware Silver Inlay', type: 'section', target: '#crafts', category: '🎨 Bahmani Metallics', desc: 'Zinc-copper alloy blackened with Bidar fort mud and inlaid with pure silver' },
+    { title: 'Yakshagana Traditional Theatre', type: 'section', target: '#crafts', category: '🎭 Living Folklore', desc: 'Coastal theatrical dance drama featuring elaborate makeup, turbans and chande' },
+    { title: 'Interactive 3D Monument Viewer', type: 'section', target: '#monuments3d', category: '🏛️ 3D Studio', desc: 'Rotate, zoom, and inspect photogrammetric 3D models with day/golden/night lighting' },
+    { title: 'Temple Flute Song Ambiance', type: 'audio', target: '#audioPill', category: '🎵 Flute Melodies', desc: 'Ambient royal temple flute background music with cascading song notes' },
+    { title: 'Karnataka Interactive Heritage Map', type: 'section', target: '#map', category: '🗺️ Map Exploration', desc: 'Explore historical dynasties, temples, and geographic districts across Karnataka' },
+    { title: 'Ask Lipi AI Assistant', type: 'lipi', target: '#chatbotGlassWindow', category: '🤖 Heritage AI', desc: 'Consult ancient inscriptions and Karnataka historical intelligence' }
+  ];
+
+  // Initialize Animated Lottie Search Icon
+  if (navSearchLottie && typeof lottie !== 'undefined') {
+    fetch('assets/animations/search.json')
+      .then(res => res.json())
+      .then(animJson => {
+        // Hide fallback SVG icon
+        const fallback = navSearchLottie.querySelector('.nav-search-fallback-icon');
+        if (fallback) fallback.style.display = 'none';
+
+        searchLottieAnim = lottie.loadAnimation({
+          container: navSearchLottie,
+          renderer: 'svg',
+          loop: false,
+          autoplay: false,
+          animationData: animJson
+        });
+      })
+      .catch(err => {
+        console.warn('Lottie search icon animation note:', err);
+      });
+  }
+
+  function renderSearchResults(query) {
+    if (!navSearchDropdown) return;
+    const clean = query.trim().toLowerCase();
+
+    if (!clean) {
+      navSearchDropdown.classList.remove('open');
+      navSearchDropdown.innerHTML = '';
+      if (navSearchClear) navSearchClear.style.display = 'none';
+      selectedSearchIndex = -1;
+      return;
+    }
+
+    if (navSearchClear) navSearchClear.style.display = 'flex';
+
+    const matches = heritageSearchIndex.filter(item => {
+      return item.title.toLowerCase().includes(clean) ||
+             item.desc.toLowerCase().includes(clean) ||
+             item.category.toLowerCase().includes(clean);
+    });
+
+    selectedSearchIndex = -1;
+    navSearchDropdown.innerHTML = '';
+
+    if (matches.length === 0) {
+      const emptyEl = document.createElement('div');
+      emptyEl.className = 'search-result-empty';
+      emptyEl.innerHTML = `No direct archive match for "<strong>${escapeHtml(query)}</strong>".<br/><span style="color:var(--accent-gold); font-size:0.75rem; font-weight:600;">✦ Click or press Enter to ask Lipi AI ✦</span>`;
+      emptyEl.addEventListener('click', () => {
+        navSearchDropdown.classList.remove('open');
+        openLipiChat();
+        processLipiQuery(query);
+      });
+      navSearchDropdown.appendChild(emptyEl);
+    } else {
+      matches.forEach((item, idx) => {
+        const itemEl = document.createElement('div');
+        itemEl.className = 'search-result-item';
+        itemEl.dataset.index = idx;
+        itemEl.innerHTML = `
+          <div class="search-result-main">
+            <span class="search-result-title">${escapeHtml(item.title)}</span>
+            <span class="search-result-desc">${escapeHtml(item.desc)}</span>
+          </div>
+          <span class="search-result-badge">${item.category}</span>
+        `;
+
+        itemEl.addEventListener('click', () => {
+          selectSearchResult(item);
+        });
+
+        navSearchDropdown.appendChild(itemEl);
+      });
+    }
+
+    navSearchDropdown.classList.add('open');
+  }
+
+  function selectSearchResult(item) {
+    if (!item) return;
+    navSearchDropdown?.classList.remove('open');
+    if (navSearchInput) navSearchInput.blur();
+
+    if (item.type === 'monument') {
+      const targetSec = document.querySelector(item.target);
+      if (targetSec) {
+        targetSec.scrollIntoView({ behavior: 'smooth' });
+      }
+      if (typeof loadMonumentModel === 'function' && item.model) {
+        loadMonumentModel(item.model);
+        document.querySelectorAll('.monument-chip-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.model === item.model);
+        });
+      }
+    } else if (item.type === 'section') {
+      const targetSec = document.querySelector(item.target);
+      if (targetSec) {
+        targetSec.scrollIntoView({ behavior: 'smooth' });
+      }
+    } else if (item.type === 'lipi') {
+      openLipiChat();
+    } else if (item.type === 'audio') {
+      toggleAudio();
+    }
+  }
+
+  if (navSearchInput) {
+    navSearchInput.addEventListener('input', (e) => {
+      renderSearchResults(e.target.value);
+    });
+
+    navSearchInput.addEventListener('focus', () => {
+      navSearchBar?.classList.add('is-focused');
+      searchLottieAnim?.playSegments([0, 32], true);
+      if (navSearchInput.value.trim()) {
+        renderSearchResults(navSearchInput.value);
+      }
+    });
+
+    navSearchInput.addEventListener('blur', () => {
+      setTimeout(() => {
+        navSearchBar?.classList.remove('is-focused');
+        navSearchDropdown?.classList.remove('open');
+      }, 200);
+    });
+
+    navSearchInput.addEventListener('keydown', (e) => {
+      const items = navSearchDropdown?.querySelectorAll('.search-result-item');
+      if (!items || items.length === 0) {
+        if (e.key === 'Enter') {
+          const val = navSearchInput.value.trim();
+          if (val) {
+            navSearchDropdown?.classList.remove('open');
+            openLipiChat();
+            processLipiQuery(val);
+          }
+        }
+        return;
+      }
+
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        selectedSearchIndex = (selectedSearchIndex + 1) % items.length;
+        items.forEach((el, idx) => el.classList.toggle('selected', idx === selectedSearchIndex));
+        items[selectedSearchIndex]?.scrollIntoView({ block: 'nearest' });
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        selectedSearchIndex = (selectedSearchIndex - 1 + items.length) % items.length;
+        items.forEach((el, idx) => el.classList.toggle('selected', idx === selectedSearchIndex));
+        items[selectedSearchIndex]?.scrollIntoView({ block: 'nearest' });
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        if (selectedSearchIndex >= 0 && items[selectedSearchIndex]) {
+          items[selectedSearchIndex].click();
+        } else {
+          items[0]?.click();
+        }
+      } else if (e.key === 'Escape') {
+        navSearchDropdown?.classList.remove('open');
+        navSearchInput.blur();
+      }
+    });
+  }
+
+  if (navSearchClear) {
+    navSearchClear.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (navSearchInput) {
+        navSearchInput.value = '';
+        renderSearchResults('');
+        navSearchInput.focus();
+      }
+    });
+  }
+
+  // Global keyboard shortcut: Ctrl+K, Cmd+K, or "/"
+  window.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      navSearchInput?.focus();
+      navSearchInput?.select();
+    } else if (e.key === '/' && document.activeElement !== navSearchInput && !['input', 'textarea'].includes(document.activeElement.tagName.toLowerCase())) {
+      e.preventDefault();
+      navSearchInput?.focus();
+    }
+  });
+
+  // ══════════════════════════════════════════════════════════════
+  // 1. ROYAL CRIMSON & GOLD PRELOADER (KALA SMRITI) & AUTO INTRO
+  // ══════════════════════════════════════════════════════════════
+  const stage = document.getElementById('stage');
+  const stageTitle = document.getElementById('title');
+  const fillEl = document.getElementById('fill');
+  const pctEl = document.getElementById('pct');
+  const pbEl = document.getElementById('pb');
+  const wordEl = document.getElementById('word');
+  const stopsEl = document.getElementById('stops');
+  const skipBtn = document.getElementById('skipPreloaderBtn');
+  let preloaderDismissed = false;
+  let particleAnimFrame = null;
+  let progressRaf = null;
+
+  // Staggered letters for 'Kala Smriti'
+  if (stageTitle && stageTitle.children.length === 0) {
+    [...'Kala Smriti'].forEach((c, i) => {
+      const s = document.createElement('span');
+      s.textContent = c === ' ' ? '\u00a0' : c;
+      if (c === ' ') s.className = 'sp';
+      s.setAttribute('aria-hidden', 'true');
+      s.style.animationDelay = (2.2 + i * 0.1) + 's';
+      stageTitle.appendChild(s);
+    });
+  }
+
+  // Sacred Mandala SVG geometric construction
+  const NS = 'http://www.w3.org/2000/svg';
+  function createSvgEl(p, t, a) {
+    const e = document.createElementNS(NS, t);
+    for (const k in a) e.setAttribute(k, a[k]);
+    p.appendChild(e);
+    return e;
+  }
+  const g1 = document.getElementById('m1');
+  const g2 = document.getElementById('m2');
+  const g3 = document.getElementById('m3');
+  if (g1 && g2 && g3 && g1.children.length === 0) {
+    const st = { fill: 'none', stroke: '#e9b65b', 'stroke-width': 0.6, pathLength: 1, class: 'draw' };
+    createSvgEl(g1, 'circle', { ...st, r: 96 });
+    createSvgEl(g1, 'circle', { ...st, r: 92, 'stroke-opacity': 0.5 });
+    for (let i = 0; i < 24; i++) {
+      const a = i * 15;
+      createSvgEl(g1, 'circle', {
+        cx: 94 * Math.cos(a * Math.PI / 180),
+        cy: 94 * Math.sin(a * Math.PI / 180),
+        r: 1.6,
+        fill: '#f7e0a3',
+        opacity: 0.9
+      });
+    }
+    for (let i = 0; i < 16; i++) {
+      const g = createSvgEl(g2, 'g', { transform: 'rotate(' + (i * 22.5) + ')' });
+      createSvgEl(g, 'path', { ...st, d: 'M0-70 C9-80 9-90 0-100 C-9-90 -9-80 0-70Z', 'stroke-width': 0.8 });
+    }
+    createSvgEl(g2, 'circle', { ...st, r: 70, 'stroke-opacity': 0.6 });
+    for (let i = 0; i < 12; i++) {
+      const g = createSvgEl(g3, 'g', { transform: 'rotate(' + (i * 30) + ')' });
+      createSvgEl(g, 'path', { ...st, d: 'M0-82 L5-88 0-94 -5-88Z', 'stroke-opacity': 0.85 });
+      createSvgEl(g, 'path', { ...st, d: 'M0-62 Q8-70 0-80 Q-8-70 0-62Z', 'stroke-opacity': 0.55 });
+    }
+  }
+
+  // Golden embers & sparks canvas animation
+  const cv = document.getElementById('fx');
+  if (cv) {
+    const cx = cv.getContext('2d');
+    let W, H, P = [];
+    function resizeCanvas() {
+      const d = Math.min(window.devicePixelRatio || 1, 2);
+      W = cv.width = window.innerWidth * d;
+      H = cv.height = window.innerHeight * d;
+      cx.setTransform(1, 0, 0, 1, 0, 0);
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function makeParticle(init) {
+      return {
+        x: Math.random() * W,
+        y: init ? Math.random() * H : H + 20,
+        r: (Math.random() * 2.4 + 0.6) * (W / 1000 + 0.6),
+        vy: Math.random() * 0.7 + 0.25,
+        vx: (Math.random() - 0.5) * 0.3,
+        p: Math.random() * 6.28,
+        a: Math.random() * 0.7 + 0.3
+      };
+    }
+    for (let i = 0; i < 90; i++) P.push(makeParticle(true));
+
+    function renderParticles() {
+      if (preloaderDismissed) return;
+      cx.clearRect(0, 0, W, H);
+      cx.globalCompositeOperation = 'lighter';
+      for (const p of P) {
+        p.y -= p.vy;
+        p.p += 0.03;
+        p.x += p.vx + Math.sin(p.p) * 0.4;
+        if (p.y < -20) Object.assign(p, makeParticle(false));
+        const g = cx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 5);
+        const f = p.a * (0.6 + 0.4 * Math.sin(p.p * 2));
+        g.addColorStop(0, 'rgba(255,226,150,' + f + ')');
+        g.addColorStop(0.3, 'rgba(233,150,50,' + (f * 0.45) + ')');
+        g.addColorStop(1, 'rgba(233,120,40,0)');
+        cx.fillStyle = g;
+        cx.beginPath();
+        cx.arc(p.x, p.y, p.r * 5, 0, 6.28);
+        cx.fill();
+      }
+      particleAnimFrame = requestAnimationFrame(renderParticles);
+    }
+    renderParticles();
+  }
+
+  // Heritage Diya Milestone Stops
+  const stops = ['Hampi', 'Belur', 'Mysuru', 'Badami', 'Pattadakal'];
+  if (stopsEl && stopsEl.children.length === 0) {
+    stops.forEach((n, i) => {
+      const d = document.createElement('div');
+      d.className = 'stop';
+      d.style.left = (i * 25) + '%';
+      d.innerHTML = '<i class="diya"></i><span>' + n + '</span>';
+      stopsEl.appendChild(d);
+    });
+  }
+
+  const words = [
+    'Awakening the stones…',
+    'Lighting the lamps of Hampi…',
+    'Tracing the carvings of Belur…',
+    'Gathering songs of Mysuru…',
+    'Unfolding the stories of Badami…',
+    'Welcoming you to Kala Smriti…'
+  ];
+
+  function dismissPreloaderAndStart() {
+    if (preloaderDismissed) return;
+    preloaderDismissed = true;
+    if (particleAnimFrame) cancelAnimationFrame(particleAnimFrame);
+    if (progressRaf) cancelAnimationFrame(progressRaf);
+
+    // Apply shimmer directly to the real website structure as the preloader exits
+    document.body.classList.add('is-skeleton-loading');
+
+    if (stage) {
+      stage.classList.add('fade-out');
+      setTimeout(() => {
+        stage.style.display = 'none';
+        setTimeout(() => {
+          document.body.classList.remove('is-skeleton-loading');
+          setTimeout(launchAutoIntro, 50);
+        }, 380);
+      }, 350);
+    } else {
+      setTimeout(() => {
+        document.body.classList.remove('is-skeleton-loading');
+        launchAutoIntro();
+      }, 380);
+    }
+  }
+
+  if (skipBtn) {
+    skipBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      dismissPreloaderAndStart();
+    });
+  }
+
+  // Loading progress interpolation
+  const duration = 1300;
+  const startTime = performance.now() + 250;
+  let wordIndex = -1;
+
+  function progressLoop(now) {
+    if (preloaderDismissed) return;
+    const progress = Math.min(Math.max((now - startTime) / duration, 0), 1);
+    // Smooth ease-in-out
+    const eased = progress < 0.5 ? 2 * progress * progress : 1 - Math.pow(-2 * progress + 2, 2) / 2;
+    const pct = Math.round(eased * 100);
+
+    if (fillEl) fillEl.style.width = pct + '%';
+    if (pctEl) pctEl.textContent = pct + '%';
+    if (pbEl) pbEl.setAttribute('aria-valuenow', pct);
+
+    document.querySelectorAll('#stage .stop').forEach((s, idx) => {
+      s.classList.toggle('lit', pct >= Math.max(1, idx * 25));
+    });
+
+    const wIdx = Math.min(words.length - 1, Math.floor(progress * words.length));
+    if (wIdx !== wordIndex) {
+      wordIndex = wIdx;
+      if (wordEl) {
+        wordEl.style.opacity = '0';
+        wordEl.style.transform = 'translateY(6px)';
+        setTimeout(() => {
+          if (wordEl) {
+            wordEl.textContent = words[wIdx];
+            wordEl.style.opacity = '1';
+            wordEl.style.transform = 'none';
+          }
+        }, 250);
+      }
+    }
+
+    if (progress < 1) {
+      progressRaf = requestAnimationFrame(progressLoop);
+    } else {
+      setTimeout(dismissPreloaderAndStart, 400);
+    }
+  }
+  progressRaf = requestAnimationFrame(progressLoop);
+
+
+
+  // ══════════════════════════════════════════════════════════════
+  // CINEMATIC INTRO VIDEO CONTROLLER
+  // ══════════════════════════════════════════════════════════════
+  const watchIntroBtn = document.getElementById('watchIntroBtn');
+  const videoModalOverlay = document.getElementById('videoModalOverlay');
+  const videoModalDismissBtn = document.getElementById('videoModalDismissBtn');
+  const skipIntroBtn = document.getElementById('skipIntroBtn');
+  const introVideo = document.getElementById('introVideoPlayer');
+
+  function launchAutoIntro() {
+    // 1. Automatically start the dreamy temple flute song
+    toggleAudio(true);
+
+    // 2. Open and play the cinematic intro video
+    if (videoModalOverlay && introVideo) {
+      videoModalOverlay.classList.add('active');
+      introVideo.currentTime = 0;
+      const playPromise = introVideo.play();
+      if (playPromise !== undefined) {
+        playPromise.catch(() => {
+          // If browser restricts unmuted video autoplay before gesture, play muted so visual displays
+          introVideo.muted = true;
+          introVideo.play().catch(() => {});
+        });
+      }
+
+      // Automatically transition to the sanctuary when the intro video finishes
+      introVideo.onended = () => {
+        closeVideoModal();
+      };
+    }
+  }
+
+  function closeVideoModal() {
+    if (videoModalOverlay) videoModalOverlay.classList.remove('active');
+    if (introVideo) {
+      introVideo.pause();
+      try {
+        introVideo.currentTime = 0;
+      } catch (e) {}
+    }
+    // Ensure the dreamy temple flute keeps playing
+    toggleAudio(true);
+  }
+
+  if (watchIntroBtn) {
+    watchIntroBtn.addEventListener('click', () => {
+      if (videoModalOverlay && introVideo) {
+        videoModalOverlay.classList.add('active');
+        introVideo.currentTime = 0;
+        introVideo.muted = false;
+        introVideo.play().catch(() => {});
+      }
+    });
+  }
+
+  if (videoModalDismissBtn) {
+    videoModalDismissBtn.addEventListener('click', closeVideoModal);
+  }
+
+  if (skipIntroBtn) {
+    skipIntroBtn.addEventListener('click', closeVideoModal);
+  }
+
+  if (videoModalOverlay) {
+    videoModalOverlay.addEventListener('click', (e) => {
+      if (e.target === videoModalOverlay) closeVideoModal();
+    });
+  }
+
+
+
+  // ══════════════════════════════════════════════════════════════
+  // 1. DAY / ROYAL NIGHT THEME CONTROLLER
+  // ══════════════════════════════════════════════════════════════
+  const themeToggleBtn = document.getElementById('themeToggleBtn');
+  const htmlEl = document.documentElement;
+  
+  const savedTheme = localStorage.getItem('ks_theme') || 'night';
+  setTheme(savedTheme);
+
+  if (themeToggleBtn) {
+    themeToggleBtn.addEventListener('click', () => {
+      const currentTheme = htmlEl.getAttribute('data-theme') || 'night';
+      const newTheme = currentTheme === 'night' ? 'day' : 'night';
+      setTheme(newTheme);
+      localStorage.setItem('ks_theme', newTheme);
+    });
+  }
+
+  function setTheme(theme) {
+    htmlEl.setAttribute('data-theme', theme);
+    if (themeToggleBtn) {
+      themeToggleBtn.textContent = theme === 'night' ? '🌙' : '☀️';
+      themeToggleBtn.title = theme === 'night' ? 'Switch to Daylight Mode' : 'Switch to Royal Night Mode';
+    }
+    // Synchronize 3D monument viewer if initialized
+    if (typeof applyLightingMode === 'function') {
+      applyLightingMode(theme === 'night' ? 'night' : 'day');
+      const lightChips = document.querySelectorAll('.lighting-mode-chip');
+      lightChips.forEach(c => {
+        c.classList.toggle('active', c.dataset.light === (theme === 'night' ? 'night' : 'day'));
+      });
+    }
+  }
+
+  // ══════════════════════════════════════════════════════════════
+  // 2. NAVBAR SCROLL EFFECT
+  // ══════════════════════════════════════════════════════════════
+  const royalNavbar = document.getElementById('royalNavbar');
+  window.addEventListener('scroll', () => {
+    if (royalNavbar) {
+      if (window.scrollY > 40) {
+        royalNavbar.classList.add('scrolled');
+      } else {
+        royalNavbar.classList.remove('scrolled');
+      }
+    }
+  }, { passive: true });
+
+  // ══════════════════════════════════════════════════════════════
+  // 4. INTERACTIVE 3D MONUMENT VIEWER (THREE.JS + ORBITCONTROLS)
+  // ══════════════════════════════════════════════════════════════
+  const monumentCanvas = document.getElementById('monument3DCanvas');
+  let monScene, monCamera, monRenderer, monControls;
+  let currentModelGroup = null;
+  let monDirLight, monAmbLight, monPointLight, monFillLight;
+  let isAutoRotating = true;
+  let currentModelType = 'chariot';
+  let currentLightMode = 'day';
+
+  // In-Memory Model Cache for instant switching
+  let cachedChariotGLB = null;
+  let cachedPalaceGLB = null;
+  let cachedDomeGLB = null;
+
+  const monumentFacts = {
+    chariot: {
+      title: "Vittala Stone Chariot (Hampi)",
+      desc: "Carved from solid granite in 16th century CE during King Krishnadevaraya's reign, this magnificent shrine dedicated to Garuda once had stone wheels that rotated freely on their axles. Featured on India's ₹50 currency note."
+    },
+    palace: {
+      title: "Amba Vilas Palace (Mysore)",
+      desc: "The Indo-Saracenic royal seat of the Wadiyar dynasty designed by Henry Irwin. Crowned with marble cupolas, stained glass peacock domes, and illuminated with 97,000 golden incandescent bulbs during Dasara festivities."
+    },
+    dome: {
+      title: "Gol Gumbaz (Vijayapura)",
+      desc: "Completed in 1656 CE, this mausoleum of Mohammed Adil Shah boasts the world's second-largest unsupported dome (44m diameter). Its fabled Whispering Gallery reverberates the softest whisper up to 11 times."
+    }
+  };
+
+  if (monumentCanvas && typeof THREE !== 'undefined') {
+    initMonumentViewer();
+  }
+
+  function initMonumentViewer() {
+    const container = monumentCanvas.parentElement;
+    const width = container.clientWidth || 800;
+    const height = container.clientHeight || 580;
+
+    monScene = new THREE.Scene();
+    monScene.background = null;
+
+    monCamera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
+    monCamera.position.set(2.8, 2.2, 5.2);
+
+    monRenderer = new THREE.WebGLRenderer({ canvas: monumentCanvas, alpha: true, antialias: true });
+    monRenderer.setSize(width, height);
+    monRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+    if (typeof THREE.sRGBEncoding !== 'undefined') {
+      monRenderer.outputEncoding = THREE.sRGBEncoding;
+    }
+    if (typeof THREE.ACESFilmicToneMapping !== 'undefined') {
+      monRenderer.toneMapping = THREE.ACESFilmicToneMapping;
+      monRenderer.toneMappingExposure = 1.35;
+    }
+
+    if (typeof THREE.OrbitControls !== 'undefined') {
+      monControls = new THREE.OrbitControls(monCamera, monRenderer.domElement);
+      monControls.enableDamping = true;
+      monControls.dampingFactor = 0.05;
+      monControls.autoRotate = true;
+      monControls.autoRotateSpeed = 1.2;
+      monControls.minDistance = 2.2;
+      monControls.maxDistance = 14;
+      monControls.target.set(0, 1.25, 0);
+    }
+
+    // Balanced Royal Heritage Lighting
+    monAmbLight = new THREE.AmbientLight(0xfff8f0, 1.35);
+    monScene.add(monAmbLight);
+
+    monDirLight = new THREE.DirectionalLight(0xfffaed, 2.0);
+    monDirLight.position.set(6, 8, 5);
+    monScene.add(monDirLight);
+
+    monFillLight = new THREE.DirectionalLight(0xeef4ff, 1.1);
+    monFillLight.position.set(-6, 6, -5);
+    monScene.add(monFillLight);
+
+    monPointLight = new THREE.PointLight(0xc28b48, 1.5, 20);
+    monPointLight.position.set(0, 5, 0);
+    monScene.add(monPointLight);
+
+    // Initial load: Vittala Stone Chariot (Hampi)
+    loadMonumentModel('chariot');
+
+    // Sidebar Model Selectors
+    const modelBtns = document.querySelectorAll('.monument-chip-btn');
+    modelBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        modelBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const model = btn.dataset.model;
+        currentModelType = model;
+        loadMonumentModel(model);
+        updateMonumentFacts(model);
+      });
+    });
+
+    // Lighting Mode Chips
+    const lightChips = document.querySelectorAll('.lighting-mode-chip');
+    lightChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        lightChips.forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        const mode = chip.dataset.light;
+        currentLightMode = mode;
+        applyLightingMode(mode);
+      });
+    });
+
+    // Auto-Rotate Button
+    const rotateBtn = document.getElementById('toggleAutoRotateBtn');
+    if (rotateBtn) {
+      rotateBtn.addEventListener('click', () => {
+        isAutoRotating = !isAutoRotating;
+        if (monControls) monControls.autoRotate = isAutoRotating;
+        rotateBtn.textContent = isAutoRotating ? 'Pause ⏸' : 'Auto-Rotate ▶';
+      });
+    }
+
+    // Reset Camera View Button
+    const resetBtn = document.getElementById('resetCameraBtn');
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        resetCameraView();
+      });
+    }
+
+    // Animation Loop
+    function animateMonument() {
+      requestAnimationFrame(animateMonument);
+      if (monControls) monControls.update();
+      monRenderer.render(monScene, monCamera);
+    }
+    animateMonument();
+
+    // Window Resize Handler
+    window.addEventListener('resize', () => {
+      const w = container.clientWidth;
+      const h = container.clientHeight || 580;
+      monCamera.aspect = w / h;
+      monCamera.updateProjectionMatrix();
+      monRenderer.setSize(w, h);
+    });
+  }
+
+  function resetCameraView() {
+    if (!monCamera || !monControls) return;
+    if (currentModelType === 'chariot') {
+      monCamera.position.set(2.8, 2.2, 5.2);
+      monControls.target.set(0, 1.25, 0);
+    } else if (currentModelType === 'palace') {
+      monCamera.position.set(2.8, 2.4, 5.2);
+      monControls.target.set(0, 1.1, 0);
+    } else if (currentModelType === 'dome') {
+      monCamera.position.set(3.2, 2.5, 6.2);
+      monControls.target.set(0, 1.45, 0);
+    }
+    monControls.update();
+  }
+
+  function updateMonumentFacts(modelKey) {
+    const data = monumentFacts[modelKey];
+    if (!data) return;
+    const t = document.getElementById('monumentFactTitle');
+    const d = document.getElementById('monumentFactDesc');
+    if (t) t.textContent = data.title;
+    if (d) d.textContent = data.desc;
+
+    // Update 3D model export & download link
+    const dlBtn = document.getElementById('downloadModelBtn');
+    if (dlBtn) {
+      const fileMap = {
+        chariot: 'assets/models/chariot.glb',
+        palace: 'assets/models/mysore_palace.glb',
+        dome: 'assets/models/gol_gumbaz.glb'
+      };
+      const fileName = fileMap[modelKey] || 'assets/models/chariot.glb';
+      dlBtn.href = fileName;
+      dlBtn.download = fileName.split('/').pop();
+      dlBtn.title = `Download ${data.title} (.GLB) for external 3D software or other websites`;
+    }
+  }
+
+  window.applyLightingMode = function(mode) {
+    if (!monAmbLight || !monDirLight || !monPointLight) return;
+
+    if (mode === 'day') {
+      monAmbLight.color.setHex(0xfff8f0);
+      monAmbLight.intensity = 1.35;
+      monDirLight.color.setHex(0xfffaed);
+      monDirLight.intensity = 2.0;
+      if (monFillLight) {
+        monFillLight.color.setHex(0xeef4ff);
+        monFillLight.intensity = 1.1;
+      }
+      setMaterialMode(false);
+    } else if (mode === 'night') {
+      monAmbLight.color.setHex(0x1a2238);
+      monAmbLight.intensity = 0.55;
+      monDirLight.color.setHex(0xc28b48);
+      monDirLight.intensity = 2.2;
+      if (monFillLight) {
+        monFillLight.color.setHex(0x8a4930);
+        monFillLight.intensity = 0.8;
+      }
+      monPointLight.color.setHex(0xc28b48);
+      monPointLight.intensity = 2.0;
+      setMaterialMode(false);
+    } else if (mode === 'wireframe') {
+      monAmbLight.intensity = 1.4;
+      if (monFillLight) monFillLight.intensity = 1.0;
+      setMaterialMode(true);
+    }
+  };
+
+  function setMaterialMode(isWireframe) {
+    if (!currentModelGroup) return;
+    currentModelGroup.traverse(child => {
+      if (child.isMesh && child.material) {
+        child.material.wireframe = isWireframe;
+        if (isWireframe) {
+          child.material.color.setHex(0xc28b48);
+        } else {
+          if (child.userData.hasMap) {
+            child.material.color.setHex(0xffffff);
+          } else if (child.userData.origColor !== undefined) {
+            child.material.color.setHex(child.userData.origColor);
+          }
+        }
+      }
+    });
+  }
+
+  // ══════════════════════════════════════════════════════════════
+  // PROCEDURAL 3D ARCHITECTURAL FALLBACK MODELS (FOR FILE:// & OFFLINE)
+  // ══════════════════════════════════════════════════════════════
+function buildStoneChariotModel(group) {
+    const graniteMat = new THREE.MeshStandardMaterial({
+      color: 0x9e8a75,
+      roughness: 0.85,
+      metalness: 0.1
+    });
+    const goldOrnamentMat = new THREE.MeshStandardMaterial({
+      color: 0xd4af37,
+      metalness: 0.7,
+      roughness: 0.3
+    });
+
+    // 1. Plinth / Stepped Base Platform
+    const plinthGeo = new THREE.BoxGeometry(3.6, 0.45, 4.4);
+    const plinth = new THREE.Mesh(plinthGeo, graniteMat);
+    plinth.position.y = 0.225;
+    plinth.userData.origColor = 0x9e8a75;
+    group.add(plinth);
+
+    // Upper platform frieze
+    const friezeGeo = new THREE.BoxGeometry(3.2, 0.3, 4.0);
+    const frieze = new THREE.Mesh(friezeGeo, graniteMat);
+    frieze.position.y = 0.6;
+    frieze.userData.origColor = 0x9e8a75;
+    group.add(frieze);
+
+    // 2. Four Giant Stone Wheels with Spokes and Carved Hubs
+    const wheelGeo = new THREE.CylinderGeometry(0.72, 0.72, 0.25, 24);
+    wheelGeo.rotateZ(Math.PI / 2);
+    const hubGeo = new THREE.CylinderGeometry(0.25, 0.25, 0.35, 16);
+    hubGeo.rotateZ(Math.PI / 2);
+
+    const wheelOffsets = [
+      { x: -1.8, z: 1.3 },
+      { x: 1.8, z: 1.3 },
+      { x: -1.8, z: -1.3 },
+      { x: 1.8, z: -1.3 }
+    ];
+
+    wheelOffsets.forEach(pos => {
+      const wheel = new THREE.Mesh(wheelGeo, graniteMat);
+      wheel.position.set(pos.x, 0.72, pos.z);
+      wheel.userData.origColor = 0x9e8a75;
+      group.add(wheel);
+
+      const hub = new THREE.Mesh(hubGeo, goldOrnamentMat);
+      hub.position.set(pos.x, 0.72, pos.z);
+      hub.userData.origColor = 0xd4af37;
+      group.add(hub);
+    });
+
+    // 3. Central Shrine Chamber
+    const chamberGeo = new THREE.BoxGeometry(2.4, 1.8, 2.6);
+    const chamber = new THREE.Mesh(chamberGeo, graniteMat);
+    chamber.position.set(0, 1.65, -0.2);
+    chamber.userData.origColor = 0x9e8a75;
+    group.add(chamber);
+
+    // 4. Dravidian Tiered Vimana / Shikhara Roof
+    const roofT1Geo = new THREE.BoxGeometry(2.1, 0.45, 2.3);
+    const roofT1 = new THREE.Mesh(roofT1Geo, graniteMat);
+    roofT1.position.set(0, 2.75, -0.2);
+    roofT1.userData.origColor = 0x9e8a75;
+    group.add(roofT1);
+
+    const roofT2Geo = new THREE.BoxGeometry(1.6, 0.45, 1.8);
+    const roofT2 = new THREE.Mesh(roofT2Geo, graniteMat);
+    roofT2.position.set(0, 3.2, -0.2);
+    roofT2.userData.origColor = 0x9e8a75;
+    group.add(roofT2);
+
+    // Kalasa / Golden Pinnacle Finial
+    const kalasaGeo = new THREE.ConeGeometry(0.3, 0.75, 16);
+    const kalasa = new THREE.Mesh(kalasaGeo, goldOrnamentMat);
+    kalasa.position.set(0, 3.8, -0.2);
+    kalasa.userData.origColor = 0xd4af37;
+    group.add(kalasa);
+
+    // 5. Front Temple Elephants
+    const eleMat = new THREE.MeshStandardMaterial({ color: 0x82705e, roughness: 0.9 });
+    [-0.6, 0.6].forEach(ex => {
+      const ele = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.6, 0.9), eleMat);
+      ele.position.set(ex, 0.65, 1.8);
+      ele.userData.origColor = 0x82705e;
+      group.add(ele);
+    });
+  }
+
+  // ── 3D Procedural Model 2: Mysore Palace (Amba Vilas) ──
+  function buildMysorePalaceModel(group) {
+    const palaceStoneMat = new THREE.MeshStandardMaterial({
+      color: 0xd6c2a8,
+      roughness: 0.65,
+      metalness: 0.15
+    });
+    const goldDomeMat = new THREE.MeshStandardMaterial({
+      color: 0xd4af37,
+      metalness: 0.85,
+      roughness: 0.2
+    });
+    const marbleCupolaMat = new THREE.MeshStandardMaterial({
+      color: 0xeadbc8,
+      roughness: 0.4
+    });
+
+    // 1. Massive Ground Plinth
+    const plinth = new THREE.Mesh(new THREE.BoxGeometry(5.2, 0.35, 3.0), palaceStoneMat);
+    plinth.position.y = 0.175;
+    plinth.userData.origColor = 0xd6c2a8;
+    group.add(plinth);
+
+    // 2. Palace Main Façade Body (3-level wings)
+    const mainBody = new THREE.Mesh(new THREE.BoxGeometry(4.6, 1.4, 2.2), palaceStoneMat);
+    mainBody.position.y = 1.05;
+    mainBody.userData.origColor = 0xd6c2a8;
+    group.add(mainBody);
+
+    // 3. Central Tower Structure
+    const centralTower = new THREE.Mesh(new THREE.BoxGeometry(1.8, 1.5, 1.8), palaceStoneMat);
+    centralTower.position.y = 2.45;
+    centralTower.userData.origColor = 0xd6c2a8;
+    group.add(centralTower);
+
+    // Central Grand Golden Dome
+    const domeGeo = new THREE.SphereGeometry(0.85, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2);
+    const mainDome = new THREE.Mesh(domeGeo, goldDomeMat);
+    mainDome.position.y = 3.2;
+    mainDome.userData.origColor = 0xd4af37;
+    group.add(mainDome);
+
+    // Golden Spire on top of dome
+    const spireGeo = new THREE.CylinderGeometry(0.04, 0.12, 0.9, 16);
+    const spire = new THREE.Mesh(spireGeo, goldDomeMat);
+    spire.position.y = 4.15;
+    spire.userData.origColor = 0xd4af37;
+    group.add(spire);
+
+    // 4. Four Corner Turrets with Pink/Marble Cupolas
+    const turretOffsets = [
+      { x: -2.2, z: 1.0 },
+      { x: 2.2, z: 1.0 },
+      { x: -2.2, z: -1.0 },
+      { x: 2.2, z: -1.0 }
+    ];
+
+    turretOffsets.forEach(pos => {
+      const turretCol = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 2.2, 16), palaceStoneMat);
+      turretCol.position.set(pos.x, 1.3, pos.z);
+      turretCol.userData.origColor = 0xd6c2a8;
+      group.add(turretCol);
+
+      const cupola = new THREE.Mesh(new THREE.SphereGeometry(0.38, 16, 16, 0, Math.PI * 2, 0, Math.PI / 2), marbleCupolaMat);
+      cupola.position.set(pos.x, 2.4, pos.z);
+      cupola.userData.origColor = 0xeadbc8;
+      group.add(cupola);
+
+      const turretSpire = new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.4, 8), goldDomeMat);
+      turretSpire.position.set(pos.x, 2.8, pos.z);
+      turretSpire.userData.origColor = 0xd4af37;
+      group.add(turretSpire);
+    });
+  }
+
+  // ── 3D Procedural Model 3: Gol Gumbaz (Bijapur) ──
+  function buildGolGumbazModel(group) {
+    const basaltMat = new THREE.MeshStandardMaterial({
+      color: 0x5a544d,
+      roughness: 0.8,
+      metalness: 0.2
+    });
+    const domeMat = new THREE.MeshStandardMaterial({
+      color: 0x8a7f72,
+      roughness: 0.6,
+      metalness: 0.25
+    });
+    const goldLotusMat = new THREE.MeshStandardMaterial({
+      color: 0xd4af37,
+      roughness: 0.3,
+      metalness: 0.7
+    });
+
+    // 1. Massive Square Foundation
+    const foundation = new THREE.Mesh(new THREE.BoxGeometry(4.4, 0.4, 4.4), basaltMat);
+    foundation.position.y = 0.2;
+    foundation.userData.origColor = 0x5a544d;
+    group.add(foundation);
+
+    // 2. Huge Cubical Mausoleum Hall
+    const mainCube = new THREE.Mesh(new THREE.BoxGeometry(3.6, 2.4, 3.6), basaltMat);
+    mainCube.position.y = 1.6;
+    mainCube.userData.origColor = 0x5a544d;
+    group.add(mainCube);
+
+    // 3. Whispering Gallery Circular Drum
+    const drum = new THREE.Mesh(new THREE.CylinderGeometry(1.65, 1.65, 0.5, 32), basaltMat);
+    drum.position.y = 3.0;
+    drum.userData.origColor = 0x5a544d;
+    group.add(drum);
+
+    // 4. World's 2nd Largest Unsupported Hemispherical Dome
+    const domeGeo = new THREE.SphereGeometry(1.68, 36, 24, 0, Math.PI * 2, 0, Math.PI / 2);
+    const dome = new THREE.Mesh(domeGeo, domeMat);
+    dome.position.y = 3.25;
+    dome.userData.origColor = 0x8a7f72;
+    group.add(dome);
+
+    // Lotus petal crown & Crescent Finial
+    const lotusCrown = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.35, 0.25, 16), goldLotusMat);
+    lotusCrown.position.y = 4.95;
+    lotusCrown.userData.origColor = 0xd4af37;
+    group.add(lotusCrown);
+
+    const finialSpire = new THREE.Mesh(new THREE.ConeGeometry(0.08, 0.6, 12), goldLotusMat);
+    finialSpire.position.y = 5.35;
+    finialSpire.userData.origColor = 0xd4af37;
+    group.add(finialSpire);
+
+    // 5. Four Seven-Story Octagonal Minarets
+    const minaretOffsets = [
+      { x: -1.85, z: -1.85 },
+      { x: 1.85, z: -1.85 },
+      { x: -1.85, z: 1.85 },
+      { x: 1.85, z: 1.85 }
+    ];
+
+    minaretOffsets.forEach(pos => {
+      const minCol = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.38, 3.8, 8), basaltMat);
+      minCol.position.set(pos.x, 2.1, pos.z);
+      minCol.userData.origColor = 0x5a544d;
+      group.add(minCol);
+
+      // Minaret Small Dome Top
+      const minDome = new THREE.Mesh(new THREE.SphereGeometry(0.34, 16, 12, 0, Math.PI * 2, 0, Math.PI / 2), domeMat);
+      minDome.position.set(pos.x, 4.0, pos.z);
+      minDome.userData.origColor = 0x8a7f72;
+      group.add(minDome);
+    });
+  }
+
+
+  function loadMonumentModel(type) {
+    if (currentModelGroup) {
+      monScene.remove(currentModelGroup);
+    }
+
+    currentModelGroup = new THREE.Group();
+    monScene.add(currentModelGroup);
+
+    const loaderEl = document.getElementById('monumentLoader');
+
+    function applyFallbackProcedural(modelType) {
+      if (loaderEl) loaderEl.style.display = 'none';
+      if (currentModelGroup) {
+        monScene.remove(currentModelGroup);
+      }
+      currentModelGroup = new THREE.Group();
+      monScene.add(currentModelGroup);
+
+      if (modelType === 'chariot') {
+        buildStoneChariotModel(currentModelGroup);
+      } else if (modelType === 'palace') {
+        buildMysorePalaceModel(currentModelGroup);
+      } else if (modelType === 'dome') {
+        buildGolGumbazModel(currentModelGroup);
+      }
+      resetCameraView();
+      window.applyLightingMode(currentLightMode);
+    }
+
+    // 1. CHOSEN MODEL: CHARIOT (HAMPI)
+    if (type === 'chariot') {
+      if (cachedChariotGLB) {
+        if (loaderEl) loaderEl.style.display = 'none';
+        currentModelGroup.add(cachedChariotGLB);
+        resetCameraView();
+        window.applyLightingMode(currentLightMode);
+        return;
+      }
+
+      loadGLBModel(
+        'assets/models/chariot.glb',
+        'Loading 3D Stone Chariot (Hampi)...',
+        5.4,
+        -Math.PI / 8,
+        (model) => {
+          cachedChariotGLB = model;
+          if (currentModelType === 'chariot') {
+            currentModelGroup.add(model);
+            resetCameraView();
+            window.applyLightingMode(currentLightMode);
+          }
+        },
+        () => {
+          applyFallbackProcedural('chariot');
+        }
+      );
+    } else if (type === 'palace') {
+      if (cachedPalaceGLB) {
+        if (loaderEl) loaderEl.style.display = 'none';
+        currentModelGroup.add(cachedPalaceGLB);
+        resetCameraView();
+        window.applyLightingMode(currentLightMode);
+        return;
+      }
+
+      loadGLBModel(
+        'assets/models/mysore_palace.glb',
+        'Loading 3D Amba Vilas Palace (Mysore)...',
+        5.6,
+        -Math.PI / 10,
+        (model) => {
+          cachedPalaceGLB = model;
+          if (currentModelType === 'palace') {
+            currentModelGroup.add(model);
+            resetCameraView();
+            window.applyLightingMode(currentLightMode);
+          }
+        },
+        () => {
+          applyFallbackProcedural('palace');
+        }
+      );
+    } else if (type === 'dome') {
+      if (cachedDomeGLB) {
+        if (loaderEl) loaderEl.style.display = 'none';
+        currentModelGroup.add(cachedDomeGLB);
+        resetCameraView();
+        window.applyLightingMode(currentLightMode);
+        return;
+      }
+
+      loadGLBModel(
+        'assets/models/gol_gumbaz.glb',
+        'Loading 3D Gol Gumbaz (Vijayapura)...',
+        4.6,
+        -Math.PI / 8,
+        (model) => {
+          cachedDomeGLB = model;
+          if (currentModelType === 'dome') {
+            currentModelGroup.add(model);
+            resetCameraView();
+            window.applyLightingMode(currentLightMode);
+          }
+        },
+        () => {
+          applyFallbackProcedural('dome');
+        }
+      );
+    }
+  }
+
+  function loadGLBModel(filePath, labelText, targetSize, initRotationY, onSuccess, onError) {
+    const loaderEl = document.getElementById('monumentLoader');
+    const labelEl = document.getElementById('monumentLoaderLabel');
+
+    // If opened via file:/// protocol, direct XHR is blocked by Chrome security:
+    if (window.location.protocol === 'file:') {
+      console.warn('file:// protocol detected; activating offline 3D model engine.');
+      if (onError) onError();
+      return;
+    }
+
+    if (typeof THREE.GLTFLoader !== 'undefined') {
+      if (loaderEl) {
+        loaderEl.style.display = 'flex';
+        if (labelEl) labelEl.textContent = labelText;
+      }
+
+      const loader = new THREE.GLTFLoader();
+      loader.load(
+        filePath,
+        (gltf) => {
+          if (loaderEl) loaderEl.style.display = 'none';
+          const model = gltf.scene;
+
+          // Scale & Centering via Box3
+          const box = new THREE.Box3().setFromObject(model);
+          const size = box.getSize(new THREE.Vector3());
+          const maxDim = Math.max(size.x, size.y, size.z);
+          const scale = maxDim > 0 ? targetSize / maxDim : 1;
+          model.scale.set(scale, scale, scale);
+
+          box.setFromObject(model);
+          const center = box.getCenter(new THREE.Vector3());
+          model.position.x = -center.x;
+          model.position.y = -box.min.y; // Aligns plinth base precisely at y = 0
+          model.position.z = -center.z;
+          model.rotation.y = initRotationY;
+
+          // Meshes & Materials
+          model.traverse((child) => {
+            if (child.isMesh) {
+              child.castShadow = true;
+              child.receiveShadow = true;
+              if (child.material) {
+                child.material.side = THREE.DoubleSide;
+                child.userData.hasMap = !!child.material.map;
+                if (child.material.color) {
+                  child.userData.origColor = child.material.color.getHex();
+                }
+              }
+            }
+          });
+
+          onSuccess(model);
+        },
+        (xhr) => {
+          if (labelEl && xhr.total > 0) {
+            const pct = Math.round((xhr.loaded / xhr.total) * 100);
+            labelEl.textContent = `${labelText} ${pct}%`;
+          }
+        },
+        (err) => {
+          console.warn(`Could not load external GLB (${filePath}):`, err);
+          if (onError) {
+            onError(err);
+          } else if (loaderEl) {
+            loaderEl.style.display = 'none';
+          }
+        }
+      );
+    } else if (onError) {
+      onError();
+    }
+  }
+
+  // ══════════════════════════════════════════════════════════════
+  // 5. AI CHATBOT ENGINE: FULL-BODY STANDING LIPI AI & VARNAMALE AURA
+  // ══════════════════════════════════════════════════════════════
+  const lipiStandingTrigger = document.getElementById('lipiStandingTrigger');
+  const lipiSpeechBubble = document.getElementById('lipiSpeechBubble');
+  const chatbotWindow = document.getElementById('chatbotGlassWindow');
+  const chatbotCloseBtn = document.getElementById('chatbotCloseBtn');
+  const heroLipiBtn = document.getElementById('heroLipiBtn');
+  const navLipiTrigger = document.getElementById('navLipiTrigger');
+  const chatbotForm = document.getElementById('chatbotForm');
+  const chatUserInput = document.getElementById('chatUserInput');
+  const chatbotMessagesFeed = document.getElementById('chatbotMessagesFeed');
+  const varnamaleContainer = document.getElementById('lipiVarnamaleContainer');
+
+  function openLipiChat() {
+    if (chatbotWindow) {
+      chatbotWindow.classList.add('open');
+      if (chatUserInput) chatUserInput.focus();
+    }
+  }
+
+  function toggleLipiChat() {
+    if (chatbotWindow) {
+      chatbotWindow.classList.toggle('open');
+      if (chatbotWindow.classList.contains('open') && chatUserInput) {
+        chatUserInput.focus();
+      }
+    }
+  }
+
+  function closeLipiChat(e) {
+    if (e) e.stopPropagation();
+    if (chatbotWindow) {
+      chatbotWindow.classList.remove('open');
+    }
+  }
+
+  if (lipiStandingTrigger) {
+    lipiStandingTrigger.addEventListener('click', toggleLipiChat);
+  }
+
+  if (lipiSpeechBubble) {
+    lipiSpeechBubble.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleLipiChat();
+    });
+  }
+
+  if (heroLipiBtn) {
+    heroLipiBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      openLipiChat();
+    });
+  }
+
+  if (navLipiTrigger) {
+    navLipiTrigger.addEventListener('click', (e) => {
+      e.preventDefault();
+      openLipiChat();
+    });
+  }
+
+  if (chatbotCloseBtn) {
+    chatbotCloseBtn.addEventListener('click', closeLipiChat);
+  }
+
+  // ══════════════════════════════════════════════════════════════
+  // KANNADA VARNAMALE RADIATING CHARACTERS (ವರ್ಣಮಾಲೆ - ZERO CIRCLES)
+  // ══════════════════════════════════════════════════════════════
+  const varnamaleChars = [
+    'ಅ', 'ಆ', 'ಇ', 'ಈ', 'ಉ', 'ಊ', 'ಋ', 'ಎ', 'ಏ', 'ಐ', 'ಒ', 'ಓ', 'ಔ', 'ಅಂ', 'ಅಃ',
+    'ಕ', 'ಖ', 'ಗ', 'ಘ', 'ಙ', 'ಚ', 'ಛ', 'ಜ', 'ಝ', 'ಞ', 'ಟ', 'ಠ', 'ಡ', 'ಢ', 'ಣ',
+    'ತ', 'ಥ', 'ದ', 'ಧ', 'ನ', 'ಪ', 'ಫ', 'ಬ', 'ಭ', 'ಮ', 'ಯ', 'ರ', 'ಲ', 'ವ', 'ಶ', 'ಷ', 'ಸ', 'ಹ', 'ಳ', 'ಜ್ಞ'
+  ];
+
+  function emitVarnamaleLetter(isHoverBurst = false) {
+    if (!varnamaleContainer) return;
+    const char = varnamaleChars[Math.floor(Math.random() * varnamaleChars.length)];
+    const span = document.createElement('span');
+    span.className = 'varnamale-char';
+    span.textContent = char;
+
+    // Random circular radiating angle (0 to 2*PI)
+    const angle = Math.random() * Math.PI * 2;
+    // Radial distance outward from center of Lipi
+    const dist = isHoverBurst ? (85 + Math.random() * 95) : (65 + Math.random() * 80);
+    const tx = Math.cos(angle) * dist;
+    const ty = Math.sin(angle) * dist;
+    const rot = (Math.random() - 0.5) * 50;
+    const dur = isHoverBurst ? (1.8 + Math.random() * 0.9) : (2.4 + Math.random() * 1.2);
+    const scale = isHoverBurst ? (1.0 + Math.random() * 0.5) : (0.85 + Math.random() * 0.4);
+
+    span.style.setProperty('--tx', `${tx}px`);
+    span.style.setProperty('--ty', `${ty}px`);
+    span.style.setProperty('--rot', `${rot}deg`);
+    span.style.setProperty('--scale', scale);
+    span.style.animationDuration = `${dur}s`;
+
+    if (isHoverBurst) {
+      span.style.color = '#FFF3CC';
+      span.style.textShadow = '0 0 12px rgba(255, 215, 130, 1), 0 0 24px rgba(194, 139, 72, 0.95)';
+    }
+
+    varnamaleContainer.appendChild(span);
+
+    setTimeout(() => {
+      span.remove();
+    }, dur * 1000);
+  }
+
+  // Radiate Kannada characters continuously (zero circles)
+  setInterval(() => {
+    emitVarnamaleLetter(false);
+  }, 220);
+
+  // Initial burst of radiating letters around Lipi
+  for (let i = 0; i < 14; i++) {
+    setTimeout(() => emitVarnamaleLetter(false), i * 70);
+  }
+
+  // Golden Hover: accelerated letter emission on hover
+  let hoverStreamInterval = null;
+  if (lipiStandingTrigger) {
+    lipiStandingTrigger.addEventListener('mouseenter', () => {
+      for (let i = 0; i < 6; i++) {
+        setTimeout(() => emitVarnamaleLetter(true), i * 60);
+      }
+      hoverStreamInterval = setInterval(() => {
+        emitVarnamaleLetter(true);
+      }, 100);
+    });
+
+    lipiStandingTrigger.addEventListener('mouseleave', () => {
+      if (hoverStreamInterval) {
+        clearInterval(hoverStreamInterval);
+        hoverStreamInterval = null;
+      }
+    });
+  }
+
+  // ══════════════════════════════════════════════════════════════
+  // EXTENSIVE ROYAL KARNATAKA HERITAGE KNOWLEDGE BASE
+  // ══════════════════════════════════════════════════════════════
+  const heritageKnowledge = [
+    {
+      keywords: ['hampi', 'chariot', 'stone chariot', 'krishnadevaraya', 'vijayanagara', 'vittala'],
+      title: 'Vittala Stone Chariot, Hampi',
+      image: 'assets/images/monuments/hampi_chariot.jpg',
+      reply: "The <strong>Vittala Stone Chariot</strong> in Hampi is a 16th-century architectural masterpiece dedicated to Garuda. Carved from granite with rotating stone wheels, it stands inside the Vijaya Vittala temple complex, surrounded by 56 world-famous musical pillars that emit distinct musical notes when tapped."
+    },
+    {
+      keywords: ['mysore', 'palace', 'amba vilas', 'wadiyar', 'dasara'],
+      title: 'Amba Vilas Palace, Mysore',
+      image: 'assets/images/monuments/mysore_palace.jpg',
+      reply: "<strong>Amba Vilas Palace</strong> in Mysore is the royal seat of the Wadiyar dynasty. Designed by Henry Irwin in magnificent Indo-Saracenic style, it showcases carved rosewood ceilings, Belgian stained glass peacock pavilions, and 97,000 golden incandescent bulbs that ignite the night sky during Dasara."
+    },
+    {
+      keywords: ['gol gumbaz', 'bijapur', 'vijayapura', 'whispering', 'dome', 'adil shahi'],
+      title: 'Gol Gumbaz, Vijayapura',
+      image: 'assets/images/monuments/gol_gumbaz.jpg',
+      reply: "<strong>Gol Gumbaz</strong> is the mausoleum of King Mohammed Adil Shah, completed in 1656 CE in Vijayapura. Its colossal 44-meter hemispherical dome is the world's second largest unsupported dome. In its circular Whispering Gallery, even the softest sigh echoes 11 distinct times across 37 meters!"
+    },
+    {
+      keywords: ['hoysala', 'belur', 'halebidu', 'somanathapura', 'unesco', 'chennakeshava'],
+      title: 'Chennakeshava Temple, Belur',
+      image: 'assets/images/monuments/belur_temple.jpg',
+      reply: "The <strong>Sacred Ensembles of the Hoysalas</strong> (Belur, Halebidu, and Somanathapura) are 2023 UNESCO World Heritage sites. Carved out of soft chloritic soapstone, they feature iconic star-shaped plinths, intricate micro-carved friezes of war elephants, and 42 celestial Madanika bracket sculptures."
+    },
+    {
+      keywords: ['badami', 'cave', 'caves', 'chalukya', 'agastya'],
+      title: 'Badami Cave Temples',
+      image: 'assets/images/monuments/badami_caves.jpg',
+      reply: "The <strong>Badami Cave Temples</strong> date to the 6th century CE, carved by the Early Chalukya kings into towering red sandstone cliffs overlooking the sacred Agastya Lake. Cave 1 houses an 18-armed Dancing Shiva Nataraja sculpting 81 classical Bharatanatyam mudras."
+    },
+    {
+      keywords: ['pattadakal', 'aihole', 'cradle of architecture'],
+      title: 'Pattadakal UNESCO Temples',
+      image: 'assets/images/monuments/pattadakal.jpg',
+      reply: "<strong>Pattadakal</strong> is a UNESCO World Heritage site along the Malaprabha River where Early Chalukyan kings were crowned. It showcases a harmonious blend of Northern Nagara and Southern Dravidian temple vimanas. Nearby <strong>Aihole</strong>, with over 120 temples, is celebrated as the 'Cradle of Hindu Rock Architecture'."
+    },
+    {
+      keywords: ['shravanabelagola', 'bahubali', 'gommateshwara', 'jain', 'chavundaraya'],
+      title: 'Gommateshwara Bahubali Monolith',
+      image: 'assets/images/monuments/gommateshwara.jpg',
+      reply: "The <strong>Gommateshwara Bahubali Monolith</strong> at Shravanabelagola stands 57 feet high atop Vindhyagiri Hill. Carved from a single block of grey granite in 981 CE by Ganga dynasty commander Chavundaraya, it is the world's tallest monolithic statue, venerated during the 12-yearly Mahamastakabhisheka."
+    },
+    {
+      keywords: ['chitradurga', 'fort', 'onake obavva', 'seven round'],
+      title: 'Chitradurga Stone Fortress',
+      image: 'assets/images/monuments/chitradurga_fort.jpg',
+      reply: "<strong>Chitradurga Fort</strong> (the 'Stone Fortress') features seven concentric fortified walls (Yelu Suttina Kote), 19 gateways, 38 postern gates, and ingenious rainwater harvesting systems. It is immortalized by heroine Onake Obavva, who defended the fort against invading forces using a wooden pestle."
+    },
+    {
+      keywords: ['food', 'mysore pak', 'bisi bele', 'dosa', 'peda', 'dish', 'eat', 'cuisine'],
+      title: 'Royal Mysore Pak & Heritage Flavors',
+      image: 'assets/images/food/mysore_pak_royal.jpg',
+      reply: "Karnataka's culinary traditions are royally revered: melt-in-mouth <strong>Mysore Pak</strong> (crafted in the palace by royal chef Kakasura Madappa), slow-cooked <strong>Bisi Bele Bath</strong>, Dharwad Peda (GI-tagged), Maddur Vada, Benne Dosa, and aromatic filter coffee from the hills of Chikmagalur."
+    },
+    {
+      keywords: ['craft', 'toys', 'silk', 'bidriware', 'channapatna', 'saree'],
+      title: 'Channapatna Wooden Toys & Handicrafts',
+      image: 'assets/images/crafts/channapatna_toys.jpg',
+      reply: "Master crafts of Karnataka include GI-tagged <strong>Channapatna Wooden Toys</strong> lacquered with non-toxic vegetable dyes, <strong>Mysore Pure Silk</strong> handwoven with pure gold zari, intricate silver-inlaid <strong>Bidriware</strong> from Bidar, and delicate Kasuti hand embroidery."
+    },
+    {
+      keywords: ['yakshagana', 'dance', 'theatre', 'art', 'folklore'],
+      title: 'Yakshagana Traditional Theatre Art',
+      image: 'assets/images/crafts/yakshagana.jpg',
+      reply: "<strong>Yakshagana</strong> is Karnataka's traditional coastal and Malnad theatrical art form. It combines dramatic dialogue, thunderous chande beats, elaborate facial makeup, towering headdresses (Muguta), and energetic spinning footwork depicting tales from the Mahabharata and Ramayana."
+    }
+  ];
+
+  // Helper to escape HTML safely
+  function escapeHtml(text) {
+    if (!text) return '';
+    return text.replace(/[&<>"']/g, function(m) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[m];
+    });
+  }
+
+  // Synthesize Archival Heritage Image with Pollinations
+  function synthesizeHeritageImageUrl(subject) {
+    const cleanSubject = subject
+      .replace(/generate|create|draw|paint|picture of|photo of|image of|show me an? image of|show me a? picture of|show me|depict|tell me about|what is|who was|who is/gi, '')
+      .trim() || subject;
+    const queryEncoded = encodeURIComponent(`${cleanSubject}, Karnataka royal cultural heritage, authentic ancient monument or historical figure, majestic cinematic lighting, 8k resolution, masterpiece`);
+    return `https://image.pollinations.ai/prompt/${queryEncoded}?width=720&height=480&nologo=true`;
+  }
+
+  // Append User Message
+  function appendUserBubble(text) {
+    if (!chatbotMessagesFeed) return;
+    const bubble = document.createElement('div');
+    bubble.className = 'chat-bubble user';
+    bubble.textContent = text;
+    chatbotMessagesFeed.appendChild(bubble);
+    chatbotMessagesFeed.scrollTop = chatbotMessagesFeed.scrollHeight;
+  }
+
+  // Show Typing Indicator
+  function showTypingIndicator() {
+    if (!chatbotMessagesFeed) return null;
+    const bubble = document.createElement('div');
+    bubble.className = 'chat-bubble bot typing-indicator';
+    bubble.id = 'lipiTypingIndicator';
+    bubble.innerHTML = `
+      <div class="bot-bubble-header">
+        <img src="assets/images/lipi_avatar.png" alt="Lipi" class="inline-bot-avatar" />
+        <span class="bot-name-label">Lipi AI</span>
+      </div>
+      <div class="typing-dots"><span></span><span></span><span></span></div>
+    `;
+    chatbotMessagesFeed.appendChild(bubble);
+    chatbotMessagesFeed.scrollTop = chatbotMessagesFeed.scrollHeight;
+    return bubble;
+  }
+
+  // Append Bot Answer WITH Image Every Single Time
+  function appendBotAnswerWithImage(text, imageUrl, imageCaption, fallbackUrl) {
+    const typing = document.getElementById('lipiTypingIndicator');
+    if (typing) typing.remove();
+
+    if (!chatbotMessagesFeed) return;
+    const bubble = document.createElement('div');
+    bubble.className = 'chat-bubble bot';
+
+    const safeCaption = escapeHtml(imageCaption || 'Karnataka Heritage Record');
+    const safeFallback = fallbackUrl ? `onerror="this.onerror=null;this.src='${fallbackUrl}';"` : `onerror="this.parentElement.style.display='none';"`;
+
+    bubble.innerHTML = `
+      <div class="bot-bubble-header">
+        <img src="assets/images/lipi_avatar.png" alt="Lipi" class="inline-bot-avatar" />
+        <span class="bot-name-label">Lipi AI</span>
+      </div>
+      <div class="bot-bubble-content">
+        ${text}
+      </div>
+      <div class="chat-generated-image">
+        <img src="${imageUrl}" alt="${safeCaption}" loading="lazy" ${safeFallback} />
+        <div class="chat-image-caption">🏛️ ${safeCaption}</div>
+      </div>
+    `;
+
+    chatbotMessagesFeed.appendChild(bubble);
+    chatbotMessagesFeed.scrollTop = chatbotMessagesFeed.scrollHeight;
+  }
+
+  const lipiQueryCache = new Map();
+
+  // Process User Queries with Backend Gemini + Nano Banana, with Local/Wiki Fallback
+  async function processLipiQuery(query) {
+    const cleanQuery = query.trim();
+    if (!cleanQuery) return;
+    const lower = cleanQuery.toLowerCase();
+
+    showTypingIndicator();
+
+    if (lipiQueryCache.has(lower)) {
+      const cached = lipiQueryCache.get(lower);
+      appendBotAnswerWithImage(cached.cleanAnswer, cached.primaryImg, cached.pageTitle, cached.fallbackImg);
+      return;
+    }
+
+    // 1. Try Backend Gemini 2.5 Flash + Nano Banana (gemini-2.5-flash-image)
+    if (window.location.protocol !== 'file:') {
+      try {
+        const apiRes = await fetch('/api/lipi', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ query: cleanQuery })
+        });
+        if (apiRes.ok) {
+          const apiData = await apiRes.json();
+          if (apiData.ok && apiData.reply) {
+            const matchedLocal = heritageKnowledge.find(item => item.keywords.some(k => lower.includes(k)));
+            const fallbackImg = matchedLocal?.image || synthesizeHeritageImageUrl(apiData.title || cleanQuery);
+            const primaryImg = apiData.image || fallbackImg;
+            const title = apiData.title || cleanQuery;
+            lipiQueryCache.set(lower, { cleanAnswer: apiData.reply, primaryImg, pageTitle: title, fallbackImg });
+            appendBotAnswerWithImage(apiData.reply, primaryImg, title, fallbackImg);
+            return;
+          }
+        }
+      } catch (err) {
+        console.warn('Lipi backend unavailable, falling back to local archives:', err);
+      }
+    }
+
+    // 2. Check Pre-curated Royal Heritage Knowledge Base
+    const matched = heritageKnowledge.find(item => item.keywords.some(k => lower.includes(k)));
+    if (matched) {
+      setTimeout(() => {
+        const fallbackImg = synthesizeHeritageImageUrl(matched.title || cleanQuery);
+        appendBotAnswerWithImage(
+          matched.reply,
+          matched.image || fallbackImg,
+          matched.title || cleanQuery,
+          fallbackImg
+        );
+      }, 40);
+      return;
+    }
+
+    // 2. Direct Archival Retrieval for custom queries (e.g., Kittur Chennamma, Rani Abbakka, etc.)
+    try {
+      const searchEndpoint = `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent('Karnataka ' + cleanQuery)}&utf8=&format=json&origin=*`;
+      const res = await fetch(searchEndpoint);
+      const data = await res.json();
+
+      if (data && data.query && data.query.search && data.query.search.length > 0) {
+        const topResult = data.query.search[0];
+        const pageTitle = topResult.title;
+
+        // Fetch comprehensive summary extract and authentic portrait/photograph
+        const summaryEndpoint = `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(pageTitle)}`;
+        const sRes = await fetch(summaryEndpoint);
+        const sData = await sRes.json();
+
+        // Extract clean paragraph without metadata or link clutter
+        const cleanAnswer = sData.extract 
+          ? sData.extract 
+          : topResult.snippet.replace(/<\/?[^>]+(>|$)/g, "");
+
+        const wikiThumb = sData.originalimage?.source || sData.thumbnail?.source;
+        const aiGeneratedImg = synthesizeHeritageImageUrl(pageTitle);
+
+        const primaryImg = wikiThumb || aiGeneratedImg;
+        const fallbackImg = wikiThumb ? aiGeneratedImg : '';
+
+        lipiQueryCache.set(lower, { cleanAnswer, primaryImg, pageTitle, fallbackImg });
+        appendBotAnswerWithImage(cleanAnswer, primaryImg, pageTitle, fallbackImg);
+      } else {
+        // Fallback info with generated heritage image
+        const aiImg = synthesizeHeritageImageUrl(cleanQuery);
+        const fallbackReply = `Karnataka's heritage chronicles celebrate <strong>${escapeHtml(cleanQuery)}</strong> as an integral facet of the state's historical and cultural legacy.`;
+        appendBotAnswerWithImage(fallbackReply, aiImg, cleanQuery, '');
+      }
+    } catch (err) {
+      const aiImg = synthesizeHeritageImageUrl(cleanQuery);
+      const fallbackReply = `Karnataka's historical records venerate <strong>${escapeHtml(cleanQuery)}</strong> for its enduring cultural significance and timeless heritage.`;
+      appendBotAnswerWithImage(fallbackReply, aiImg, cleanQuery, '');
+    }
+  }
+
+
+  if (chatbotForm && chatUserInput && chatbotMessagesFeed) {
+    chatbotForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const query = chatUserInput.value.trim();
+      if (!query) return;
+
+      // Add user message
+      appendUserBubble(query);
+      chatUserInput.value = '';
+
+      processLipiQuery(query);
+    });
+  }
+
+  // ══════════════════════════════════════════════════════════════
+  // 6. CUSTOM FLOATING OVERLAY SCROLLBAR
+  // ══════════════════════════════════════════════════════════════
+  initCustomScrollbar();
+
+  function initCustomScrollbar() {
+    const track = document.createElement('div');
+    track.className = 'ks-scrollbar-track';
+
+    const thumb = document.createElement('div');
+    thumb.className = 'ks-scrollbar-thumb';
+
+    track.appendChild(thumb);
+    document.body.appendChild(track);
+
+    let hideTimeout = null;
+    let isDragging = false;
+    let dragStartY = 0;
+    let dragStartScrollTop = 0;
+    let lastScrollTop = window.scrollY;
+    let edgeSquish = 0;
+    let squishRaf = null;
+
+    function showScrollbar() {
+      track.classList.add('is-visible');
+      clearTimeout(hideTimeout);
+      if (!isDragging) {
+        hideTimeout = setTimeout(() => {
+          track.classList.remove('is-visible');
+        }, 850);
+      }
+    }
+
+    function updateThumb() {
+      const docHeight = document.documentElement.scrollHeight;
+      const winHeight = window.innerHeight;
+      const trackHeight = track.clientHeight;
+
+      if (docHeight <= winHeight) {
+        track.style.display = 'none';
+        return;
+      }
+      track.style.display = 'block';
+
+      const scrollTop = window.scrollY;
+      const maxScroll = docHeight - winHeight;
+      const scrollRatio = Math.min(Math.max(scrollTop / maxScroll, 0), 1);
+
+      const baseHeight = Math.max((winHeight / docHeight) * trackHeight, 40);
+      const delta = scrollTop - lastScrollTop;
+      lastScrollTop = scrollTop;
+
+      if ((scrollTop <= 0 && delta < 0) || (scrollTop >= maxScroll && delta > 0)) {
+        edgeSquish = Math.min(edgeSquish + Math.abs(delta) * 0.25, 16);
+      }
+
+      const currentHeight = Math.max(baseHeight - edgeSquish, 24);
+      const maxThumbTop = trackHeight - currentHeight;
+      const thumbTop = scrollRatio * maxThumbTop;
+
+      thumb.style.height = `${currentHeight}px`;
+      thumb.style.transform = `translate3d(0, ${thumbTop}px, 0)`;
+
+      if (edgeSquish > 0.1 && !squishRaf) {
+        squishRaf = requestAnimationFrame(recoverSquish);
+      }
+    }
+
+    function recoverSquish() {
+      edgeSquish *= 0.78;
+      if (edgeSquish < 0.2) {
+        edgeSquish = 0;
+        squishRaf = null;
+      } else {
+        squishRaf = requestAnimationFrame(recoverSquish);
+      }
+      updateThumb();
+    }
+
+    window.addEventListener('scroll', () => {
+      updateThumb();
+      showScrollbar();
+    }, { passive: true });
+
+    window.addEventListener('wheel', (e) => {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      if ((window.scrollY <= 0 && e.deltaY < 0) || (window.scrollY >= maxScroll && e.deltaY > 0)) {
+        edgeSquish = Math.min(edgeSquish + Math.abs(e.deltaY) * 0.12, 18);
+        updateThumb();
+      }
+      showScrollbar();
+    }, { passive: true });
+
+    window.addEventListener('resize', updateThumb, { passive: true });
+
+    thumb.addEventListener('mousedown', (e) => {
+      isDragging = true;
+      dragStartY = e.clientY;
+      dragStartScrollTop = window.scrollY;
+      thumb.classList.add('is-dragging');
+      clearTimeout(hideTimeout);
+      e.preventDefault();
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      if (!isDragging) return;
+      const docHeight = document.documentElement.scrollHeight;
+      const winHeight = window.innerHeight;
+      const trackHeight = track.clientHeight;
+      const thumbHeight = thumb.offsetHeight;
+
+      const scrollableTrack = trackHeight - thumbHeight;
+      const maxScroll = docHeight - winHeight;
+      const deltaY = e.clientY - dragStartY;
+
+      window.scrollTo(0, dragStartScrollTop + (deltaY / scrollableTrack) * maxScroll);
+    });
+
+    window.addEventListener('mouseup', () => {
+      if (!isDragging) return;
+      isDragging = false;
+      thumb.classList.remove('is-dragging');
+      showScrollbar();
+    });
+
+    updateThumb();
+  }
+
+  // ══════════════════════════════════════════════════════════════
+  // 7. EXPLORATION & SCROLL ANIMATION ENGINE
+  // ══════════════════════════════════════════════════════════════
+  initExplorationAnimations();
+
+  function initExplorationAnimations() {
+    // 1. Top Golden Scroll Progress Bar
+    const progressBar = document.createElement('div');
+    progressBar.className = 'ks-scroll-progress';
+    progressBar.id = 'ksScrollProgress';
+    document.body.appendChild(progressBar);
+
+    const heroGlow = document.querySelector('.hero-backdrop-glow');
+    const heroBanner = document.querySelector('.hero-royal-banner');
+    const navLinks = Array.from(document.querySelectorAll('.nav-links-menu .nav-item-link[href^="#"]'));
+    const trackedSections = navLinks
+      .map(link => {
+        const id = link.getAttribute('href');
+        const el = id && id.length > 1 ? document.querySelector(id) : null;
+        return el ? { link, el } : null;
+      })
+      .filter(Boolean);
+
+    function onExploreScroll() {
+      const scrollTop = window.scrollY;
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const pct = Math.min(100, Math.max(0, (scrollTop / maxScroll) * 100));
+      progressBar.style.width = `${pct.toFixed(2)}%`;
+
+      // Smooth hero backdrop & banner depth parallax while scrolling
+      if (scrollTop < window.innerHeight * 1.2) {
+        if (heroGlow) {
+          heroGlow.style.transform = `translate3d(-50%, ${(scrollTop * 0.22).toFixed(1)}px, 0)`;
+        }
+        if (heroBanner) {
+          const heroRatio = Math.min(1, scrollTop / (window.innerHeight * 0.85));
+          heroBanner.style.transform = `translate3d(0, ${(scrollTop * 0.1).toFixed(1)}px, 0) scale(${(1 - heroRatio * 0.04).toFixed(3)})`;
+          heroBanner.style.opacity = `${Math.max(0.25, 1 - heroRatio * 0.75).toFixed(3)}`;
+        }
+      }
+
+      // Navbar active section scrollspy
+      const probeY = scrollTop + window.innerHeight * 0.32;
+      let activeItem = null;
+      for (const item of trackedSections) {
+        const top = item.el.offsetTop;
+        const bottom = top + item.el.offsetHeight;
+        if (probeY >= top && probeY < bottom) {
+          activeItem = item;
+          break;
+        }
+      }
+      navLinks.forEach(l => l.classList.remove('active'));
+      if (activeItem) {
+        activeItem.link.classList.add('active');
+      }
+    }
+
+    window.addEventListener('scroll', onExploreScroll, { passive: true });
+    onExploreScroll();
+
+    // 2. Slow Cinematic Blur-to-Sharp Pop-Up Reveals
+    const revealTargets = document.querySelectorAll(
+      '.section-header-box, .monument-3d-layout, #map .map-explorer-layout, #map .heritage-map-container, .heritage-monument-card, .delicacy-card, .footer-top-grid > div'
+    );
+
+    revealTargets.forEach((el) => {
+      el.classList.add('ks-reveal');
+      const parent = el.parentElement;
+      if (parent && (parent.classList.contains('heritage-cards-grid') || parent.classList.contains('culinary-grid') || parent.classList.contains('footer-top-grid'))) {
+        const siblings = Array.from(parent.children);
+        const idx = siblings.indexOf(el);
+        el.style.setProperty('--reveal-delay', `${(idx % 4) * 25}ms`);
+      }
+    });
+
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('ks-revealed');
+            } else {
+              entry.target.classList.remove('ks-revealed');
+              // Track whether element exited above or below viewport so re-entry animates from that direction
+              if (entry.boundingClientRect.top < 0) {
+                entry.target.classList.add('ks-from-top');
+              } else {
+                entry.target.classList.remove('ks-from-top');
+              }
+            }
+          });
+        },
+        { threshold: 0.01, rootMargin: '0px 0px 120px 0px' }
+      );
+      revealTargets.forEach((el) => observer.observe(el));
+    } else {
+      revealTargets.forEach((el) => el.classList.add('ks-revealed'));
+    }
+
+    // 3. Modern 3D Magnetic Tilt & Cursor Spotlight on Exploration Cards
+    const interactiveCards = document.querySelectorAll('.heritage-monument-card, .delicacy-card, .stat-royal-box');
+    interactiveCards.forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const px = (x / rect.width) * 100;
+        const py = (y / rect.height) * 100;
+        const tiltY = ((x / rect.width) - 0.5) * 6;
+        const tiltX = ((y / rect.height) - 0.5) * -6;
+
+        card.style.setProperty('--mx', `${px.toFixed(1)}%`);
+        card.style.setProperty('--my', `${py.toFixed(1)}%`);
+        card.style.transform = `perspective(900px) rotateX(${tiltX.toFixed(2)}deg) rotateY(${tiltY.toFixed(2)}deg) translate3d(0, -6px, 0) scale(1.014)`;
+      });
+
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+      });
+    });
+
+    // 4. Ambient Floating Golden Dust Motes
+    const motesLayer = document.createElement('div');
+    motesLayer.className = 'ks-ambient-motes';
+    motesLayer.setAttribute('aria-hidden', 'true');
+    for (let i = 0; i < 18; i++) {
+      const mote = document.createElement('span');
+      mote.className = 'ks-mote';
+      const size = 3 + Math.random() * 5;
+      mote.style.width = `${size}px`;
+      mote.style.height = `${size}px`;
+      mote.style.left = `${Math.random() * 100}%`;
+      mote.style.top = `${85 + Math.random() * 20}%`;
+      mote.style.setProperty('--mote-dur', `${12 + Math.random() * 14}s`);
+      mote.style.setProperty('--mote-delay', `${-(Math.random() * 18).toFixed(1)}s`);
+      mote.style.setProperty('--mote-dx', `${((Math.random() - 0.5) * 90).toFixed(0)}px`);
+      mote.style.setProperty('--mote-alpha', `${(0.22 + Math.random() * 0.35).toFixed(2)}`);
+      motesLayer.appendChild(mote);
+    }
+    document.body.appendChild(motesLayer);
+
+    // 3. Smooth Hero Stat Counter Animation
+    const statValues = document.querySelectorAll('.stat-royal-box .stat-value');
+    statValues.forEach((el) => {
+      const raw = el.textContent.trim();
+      const match = raw.match(/^([\d,]+)(\+?)$/);
+      if (!match) return;
+      const target = parseInt(match[1].replace(/,/g, ''), 10);
+      const suffix = match[2] || '';
+      if (!target || target <= 1) return;
+
+      const startDelay = 2100; // Wait until preloader + shimmer finish
+      setTimeout(() => {
+        const duration = 1100;
+        const t0 = performance.now();
+        function step(now) {
+          const p = Math.min(1, (now - t0) / duration);
+          const eased = 1 - Math.pow(1 - p, 3);
+          const val = Math.round(eased * target);
+          el.textContent = val.toLocaleString() + suffix;
+          if (p < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      }, startDelay);
+    });
+  }
+
+});

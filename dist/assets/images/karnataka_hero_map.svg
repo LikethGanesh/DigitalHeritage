@@ -1,0 +1,242 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 750" fill="none">
+  <defs>
+    <!-- Watercolor filter effect -->
+    <filter id="watercolorWash" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="4" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="12" xChannelSelector="R" yChannelSelector="G" result="displaced" />
+      <feGaussianBlur in="displaced" stdDeviation="1.5" />
+    </filter>
+
+    <radialGradient id="mapGlow" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#EED8B6" stop-opacity="0.9" />
+      <stop offset="45%" stop-color="#DEBE90" stop-opacity="0.7" />
+      <stop offset="75%" stop-color="#C79D62" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#FAF5EC" stop-opacity="0" />
+    </radialGradient>
+
+    <linearGradient id="templeGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8C5828" />
+      <stop offset="50%" stop-color="#6B3F18" />
+      <stop offset="100%" stop-color="#4A290E" />
+    </linearGradient>
+
+    <linearGradient id="foliageGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4D6B37" />
+      <stop offset="100%" stop-color="#2D451D" />
+    </linearGradient>
+
+    <linearGradient id="cloudGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FAF5EC" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#EADBBE" stop-opacity="0.3" />
+    </linearGradient>
+  </defs>
+
+  <!-- Soft Ambient Glow behind the Map -->
+  <ellipse cx="360" cy="380" rx="280" ry="320" fill="url(#mapGlow)" filter="url(#watercolorWash)" />
+
+  <!-- Watercolor Map Shape of Karnataka (Accurate Geographical Contour) -->
+  <g id="karnatakaOutline" filter="url(#watercolorWash)">
+    <!-- Base Watercolor Fill -->
+    <path d="M 330 45 
+             C 380 40, 420 70, 440 100 
+             C 470 120, 510 150, 490 200 
+             C 475 230, 460 250, 480 290 
+             C 500 330, 520 370, 470 420 
+             C 440 450, 450 490, 430 540 
+             C 410 590, 390 630, 340 660 
+             C 290 690, 240 670, 220 630 
+             C 200 590, 210 540, 190 500 
+             C 170 460, 150 410, 160 360 
+             C 170 310, 180 260, 200 210 
+             C 220 160, 240 110, 280 70 
+             Z" 
+          fill="#DFBF8E" opacity="0.5" />
+
+    <path d="M 320 55 
+             C 370 50, 410 80, 430 110 
+             C 455 130, 495 160, 480 205 
+             C 465 235, 450 255, 470 295 
+             C 490 335, 505 375, 460 420 
+             C 430 450, 440 485, 420 535 
+             C 400 585, 380 625, 335 650 
+             C 290 675, 245 660, 225 620 
+             C 205 580, 215 535, 195 495 
+             C 175 455, 155 410, 165 365 
+             C 175 315, 185 270, 205 220 
+             C 225 170, 245 120, 280 75 
+             Z" 
+          fill="#CBA368" opacity="0.38" />
+
+    <!-- Lush Sahyadri & Malnad Green Watercolor Splash along Western Edge -->
+    <path d="M 185 220 
+             C 195 280, 180 340, 170 400 
+             C 165 440, 185 480, 195 530 
+             C 210 580, 230 620, 250 635 
+             C 220 620, 190 570, 175 510 
+             C 160 450, 145 390, 155 330 
+             C 165 270, 170 230, 185 220 Z" 
+          fill="#527038" opacity="0.65" />
+
+    <!-- Southern Old Mysore Forest Patch -->
+    <ellipse cx="290" cy="580" rx="90" ry="60" fill="#6E8548" opacity="0.5" />
+  </g>
+
+  <!-- Soaring Birds in the Upper Sky (Matching the Reference Image Mockup) -->
+  <g stroke="#3A2818" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.75">
+    <!-- Bird 1 -->
+    <path d="M 270 140 Q 280 130 290 140 Q 300 130 310 140" />
+    <!-- Bird 2 -->
+    <path d="M 315 115 Q 323 107 331 115 Q 339 107 347 115" />
+    <!-- Bird 3 -->
+    <path d="M 355 135 Q 361 129 367 135 Q 373 129 379 135" />
+    <!-- Bird 4 -->
+    <path d="M 400 160 Q 407 153 414 160 Q 421 153 428 160" />
+  </g>
+
+  <!-- Sacred Temple Spires (Virupaksha Gopuram & Hoysala Vimana) at the Center -->
+  <g id="templesCenterpiece" transform="translate(20, -10)">
+    
+    <!-- Left Hoysala / Chalukya Star-Shaped Vimana Shrines -->
+    <g transform="translate(200, 290)">
+      <!-- Base Sanctum -->
+      <path d="M 10 150 L 110 150 L 100 90 L 20 90 Z" fill="url(#templeGoldGrad)" />
+      <!-- Tier 1 -->
+      <polygon points="15,90 105,90 95,65 25,65" fill="#754720" />
+      <!-- Tier 2 -->
+      <polygon points="23,65 97,65 88,42 32,42" fill="#8C5828" />
+      <!-- Tier 3 -->
+      <polygon points="30,42 90,42 80,22 40,22" fill="#754720" />
+      <!-- Shikhara / Kalasha -->
+      <path d="M 40 22 Q 60 0 80 22 Z" fill="#D49A37" />
+      <line x1="60" y1="5" x2="60" y2="-10" stroke="#D49A37" stroke-width="3" />
+      <circle cx="60" cy="-10" r="3.5" fill="#FCE9C7" />
+      
+      <!-- Architectural Niches & Pillars -->
+      <g stroke="#3A1F08" stroke-width="1.2" opacity="0.6">
+        <line x1="30" y1="90" x2="30" y2="150" />
+        <line x1="50" y1="90" x2="50" y2="150" />
+        <line x1="70" y1="90" x2="70" y2="150" />
+        <line x1="90" y1="90" x2="90" y2="150" />
+        <!-- Intricate Carvings -->
+        <rect x="35" y="105" width="10" height="25" rx="2" fill="#3A1F08" />
+        <rect x="75" y="105" width="10" height="25" rx="2" fill="#3A1F08" />
+      </g>
+    </g>
+
+    <!-- Main Majestic Virupaksha Gopuram (Centerpiece Tower) -->
+    <g transform="translate(290, 220)">
+      <!-- Shadow -->
+      <ellipse cx="65" cy="225" rx="85" ry="15" fill="#5C3D1E" opacity="0.25" />
+
+      <!-- Stone Gateway (Mahadvara) Base -->
+      <path d="M 0 220 L 130 220 L 122 170 L 8 170 Z" fill="#523113" />
+      <!-- Grand Entrance Portal Arch -->
+      <path d="M 48 220 L 48 185 Q 65 170 82 185 L 82 220 Z" fill="#1F1106" />
+
+      <!-- Tier 1 -->
+      <polygon points="10,170 120,170 114,142 16,142" fill="#6B3F18" />
+      <!-- Tier 2 -->
+      <polygon points="18,142 112,142 106,116 24,116" fill="#7D4B20" />
+      <!-- Tier 3 -->
+      <polygon points="26,116 104,116 98,92 32,92" fill="#6B3F18" />
+      <!-- Tier 4 -->
+      <polygon points="34,92 96,92 90,70 40,70" fill="#7D4B20" />
+      <!-- Tier 5 -->
+      <polygon points="42,70 88,70 82,50 48,50" fill="#8C5828" />
+      <!-- Tier 6 -->
+      <polygon points="50,50 80,50 76,32 54,32" fill="#7D4B20" />
+
+      <!-- Shala Shikara (Barrel Vault Roof with Gold Kalashas) -->
+      <path d="M 48 32 Q 65 14 82 32 L 80 32 Q 65 22 50 32 Z" fill="#D49A37" />
+      <!-- 5 Golden Kalasha Finials -->
+      <g fill="#F3C262" stroke="#8C5828" stroke-width="0.8">
+        <circle cx="53" cy="20" r="3" />
+        <circle cx="59" cy="18" r="3.2" />
+        <circle cx="65" cy="16" r="3.5" />
+        <circle cx="71" cy="18" r="3.2" />
+        <circle cx="77" cy="20" r="3" />
+        <line x1="65" y1="16" x2="65" y2="10" stroke="#D49A37" stroke-width="2" />
+      </g>
+
+      <!-- Vertical Architectural Kudus / Niches & Pilasters -->
+      <g fill="#2D1707" opacity="0.45">
+        <rect x="25" y="148" width="8" height="12" rx="1" />
+        <rect x="45" y="148" width="8" height="12" rx="1" />
+        <rect x="77" y="148" width="8" height="12" rx="1" />
+        <rect x="97" y="148" width="8" height="12" rx="1" />
+
+        <rect x="33" y="122" width="7" height="10" rx="1" />
+        <rect x="52" y="122" width="7" height="10" rx="1" />
+        <rect x="71" y="122" width="7" height="10" rx="1" />
+        <rect x="90" y="122" width="7" height="10" rx="1" />
+
+        <rect x="40" y="98" width="6" height="9" rx="1" />
+        <rect x="62" y="98" width="6" height="9" rx="1" />
+        <rect x="84" y="98" width="6" height="9" rx="1" />
+      </g>
+    </g>
+
+    <!-- Right Side Subsidiary Shrines & Pillared Mandapas -->
+    <g transform="translate(390, 310)">
+      <polygon points="5,130 85,130 75,85 15,85" fill="#754720" />
+      <polygon points="18,85 72,85 65,55 25,55" fill="#8C5828" />
+      <path d="M 25 55 Q 45 35 65 55 Z" fill="#D49A37" />
+      <circle cx="45" cy="35" r="3" fill="#FCE9C7" />
+      <!-- Mandapa Pillars -->
+      <g stroke="#3A1F08" stroke-width="1.5" opacity="0.6">
+        <line x1="20" y1="85" x2="20" y2="130" />
+        <line x1="37" y1="85" x2="37" y2="130" />
+        <line x1="53" y1="85" x2="53" y2="130" />
+        <line x1="70" y1="85" x2="70" y2="130" />
+      </g>
+    </g>
+  </g>
+
+  <!-- Lush Green Trees, Foliage & Sahyadri Vegetation Clustering Around Temples -->
+  <g id="treesFoliage">
+    <!-- Tree 1 (Left Forefront) -->
+    <g transform="translate(170, 410)">
+      <path d="M 35 70 Q 30 40 40 10 Q 50 40 45 70 Z" fill="#4A311A" />
+      <ellipse cx="40" cy="15" rx="35" ry="30" fill="url(#foliageGrad)" />
+      <circle cx="20" cy="20" r="22" fill="#3E592A" />
+      <circle cx="55" cy="10" r="24" fill="#587A3E" />
+      <circle cx="38" cy="-5" r="22" fill="#6A8F4A" />
+    </g>
+
+    <!-- Tree 2 (Mid-Left) -->
+    <g transform="translate(230, 425)">
+      <ellipse cx="25" cy="10" rx="28" ry="22" fill="#375225" />
+      <circle cx="38" cy="2" r="20" fill="#4E6E34" />
+      <circle cx="15" cy="5" r="18" fill="#5C823E" />
+    </g>
+
+    <!-- Tree 3 (Center Bottom Foreground) -->
+    <g transform="translate(310, 435)">
+      <ellipse cx="40" cy="20" rx="45" ry="26" fill="#2E441E" />
+      <circle cx="20" cy="10" r="26" fill="#44632B" />
+      <circle cx="55" cy="12" r="28" fill="#577D37" />
+      <circle cx="38" cy="2" r="25" fill="#6B9646" />
+    </g>
+
+    <!-- Tree 4 (Right Foreground) -->
+    <g transform="translate(430, 420)">
+      <ellipse cx="30" cy="15" rx="35" ry="26" fill="#375225" />
+      <circle cx="45" cy="8" r="25" fill="#4C6E33" />
+      <circle cx="18" cy="10" r="22" fill="#5E853F" />
+      <circle cx="32" cy="-2" r="20" fill="#719C4E" />
+    </g>
+    
+    <!-- Tree 5 (Far Right) -->
+    <g transform="translate(480, 415)">
+      <circle cx="25" cy="15" r="26" fill="#2D421D" />
+      <circle cx="38" cy="10" r="24" fill="#4B6A31" />
+    </g>
+  </g>
+
+  <!-- Soft Misty Cloud Layers Floating at Bottom -->
+  <g fill="url(#cloudGrad)" opacity="0.85">
+    <ellipse cx="320" cy="520" rx="160" ry="40" />
+    <ellipse cx="220" cy="510" rx="110" ry="32" />
+    <ellipse cx="420" cy="525" rx="120" ry="35" />
+  </g>
+</svg>

@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" preserveAspectRatio="xMidYMax slice" fill="none">
+  <!-- Subtle Mysore Palace Architectural Silhouette in Warm Sepia -->
+  <g opacity="0.14" fill="#9E6B34">
+    <!-- Base Platform -->
+    <rect x="0" y="290" width="1200" height="30" />
+    <rect x="50" y="275" width="1100" height="15" />
+    
+    <!-- Left Wing Arcades -->
+    <rect x="80" y="160" width="380" height="115" rx="4" />
+    <!-- Left Wing Windows/Arches -->
+    <g fill="#FAF5EC">
+      <path d="M110 220 Q125 195 140 220 L140 270 L110 270 Z" />
+      <path d="M160 220 Q175 195 190 220 L190 270 L160 270 Z" />
+      <path d="M210 220 Q225 195 240 220 L240 270 L210 270 Z" />
+      <path d="M260 220 Q275 195 290 220 L290 270 L260 270 Z" />
+      <path d="M310 220 Q325 195 340 220 L340 270 L310 270 Z" />
+      <path d="M360 220 Q375 195 390 220 L390 270 L360 270 Z" />
+      <path d="M410 220 Q425 195 440 220 L440 270 L410 270 Z" />
+    </g>
+
+    <!-- Left Corner Tower & Chhatri -->
+    <rect x="60" y="110" width="50" height="165" />
+    <path d="M50 110 Q85 45 120 110 Z" />
+    <circle cx="85" cy="40" r="5" />
+    <line x1="85" y1="40" x2="85" y2="20" stroke="#9E6B34" stroke-width="3" />
+
+    <!-- Right Wing Arcades -->
+    <rect x="740" y="160" width="380" height="115" rx="4" />
+    <!-- Right Wing Windows/Arches -->
+    <g fill="#FAF5EC">
+      <path d="M760 220 Q775 195 790 220 L790 270 L760 270 Z" />
+      <path d="M810 220 Q825 195 840 220 L840 270 L810 270 Z" />
+      <path d="M860 220 Q875 195 890 220 L890 270 L860 270 Z" />
+      <path d="M910 220 Q925 195 940 220 L940 270 L910 270 Z" />
+      <path d="M960 220 Q975 195 990 220 L990 270 L960 270 Z" />
+      <path d="M1010 220 Q1025 195 1040 220 L1040 270 L1010 270 Z" />
+      <path d="M1060 220 Q1075 195 1090 220 L1090 270 L1060 270 Z" />
+    </g>
+
+    <!-- Right Corner Tower & Chhatri -->
+    <rect x="1090" y="110" width="50" height="165" />
+    <path d="M1080 110 Q1115 45 1150 110 Z" />
+    <circle cx="1115" cy="40" r="5" />
+    <line x1="1115" y1="40" x2="1115" y2="20" stroke="#9E6B34" stroke-width="3" />
+
+    <!-- Central Grand Durbar Pavilion -->
+    <rect x="460" y="130" width="280" height="145" />
+    <rect x="490" y="80" width="220" height="50" />
+    <rect x="520" y="45" width="160" height="35" />
+
+    <!-- Grand Central Gold Dome (Amba Vilas Dome) -->
+    <path d="M520 45 Q600 -20 680 45 Z" />
+    <!-- Kalasha / Finial on top of dome -->
+    <circle cx="600" cy="-18" r="7" />
+    <line x1="600" y1="-18" x2="600" y2="-45" stroke="#9E6B34" stroke-width="4" />
+    <polygon points="597,-45 603,-45 600,-60" />
+
+    <!-- Subsidiary Domes -->
+    <path d="M465 130 Q495 85 525 130 Z" />
+    <path d="M675 130 Q705 85 735 130 Z" />
+
+    <!-- Central Arches -->
+    <g fill="#FAF5EC">
+      <path d="M560 210 Q600 160 640 210 L640 275 L560 275 Z" />
+      <path d="M510 225 Q535 190 560 225 L560 275 L510 275 Z" />
+      <path d="M640 225 Q665 190 690 225 L690 275 L640 275 Z" />
+    </g>
+    
+    <!-- Parapet Merlons -->
+    <g fill="#9E6B34">
+      <rect x="100" y="152" width="8" height="8" />
+      <rect x="130" y="152" width="8" height="8" />
+      <rect x="160" y="152" width="8" height="8" />
+      <rect x="190" y="152" width="8" height="8" />
+      <rect x="220" y="152" width="8" height="8" />
+      <rect x="250" y="152" width="8" height="8" />
+      <rect x="280" y="152" width="8" height="8" />
+      <rect x="310" y="152" width="8" height="8" />
+      <rect x="340" y="152" width="8" height="8" />
+      <rect x="370" y="152" width="8" height="8" />
+      <rect x="400" y="152" width="8" height="8" />
+      <rect x="430" y="152" width="8" height="8" />
+      
+      <rect x="760" y="152" width="8" height="8" />
+      <rect x="790" y="152" width="8" height="8" />
+      <rect x="820" y="152" width="8" height="8" />
+      <rect x="850" y="152" width="8" height="8" />
+      <rect x="880" y="152" width="8" height="8" />
+      <rect x="910" y="152" width="8" height="8" />
+      <rect x="940" y="152" width="8" height="8" />
+      <rect x="970" y="152" width="8" height="8" />
+      <rect x="1000" y="152" width="8" height="8" />
+      <rect x="1030" y="152" width="8" height="8" />
+      <rect x="1060" y="152" width="8" height="8" />
+    </g>
+  </g>
+</svg>

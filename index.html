@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="night">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kala Smriti</title>
+  <meta name="description" content="Explore Karnataka's golden heritage in real-time 3D, living lore, and rich architectural wonders inspired by the majesty of Hampi and the Vijayanagara Empire.">
+  <!-- Favicon & Brand Crest Icons -->
+  <link rel="icon" type="image/x-icon" href="favicon.ico?v=5">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32x32.png?v=5">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/images/favicon.png?v=5">
+  <link rel="icon" type="image/png" sizes="128x128" href="assets/images/favicon-128x128.png?v=8">
+  <link rel="shortcut icon" href="favicon.ico?v=5">
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png?v=5">
+  
+  <!-- Design System & Styles -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css?v=10">
+</head>
+<body>
+
+  <!-- ═══════════════ 1. ROYAL CRIMSON & GOLD PRELOADER (KALA SMRITI) ═══════════════ -->
+  <div id="stage" class="royal-crimson-preloader">
+    <canvas id="fx"></canvas>
+    <div class="skyline" aria-hidden="true">
+      <svg viewBox="0 0 1600 300" preserveAspectRatio="none">
+        <path fill="#2c050c" d="M0 300h1600V180l-30-20-40 20-30-50-30 50-60-15-20 15v20h-80l-20-80-15-30-15 30-20 80h-60l-30-60-20-60-20 60-30 60h-50l-15-90-15-50-15 50-15 90h-80l-20-110-15-50-15 50-20 110h-70l-30-70-20-40-20 40-30 70h-90l-25-140-20-60-20 60-25 140h-110l-25-100-20-50-20 50-25 100h-90l-30-70-20-40-20 40-30 70h-70l-20-110-15-50-15 50-20 110-110 6-20-70-30-60-30 60-20 70-80-10-25-80-15-30-15 30-25 80-100 10-20-60-20-60-20 60-20 60-60-6-20-100-15-40-15 40-20 100-80 6V300z"/>
+      </svg>
+    </div>
+    <div class="vignette"></div>
+    <main class="center" aria-live="polite">
+      <div class="emblem">
+        <svg class="mandala" viewBox="-100 -100 200 200" aria-hidden="true">
+          <g id="m1" class="ring r1"></g>
+          <g id="m2" class="ring r2"></g>
+          <g id="m3" class="ring r3"></g>
+        </svg>
+        <div class="halo"></div>
+        <img class="logo" src="assets/images/kala_smriti_crest.png?v=8" alt="Kala Smriti Royal Crest" />
+        <div class="shine"></div>
+      </div>
+      <h1 id="title" aria-label="Kala Smriti"></h1>
+      <div class="kn">ಕಲಾ ಸ್ಮೃತಿ</div>
+      <div class="tag">Memories of Karnataka’s living heritage</div>
+      <div class="orn" aria-hidden="true"><i></i><b></b><i></i></div>
+      <div class="load" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="pb">
+        <div class="track">
+          <div class="line">
+            <div class="fill" id="fill"><span class="spark"></span></div>
+          </div>
+          <div class="stops" id="stops"></div>
+        </div>
+        <div class="meta">
+          <span id="word">Awakening the stones…</span>
+          <span id="pct">0%</span>
+        </div>
+      </div>
+    </main>
+    <button class="skip-preloader-btn" id="skipPreloaderBtn" title="Enter Kala Smriti directly">Skip to Sanctuary →</button>
+  </div>
+
+  <!-- Royal Audio Ambient Element -->
+  <audio id="heritageAudio" loop preload="metadata">
+    <source src="assets/audio/karnataka_ambient.mp3" type="audio/mp3">
+  </audio>
+
+  <!-- ═══════════════ ARCHITECTURAL HERITAGE MANDALA & TEMPLE PILLARS BACKDROP ═══════════════ -->
+  <div id="ksHeritageBackdrop" class="ks-heritage-backdrop" aria-hidden="true">
+    <svg class="ks-backdrop-defs" width="0" height="0" style="position:absolute;">
+      <defs>
+        <!-- Intricate Carved Lotus Mandala Motif -->
+        <g id="ksMandalaLotus">
+          <circle cx="0" cy="0" r="64" stroke="currentColor" stroke-width="1.4" fill="none" />
+          <circle cx="0" cy="0" r="82" stroke="currentColor" stroke-width="1.1" stroke-dasharray="4 5" fill="none" />
+          <circle cx="0" cy="0" r="102" stroke="currentColor" stroke-width="1.4" fill="none" />
+          <circle cx="0" cy="0" r="145" stroke="currentColor" stroke-width="1" stroke-dasharray="2 6" fill="none" />
+          <!-- Inner Petals (12) -->
+          <g id="innerPetals">
+            <path d="M0,-64 C12,-82 14,-98 0,-112 C-14,-98 -12,-82 0,-64 Z" fill="rgba(194,139,72,0.06)" stroke="currentColor" stroke-width="1.3" />
+            <path d="M0,-72 C6,-84 6,-94 0,-102 C-6,-94 -6,-84 0,-72 Z" fill="none" stroke="currentColor" stroke-width="1" />
+          </g>
+          <use href="#innerPetals" transform="rotate(30)" />
+          <use href="#innerPetals" transform="rotate(60)" />
+          <use href="#innerPetals" transform="rotate(90)" />
+          <use href="#innerPetals" transform="rotate(120)" />
+          <use href="#innerPetals" transform="rotate(150)" />
+          <use href="#innerPetals" transform="rotate(180)" />
+          <use href="#innerPetals" transform="rotate(210)" />
+          <use href="#innerPetals" transform="rotate(240)" />
+          <use href="#innerPetals" transform="rotate(270)" />
+          <use href="#innerPetals" transform="rotate(300)" />
+          <use href="#innerPetals" transform="rotate(330)" />
+          <!-- Outer Ornate Lotus Arches (12) -->
+          <g id="outerPetal">
+            <path d="M0,-114 C28,-132 36,-172 0,-212 C-36,-172 -28,-132 0,-114 Z" fill="rgba(194,139,72,0.04)" stroke="currentColor" stroke-width="1.6" />
+            <path d="M0,-124 C18,-140 22,-168 0,-196 C-22,-168 -18,-140 0,-124 Z" fill="none" stroke="currentColor" stroke-width="1.15" />
+            <!-- Filigree Curls inside Petal -->
+            <path d="M0,-138 C8,-148 12,-158 6,-166 C2,-162 2,-154 0,-148 C-2,-154 -2,-162 -6,-166 C-12,-158 -8,-148 0,-138 Z" fill="rgba(194,139,72,0.08)" stroke="currentColor" stroke-width="1" />
+            <circle cx="0" cy="-203" r="2.5" fill="currentColor" />
+          </g>
+          <use href="#outerPetal" transform="rotate(30)" />
+          <use href="#outerPetal" transform="rotate(60)" />
+          <use href="#outerPetal" transform="rotate(90)" />
+          <use href="#outerPetal" transform="rotate(120)" />
+          <use href="#outerPetal" transform="rotate(150)" />
+          <use href="#outerPetal" transform="rotate(180)" />
+          <use href="#outerPetal" transform="rotate(210)" />
+          <use href="#outerPetal" transform="rotate(240)" />
+          <use href="#outerPetal" transform="rotate(270)" />
+          <use href="#outerPetal" transform="rotate(300)" />
+          <use href="#outerPetal" transform="rotate(330)" />
+          <!-- Outer Filigree Crown Petals (12 offset 15deg) -->
+          <g id="crownPetal" transform="rotate(15)">
+            <path d="M0,-175 C32,-198 38,-242 0,-288 C-38,-242 -32,-198 0,-175 Z" fill="rgba(194,139,72,0.03)" stroke="currentColor" stroke-width="1.5" />
+            <path d="M0,-190 C20,-210 24,-238 0,-272 C-24,-238 -20,-210 0,-190 Z" fill="none" stroke="currentColor" stroke-width="1" />
+            <path d="M0,-212 Q10,-226 0,-244 Q-10,-226 0,-212 Z" fill="rgba(194,139,72,0.07)" stroke="currentColor" stroke-width="0.9" />
+          </g>
+          <use href="#crownPetal" transform="rotate(30)" />
+          <use href="#crownPetal" transform="rotate(60)" />
+          <use href="#crownPetal" transform="rotate(90)" />
+          <use href="#crownPetal" transform="rotate(120)" />
+          <use href="#crownPetal" transform="rotate(150)" />
+          <use href="#crownPetal" transform="rotate(180)" />
+          <use href="#crownPetal" transform="rotate(210)" />
+          <use href="#crownPetal" transform="rotate(240)" />
+          <use href="#crownPetal" transform="rotate(270)" />
+          <use href="#crownPetal" transform="rotate(300)" />
+          <use href="#crownPetal" transform="rotate(330)" />
+        </g>
+
+        <!-- Carved Hampi & Hoysala Stone Temple Pillar -->
+        <g id="ksTemplePillar">
+          <!-- Top Corbelled Potika Bracket & Capital -->
+          <path d="M8,18 H112 L102,42 H18 Z" fill="rgba(194,139,72,0.05)" stroke="currentColor" stroke-width="1.6" />
+          <path d="M18,42 Q32,56 42,42 M78,42 Q88,56 102,42" fill="none" stroke="currentColor" stroke-width="1.4" />
+          <rect x="28" y="42" width="64" height="16" rx="2" fill="rgba(194,139,72,0.06)" stroke="currentColor" stroke-width="1.5" />
+          <!-- Lathe-turned Capital Bell -->
+          <path d="M24,58 C24,74 36,80 40,92 H80 C84,80 96,74 96,58 Z" fill="rgba(194,139,72,0.04)" stroke="currentColor" stroke-width="1.5" />
+          <line x1="32" y1="68" x2="88" y2="68" stroke="currentColor" stroke-width="1.1" />
+          <line x1="36" y1="80" x2="84" y2="80" stroke="currentColor" stroke-width="1.1" />
+          <!-- Upper Carved Shaft & Diamond Medallions -->
+          <rect x="38" y="92" width="44" height="150" fill="rgba(194,139,72,0.03)" stroke="currentColor" stroke-width="1.5" />
+          <line x1="48" y1="92" x2="48" y2="242" stroke="currentColor" stroke-width="1" opacity="0.7" />
+          <line x1="60" y1="92" x2="60" y2="242" stroke="currentColor" stroke-width="1.2" opacity="0.8" />
+          <line x1="72" y1="92" x2="72" y2="242" stroke="currentColor" stroke-width="1" opacity="0.7" />
+          <polygon points="60,122 72,140 60,158 48,140" fill="rgba(194,139,72,0.07)" stroke="currentColor" stroke-width="1.2" />
+          <polygon points="60,178 72,196 60,214 48,196" fill="rgba(194,139,72,0.07)" stroke="currentColor" stroke-width="1.2" />
+          <!-- Mid-Shaft Hoysala Turned Rings (Kattu) -->
+          <rect x="32" y="242" width="56" height="12" rx="4" fill="rgba(194,139,72,0.06)" stroke="currentColor" stroke-width="1.4" />
+          <rect x="28" y="254" width="64" height="16" rx="6" fill="rgba(194,139,72,0.05)" stroke="currentColor" stroke-width="1.5" />
+          <rect x="34" y="270" width="52" height="10" rx="3" fill="rgba(194,139,72,0.06)" stroke="currentColor" stroke-width="1.3" />
+          <!-- Lower Fluted Shaft -->
+          <rect x="38" y="280" width="44" height="290" fill="rgba(194,139,72,0.03)" stroke="currentColor" stroke-width="1.5" />
+          <line x1="49" y1="280" x2="49" y2="570" stroke="currentColor" stroke-width="1" opacity="0.7" />
+          <line x1="60" y1="280" x2="60" y2="570" stroke="currentColor" stroke-width="1.2" opacity="0.8" />
+          <line x1="71" y1="280" x2="71" y2="570" stroke="currentColor" stroke-width="1" opacity="0.7" />
+          <!-- Carved Kirtimukha / Lotus Band -->
+          <rect x="34" y="405" width="52" height="28" rx="3" fill="rgba(194,139,72,0.07)" stroke="currentColor" stroke-width="1.4" />
+          <circle cx="60" cy="419" r="8" fill="none" stroke="currentColor" stroke-width="1.2" />
+          <circle cx="60" cy="419" r="3" fill="currentColor" />
+          <!-- Stepped Temple Base Plinth (Adhishthana) -->
+          <rect x="30" y="570" width="60" height="16" rx="2" fill="rgba(194,139,72,0.06)" stroke="currentColor" stroke-width="1.5" />
+          <rect x="20" y="586" width="80" height="18" rx="2" fill="rgba(194,139,72,0.05)" stroke="currentColor" stroke-width="1.6" />
+          <rect x="10" y="604" width="100" height="22" rx="2" fill="rgba(194,139,72,0.06)" stroke="currentColor" stroke-width="1.8" />
+        </g>
+      </defs>
+    </svg>
+
+    <!-- Bottom-Left Carved Lotus Mandala -->
+    <svg class="ks-mandala-corner ks-mandala-bl" viewBox="-310 -310 620 620">
+      <use href="#ksMandalaLotus" />
+    </svg>
+
+    <!-- Top-Right Carved Lotus Mandala -->
+    <svg class="ks-mandala-corner ks-mandala-tr" viewBox="-310 -310 620 620">
+      <use href="#ksMandalaLotus" />
+    </svg>
+
+    <!-- Left & Right Temple Pillars -->
+    <svg class="ks-temple-pillar ks-pillar-left" viewBox="0 0 120 640" preserveAspectRatio="none">
+      <use href="#ksTemplePillar" />
+    </svg>
+    <svg class="ks-temple-pillar ks-pillar-right" viewBox="0 0 120 640" preserveAspectRatio="none">
+      <use href="#ksTemplePillar" />
+    </svg>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════
+       1. ROYAL NAVIGATION BAR
+       ══════════════════════════════════════════════════════════════ -->
+  <header class="royal-navbar" id="royalNavbar">
+    <a href="#hero" class="brand-wrapper">
+      <img src="assets/images/kala_smriti_crest.png?v=8" alt="Kala Smriti Royal Crest" class="brand-crest">
+      <div class="brand-title-group">
+        <span class="brand-main-title brand-custom-logo" aria-label="KALA SMRITI">
+          <span class="sr-only">KALA SMRITI</span>
+          <!-- Line 1: K + [Easel A] + LA -->
+          <span class="brand-line" aria-hidden="true">
+            <span>K</span>
+            <span class="glyph-slot">
+              <svg class="glyph-easel" viewBox="0 0 100 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="46.5" y="4" width="7" height="18" rx="2.5" fill="currentColor" />
+                <rect x="33" y="20" width="34" height="6.5" rx="2" fill="currentColor" />
+                <path d="M37 22 L16 102 M63 22 L84 102" stroke="currentColor" stroke-width="7.5" stroke-linecap="round" />
+                <rect x="14" y="66" width="72" height="7" rx="2.5" fill="currentColor" />
+                <rect x="21" y="83" width="58" height="6" rx="2" fill="currentColor" />
+                <rect x="46.5" y="68" width="7" height="28" rx="2.5" fill="currentColor" />
+                <path d="M78 24 C80 22, 83 24, 81 27 L59 51 L55 47 L78 24 Z" fill="currentColor" />
+                <path d="M54 48 L58 52 L55 55 L51 51 Z" fill="currentColor" />
+                <path d="M51 52 C47 54, 45 58, 41 60 C46 61, 52 60, 54 56 Z" fill="currentColor" />
+              </svg>
+            </span>
+            <span>LA</span>
+          </span>
+          <!-- Line 2: S + [Film-strip M] + RITI -->
+          <span class="brand-line" aria-hidden="true">
+            <span>S</span>
+            <span class="glyph-slot">
+              <svg class="glyph-film-m" viewBox="0 0 120 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M6 90 H26 V86.5 H20.5 V26 L49 88 H53 L79 34 V86.5 H73 V90 H108 V86.5 H101.5 V8 H93 L54 74 L24 8 H13.5 V86.5 H6 V90 Z" fill="currentColor" />
+                <g class="film-perforations">
+                  <rect x="23" y="20" width="3.2" height="3.2" transform="rotate(62 23 20)" />
+                  <rect x="27.5" y="29" width="3.2" height="3.2" transform="rotate(62 27.5 29)" />
+                  <rect x="32" y="38" width="3.2" height="3.2" transform="rotate(62 32 38)" />
+                  <rect x="36.5" y="47" width="3.2" height="3.2" transform="rotate(62 36.5 47)" />
+                  <rect x="41" y="56" width="3.2" height="3.2" transform="rotate(62 41 56)" />
+                  <rect x="45.5" y="65" width="3.2" height="3.2" transform="rotate(62 45.5 65)" />
+                  <rect x="50" y="74" width="3.2" height="3.2" transform="rotate(62 50 74)" />
+                  <rect x="93" y="16" width="3.5" height="3.5" />
+                  <rect x="93" y="25" width="3.5" height="3.5" />
+                  <rect x="93" y="34" width="3.5" height="3.5" />
+                  <rect x="93" y="43" width="3.5" height="3.5" />
+                  <rect x="93" y="52" width="3.5" height="3.5" />
+                  <rect x="93" y="61" width="3.5" height="3.5" />
+                  <rect x="93" y="70" width="3.5" height="3.5" />
+                  <rect x="93" y="79" width="3.5" height="3.5" />
+                </g>
+              </svg>
+            </span>
+            <span>RITI</span>
+          </span>
+        </span>
+      </div>
+    </a>
+
+    <nav>
+      <ul class="nav-links-menu">
+        <li>
+          <a href="#monuments3d" class="nav-item-link monuments-brand" aria-label="3D Monuments">
+            <svg class="monuments-icon" viewBox="0 0 180 155" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <!-- Stepped Base Plinth (Isometric) -->
+              <polygon points="14,114 64,132 64,142 14,124" fill="#c96b2b" stroke="#1b0b07" stroke-width="2.2" stroke-linejoin="round" />
+              <polygon points="64,132 90,141 90,150 64,142" fill="#c96b2b" stroke="#1b0b07" stroke-width="2.2" stroke-linejoin="round" />
+              <polygon points="90,141 102,145 102,134 90,130" fill="#f5ebd1" stroke="#1b0b07" stroke-width="2.2" stroke-linejoin="round" />
+              <polygon points="102,145 162,126 162,118 102,137" fill="#f5ebd1" stroke="#1b0b07" stroke-width="2.2" stroke-linejoin="round" />
+              <line x1="102" y1="133" x2="156" y2="116" stroke="#1b0b07" stroke-width="2" />
+              <line x1="102" y1="129" x2="150" y2="113" stroke="#1b0b07" stroke-width="2" />
+              <line x1="102" y1="125" x2="144" y2="110" stroke="#1b0b07" stroke-width="2" />
+              <!-- Inner Sanctum Walls -->
+              <polygon points="24,68 72,56 72,124 24,112" fill="#c96b2b" stroke="#1b0b07" stroke-width="2" />
+              <polygon points="72,56 146,72 146,114 72,124" fill="#c96b2b" stroke="#1b0b07" stroke-width="2" />
+              <!-- Left Colonnade Pillars -->
+              <g fill="#d9a959" stroke="#1b0b07" stroke-width="2" stroke-linejoin="round">
+                <rect x="21" y="69" width="7" height="44" />
+                <rect x="33" y="67" width="7" height="47" />
+                <rect x="46" y="65" width="7" height="50" />
+                <rect x="60" y="63" width="8" height="54" fill="#f5ebd1" />
+              </g>
+              <!-- Front Colonnade Pillars -->
+              <g fill="#f5ebd1" stroke="#1b0b07" stroke-width="2" stroke-linejoin="round">
+                <rect x="76" y="63" width="8" height="56" />
+                <rect x="91" y="65" width="8" height="54" />
+                <rect x="106" y="67" width="7" height="51" />
+                <rect x="120" y="69" width="7" height="48" />
+                <rect x="133" y="71" width="7" height="45" />
+                <rect x="145" y="73" width="6" height="42" />
+              </g>
+              <!-- Architrave / Entablature Beam -->
+              <polygon points="18,60 66,48 66,57 18,68" fill="#d9a959" stroke="#1b0b07" stroke-width="2.2" stroke-linejoin="round" />
+              <polygon points="66,48 154,67 154,74 66,57" fill="#f5ebd1" stroke="#1b0b07" stroke-width="2.2" stroke-linejoin="round" />
+              <!-- Upper Attic & Roof Tier -->
+              <polygon points="44,36 86,24 86,44 44,53" fill="#c96b2b" stroke="#1b0b07" stroke-width="2.2" stroke-linejoin="round" />
+              <polygon points="86,24 134,36 134,54 86,44" fill="#f5ebd1" stroke="#1b0b07" stroke-width="2.2" stroke-linejoin="round" />
+              <!-- Classical Triangular Pediment -->
+              <polygon points="66,48 110,33 154,67" fill="#f5ebd1" stroke="#1b0b07" stroke-width="2.4" stroke-linejoin="round" />
+              <polygon points="78,48 110,37 142,61" fill="#d9a959" stroke="#1b0b07" stroke-width="2" stroke-linejoin="round" />
+            </svg>
+            <span class="monuments-wordmark" data-text="3D Monuments">3D Monuments</span>
+          </a>
+        </li>
+        <li>
+          <a href="#map" class="nav-item-link heritage-map-brand" aria-label="Heritage Map">
+            <svg class="heritage-map-icon" viewBox="0 0 150 150" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <!-- Outer compass ring & geometric ticks -->
+              <circle cx="75" cy="75" r="52" stroke="#d9a959" stroke-width="2.4" />
+              <circle cx="75" cy="75" r="46" stroke="#d9a959" stroke-width="1.6" stroke-dasharray="5 4" />
+              <!-- Cardinal & intercardinal compass points -->
+              <polygon points="75,10 81,34 75,29 69,34" fill="#d9a959" stroke="#1c0c08" stroke-width="1.5" />
+              <polygon points="75,140 81,116 75,121 69,116" fill="#d9a959" stroke="#1c0c08" stroke-width="1.5" />
+              <polygon points="10,75 34,69 29,75 34,81" fill="#d9a959" stroke="#1c0c08" stroke-width="1.5" />
+              <polygon points="140,75 116,69 121,75 116,81" fill="#d9a959" stroke="#1c0c08" stroke-width="1.5" />
+              <polygon points="33,33 48,43 43,43 43,48" fill="#d9a959" />
+              <polygon points="117,33 107,48 107,43 102,43" fill="#d9a959" />
+              <polygon points="33,117 43,102 43,107 48,107" fill="#d9a959" />
+              <polygon points="117,117 102,107 107,107 107,102" fill="#d9a959" />
+              <!-- Folded 4-panel cartographic map -->
+              <polygon points="36,46 56,41 56,105 36,110" fill="#faefd6" stroke="#1c0c08" stroke-width="2.2" stroke-linejoin="round" />
+              <polygon points="56,41 75,47 75,111 56,105" fill="#e5be78" stroke="#1c0c08" stroke-width="2.2" stroke-linejoin="round" />
+              <polygon points="75,47 95,41 95,105 75,111" fill="#faefd6" stroke="#1c0c08" stroke-width="2.2" stroke-linejoin="round" />
+              <polygon points="95,41 114,46 114,110 95,105" fill="#e5be78" stroke="#1c0c08" stroke-width="2.2" stroke-linejoin="round" />
+              <!-- Subtle contour / route lines inside map -->
+              <path d="M42 66 Q50 60 56 68 T75 74 T95 65 T108 72" stroke="#b5531b" stroke-width="1.8" stroke-dasharray="3 3" fill="none" />
+              <path d="M40 88 Q52 84 65 92 Q80 98 95 86 Q105 80 110 88" stroke="#d8742b" stroke-width="1.6" fill="none" />
+              <!-- Compass rose / needle centered over the map -->
+              <circle cx="75" cy="76" r="15" fill="#24110c" stroke="#d9a959" stroke-width="2.2" />
+              <polygon points="75,64 78.5,76 75,88 71.5,76" fill="#d8742b" stroke="#f5ebd1" stroke-width="1.2" />
+              <polygon points="63,76 75,72.5 87,76 75,79.5" fill="#f5ebd1" />
+              <circle cx="75" cy="76" r="3" fill="#d9a959" stroke="#1c0c08" stroke-width="1.4" />
+            </svg>
+            <span class="heritage-map-lockup">
+              <span class="heritage-map-wordmark">Heritage Map</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a href="#heritage" class="nav-item-link sacred-sites-logo" aria-label="Sacred Sites">
+            <svg class="sacred-sites-icon" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <!-- Base plinth -->
+              <rect x="16" y="102" width="88" height="6" rx="2" fill="#b84a27" />
+              <rect x="22" y="96" width="76" height="5" rx="1.5" fill="#d9a441" />
+              <!-- Side stepped tiers -->
+              <rect x="24" y="84" width="14" height="11" rx="1" fill="#b84a27" />
+              <rect x="82" y="84" width="14" height="11" rx="1" fill="#b84a27" />
+              <rect x="29" y="74" width="11" height="9" rx="1" fill="#e07a2d" />
+              <rect x="80" y="74" width="11" height="9" rx="1" fill="#e07a2d" />
+              <!-- Main shikhara / temple tower -->
+              <path d="M36 96 C36 62, 43 38, 60 22 C77 38, 84 62, 84 96 Z" fill="#e07a2d" stroke="#f4ebd4" stroke-width="2.5" />
+              <!-- Horizontal spire ribs -->
+              <line x1="40" y1="78" x2="80" y2="78" stroke="#f4ebd4" stroke-width="2.2" />
+              <line x1="43" y1="64" x2="77" y2="64" stroke="#f4ebd4" stroke-width="2.2" />
+              <line x1="47" y1="50" x2="73" y2="50" stroke="#f4ebd4" stroke-width="2.2" />
+              <!-- Central vertical ridge -->
+              <line x1="60" y1="26" x2="60" y2="96" stroke="#f4ebd4" stroke-width="2.2" />
+              <!-- Sanctum doorway arch at base -->
+              <path d="M52 96 V82 C52 77.5, 55.5 74, 60 74 C64.5 74, 68 77.5, 68 82 V96 Z" fill="#24110c" stroke="#d9a441" stroke-width="2.5" />
+              <!-- Amalaka & Kalasha finial at top -->
+              <ellipse cx="60" cy="20" rx="10" ry="4" fill="#d9a441" stroke="#f4ebd4" stroke-width="2" />
+              <path d="M56 16 L60 7 L64 16 Z" fill="#f4ebd4" />
+            </svg>
+            <span class="sacred-sites-wordmark">Sacred Sites</span>
+          </a>
+        </li>
+        <li>
+          <a href="#food" class="nav-item-link royal-flavours-brand" aria-label="Royal Flavours">
+            <svg class="royal-pot-icon" viewBox="0 0 140 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <!-- Crown finial on top of lid -->
+              <path d="M58 24 L55 12 L64 18 L70 9 L76 18 L85 12 L82 24 Z" fill="#d9a959" stroke="#1b0b07" stroke-width="2.5" stroke-linejoin="round" />
+              <circle cx="70" cy="7" r="2.2" fill="#f5ebd1" stroke="#1b0b07" stroke-width="1.5" />
+              <!-- Domed royal lid -->
+              <path d="M36 46 C36 30, 50 24, 70 24 C90 24, 104 30, 104 46 Z" fill="#d8742b" stroke="#1b0b07" stroke-width="3" />
+              <path d="M48 34 C54 29, 62 28, 70 28" stroke="#f5ebd1" stroke-width="2.5" stroke-linecap="round" opacity="0.7" />
+              <!-- Gold rim & handles -->
+              <path d="M22 50 C14 50, 12 62, 24 64" stroke="#d9a959" stroke-width="5.5" stroke-linecap="round" />
+              <path d="M118 50 C126 50, 128 62, 116 64" stroke="#d9a959" stroke-width="5.5" stroke-linecap="round" />
+              <rect x="26" y="45" width="88" height="9" rx="4.5" fill="#d9a959" stroke="#1b0b07" stroke-width="2.8" />
+              <!-- Main rounded handi pot body -->
+              <path d="M28 54 C24 88, 40 110, 70 110 C100 110, 116 88, 112 54 Z" fill="#d8742b" stroke="#1b0b07" stroke-width="3" />
+              <!-- Deep saffron lower shading -->
+              <path d="M31 78 C36 98, 50 107, 70 107 C90 107, 104 98, 109 78 C98 90, 85 95, 70 95 C55 95, 42 90, 31 78 Z" fill="#b5531b" />
+              <!-- Gold ornamental band on pot -->
+              <path d="M31 66 Q70 74 109 66" stroke="#d9a959" stroke-width="3.2" stroke-linecap="round" />
+              <!-- Base pedestal foot -->
+              <rect x="46" y="109" width="48" height="8" rx="3" fill="#d9a959" stroke="#1b0b07" stroke-width="2.5" />
+            </svg>
+            <span class="royal-flavours-wordmark">Royal Flavours</span>
+          </a>
+        </li>
+        <li>
+          <a href="#crafts" class="nav-item-link arts-lore-brand" aria-label="Arts and Lore">
+            <svg class="arts-lore-icon" viewBox="0 0 150 145" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <!-- Decorative botanical filigree & ribbons behind emblem -->
+              <path d="M36 48 C18 46, 14 66, 28 73 C20 77, 19 91, 31 94" stroke="#d8742b" stroke-width="3.2" stroke-linecap="round" />
+              <path d="M114 48 C132 46, 136 66, 122 73 C130 77, 131 91, 119 94" stroke="#d8742b" stroke-width="3.2" stroke-linecap="round" />
+              <path d="M86 24 C95 14, 108 18, 103 29 C112 27, 119 35, 113 43" stroke="#d9a959" stroke-width="2.4" stroke-linecap="round" />
+              <!-- Diagonal Artist Paintbrush (behind masks) -->
+              <path d="M34 114 L96 42 L102 47 L38 117 C36 119, 32 116, 34 114 Z" fill="#d8742b" stroke="#1c0c08" stroke-width="2.2" />
+              <path d="M95 43 L104 33 L110 38 L101 48 Z" fill="#d9a959" stroke="#1c0c08" stroke-width="2" />
+              <path d="M104 33 C109 27, 118 22, 123 16 C124 24, 120 33, 110 38 Z" fill="#d8742b" stroke="#1c0c08" stroke-width="2.2" stroke-linejoin="round" />
+              <!-- Scroll / Parchment Curl under Masks -->
+              <path d="M52 104 L96 114 C101 115, 103 122, 98 125 L50 113 C45 112, 46 103, 52 104 Z" fill="#f5ebd1" stroke="#1c0c08" stroke-width="2.4" />
+              <circle cx="96" cy="119.5" r="4.5" fill="#e2cfa1" stroke="#1c0c08" stroke-width="2" />
+              <!-- Comedy Mask (Top Left) -->
+              <g transform="rotate(-8 54 58)">
+                <path d="M28 32 C42 35, 66 35, 80 32 L78 65 C77 81, 66 91, 54 93 C42 91, 31 81, 30 65 Z" fill="#f5ebd1" stroke="#1c0c08" stroke-width="2.6" stroke-linejoin="round" />
+                <path d="M37 47 Q43 42 49 46" stroke="#1c0c08" stroke-width="2.2" stroke-linecap="round" />
+                <path d="M59 46 Q65 42 71 47" stroke="#1c0c08" stroke-width="2.2" stroke-linecap="round" />
+                <path d="M38 53 Q43 48 48 53" stroke="#1c0c08" stroke-width="2.4" stroke-linecap="round" />
+                <path d="M60 53 Q65 48 70 53" stroke="#1c0c08" stroke-width="2.4" stroke-linecap="round" />
+                <path d="M54 50 L52 63 L56 64" stroke="#1c0c08" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M40 69 Q54 74 68 69 Q65 82 54 82 Q43 82 40 69 Z" fill="#1c0c08" />
+              </g>
+              <!-- Tragedy Mask (Bottom Right, overlapping) -->
+              <g transform="rotate(10 92 84)">
+                <path d="M66 56 C80 59, 104 59, 118 56 L116 89 C115 105, 104 115, 92 117 C80 115, 69 105, 68 89 Z" fill="#f5ebd1" stroke="#1c0c08" stroke-width="2.6" stroke-linejoin="round" />
+                <path d="M74 71 Q81 74 87 69" stroke="#1c0c08" stroke-width="2.2" stroke-linecap="round" />
+                <path d="M97 69 Q103 74 110 71" stroke="#1c0c08" stroke-width="2.2" stroke-linecap="round" />
+                <path d="M76 76 Q81 79 86 76" stroke="#1c0c08" stroke-width="2.3" stroke-linecap="round" />
+                <path d="M98 76 Q103 79 108 76" stroke="#1c0c08" stroke-width="2.3" stroke-linecap="round" />
+                <path d="M92 73 L90 86 L94 87" stroke="#1c0c08" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M107 84 C109 88, 110 91, 107 92 C104 91, 105 88, 107 84 Z" fill="#d9a959" stroke="#1c0c08" stroke-width="1.4" />
+                <path d="M79 101 Q92 90 105 101 Q101 96 92 96 Q83 96 79 101 Z" fill="#1c0c08" />
+              </g>
+            </svg>
+            <span class="arts-lore-wordmark">Arts &amp; Lore</span>
+          </a>
+        </li>
+        <li>
+          <a href="#lipi" class="nav-item-link ask-lipi-brand" id="navLipiTrigger" aria-label="Ask Lipi AI">
+            <svg class="ask-lipi-icon" viewBox="0 0 150 145" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <!-- Outer decorative circular ring & flourishes -->
+              <path d="M112 42 A46 46 0 1 0 116 96" stroke="#d9a959" stroke-width="2.6" stroke-linecap="round" />
+              <path d="M36 98 C24 102, 24 118, 38 119 C47 120, 52 113, 56 116" stroke="#d9a959" stroke-width="2.4" stroke-linecap="round" />
+              <path d="M108 32 C117 26, 126 34, 120 44 C127 46, 128 56, 120 60" stroke="#d8742b" stroke-width="2.2" stroke-linecap="round" />
+              <!-- Unrolled Parchment Scroll -->
+              <path d="M36 44 L84 36 L94 96 L46 105 Z" fill="#f5ebd1" stroke="#1c0c08" stroke-width="2.4" stroke-linejoin="round" />
+              <path d="M34 44 C29 44, 29 52, 35 52 L85 43 C90 42, 89 35, 84 36 Z" fill="#ecc478" stroke="#1c0c08" stroke-width="2.2" />
+              <path d="M45 97 C40 98, 41 106, 47 105 L95 96 C100 95, 99 88, 94 89 Z" fill="#ecc478" stroke="#1c0c08" stroke-width="2.2" />
+              <path d="M45 57 Q56 54 68 56 M46 66 Q60 63 74 65 M48 75 Q59 72 72 74" stroke="#24110c" stroke-width="2" stroke-linecap="round" />
+              <!-- Inkwell Bottle on Lower Right -->
+              <path d="M84 82 H112 V88 H84 Z" fill="#d9a959" stroke="#1c0c08" stroke-width="2.2" stroke-linejoin="round" />
+              <path d="M80 88 H116 C120 93, 120 112, 114 116 H82 C76 112, 76 93, 80 88 Z" fill="#ecc478" stroke="#1c0c08" stroke-width="2.5" stroke-linejoin="round" />
+              <ellipse cx="98" cy="102" rx="11" ry="7" fill="#24110c" />
+              <!-- Diagonal Feather Quill Pen -->
+              <path d="M32 114 L43 102 L47 106 L32 114 Z" fill="#ecc478" stroke="#1c0c08" stroke-width="2" stroke-linejoin="round" />
+              <path d="M44 103 L114 23" stroke="#f5ebd1" stroke-width="3" stroke-linecap="round" />
+              <path d="M52 94 C54 72, 74 44, 118 19 C112 52, 92 78, 66 92 L58 88 L62 96 Z" fill="#ecc478" stroke="#1c0c08" stroke-width="2.4" stroke-linejoin="round" />
+              <path d="M72 72 L84 62 M82 60 L96 48 M92 48 L106 35 M64 82 L75 74" stroke="#1c0c08" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+            <span class="ask-lipi-wordmark">Ask Lipi <span class="ai-accent">AI</span></span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="nav-actions-group">
+      <!-- Watch Cinematic Intro Video -->
+      <button type="button" class="btn-watch-intro intro-pill-btn" id="watchIntroBtn" title="Watch Karnataka Heritage Intro Video" aria-label="Intro">
+        <svg class="clapper-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Open Top Clapper Arm (angled upward) -->
+          <g transform="rotate(-14 14 24)">
+            <rect x="13" y="13" width="38" height="8" rx="1.5" fill="#f4ebd4" />
+            <polygon points="23,13 28,13 24,21 19,21" fill="#3d2116" />
+            <polygon points="33,13 38,13 34,21 29,21" fill="#3d2116" />
+            <polygon points="43,13 48,13 44,21 39,21" fill="#3d2116" />
+          </g>
+          <!-- Lower Clapper Bar -->
+          <rect x="13" y="24" width="38" height="7" rx="1" fill="#f4ebd4" />
+          <polygon points="24,24 29,24 26,31 21,31" fill="#3d2116" />
+          <polygon points="34,24 39,24 36,31 31,31" fill="#3d2116" />
+          <polygon points="44,24 49,24 46,31 41,31" fill="#3d2116" />
+          <!-- Hinge Plate on Left -->
+          <path d="M13 18.5 L20 22 L20 31 L13 31 Z" fill="#f4ebd4" />
+          <circle cx="15.8" cy="22.5" r="1.1" fill="#3d2116" />
+          <circle cx="15.8" cy="27.5" r="1.1" fill="#3d2116" />
+          <circle cx="18.2" cy="25" r="1.1" fill="#3d2116" />
+          <!-- Slate Body -->
+          <rect x="13" y="32" width="38" height="22" rx="3" fill="#f4ebd4" />
+          <!-- Slate Grid Lines -->
+          <line x1="13" y1="39.5" x2="51" y2="39.5" stroke="#3d2116" stroke-width="2" />
+          <line x1="13" y1="47" x2="51" y2="47" stroke="#3d2116" stroke-width="2" />
+          <line x1="26" y1="32" x2="26" y2="39.5" stroke="#3d2116" stroke-width="2" />
+          <line x1="38" y1="32" x2="38" y2="39.5" stroke="#3d2116" stroke-width="2" />
+          <line x1="32" y1="39.5" x2="32" y2="47" stroke="#3d2116" stroke-width="2" />
+        </svg>
+        <span class="intro-label">Intro</span>
+      </button>
+
+      <!-- Ambient Audio Flute Slide-out Drawer (50th Design) -->
+      <div class="nav-audio-pill dr" id="audioPill" title="Toggle Temple Flute Ambiance">
+        <div class="audio-notes-container" id="audioNotesContainer" aria-hidden="true"></div>
+        <button type="button" class="audio-toggle-btn pb" id="audioToggleBtn" aria-label="Play or pause background music" aria-pressed="false">
+          <svg class="ip" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>
+          <svg class="ia" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+        </button>
+        <div class="ex">
+          <button type="button" class="dr-vol-step" id="audioVolDownBtn" aria-label="Decrease volume" title="Volume Down">&#9664;</button>
+          <span class="dr-vol-label">Vol</span>
+          <input type="range" class="audio-volume-slider" id="audioVolumeSlider" min="0" max="1" step="0.05" value="0.25" title="Volume">
+          <button type="button" class="dr-vol-step" id="audioVolUpBtn" aria-label="Increase volume" title="Volume Up">&#9654;</button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Open Navigation">☰</button>
+    </div>
+  </header>
+
+  <!-- ══════════════════════════════════════════════════════════════
+       2. HERO SECTION — HAMPI ROYAL HERITAGE
+       ══════════════════════════════════════════════════════════════ -->
+  <section class="hero-royal-section" id="hero">
+    <div class="hero-backdrop-glow"></div>
+    <div class="hero-royal-banner">
+      <h1 class="hero-headline">
+        Step Across Millennia of <span class="gold-gradient-text">Karnataka’s Golden Past</span>
+      </h1>
+
+      <!-- Metric Stats -->
+      <div class="hero-stats-row">
+        <div class="stat-royal-box">
+          <div class="stat-value">31</div>
+          <div class="stat-label">Districts Documented</div>
+        </div>
+        <div class="stat-royal-box">
+          <div class="stat-value">1,500+</div>
+          <div class="stat-label">Monolithic Carvings</div>
+        </div>
+        <div class="stat-royal-box">
+          <div class="stat-value">3</div>
+          <div class="stat-label">UNESCO World Sites</div>
+        </div>
+        <div class="stat-royal-box">
+          <div class="stat-value">3D</div>
+          <div class="stat-label">Authentic GLB Models</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════════
+       3. INTERACTIVE 3D MONUMENT VISUALIZATION ENGINE
+       ══════════════════════════════════════════════════════════════ -->
+  <section class="monuments-3d-section" id="monuments3d">
+    <div class="section-header-box">
+      <div class="section-heritage-kicker">✦ Vijayanagara • Wadiyar • Adil Shahi • 360° Heritage Models</div>
+      <h2 class="section-headline">Interactive 3D Monument Viewer</h2>
+      <p class="section-description">
+        Inspect Karnataka’s iconic architectural masterpieces in 360° real-time 3D. Rotate, zoom, and transition between realistic daylight, evening sunset glow, and structural wireframe.
+      </p>
+    </div>
+
+    <div class="monument-3d-layout">
+      <!-- 3D Viewport Canvas -->
+      <div class="monument-viewport-container">
+        <canvas id="monument3DCanvas"></canvas>
+        <div class="monument-loader" id="monumentLoader" style="display:none;">
+          <div class="monument-loader-spinner"></div>
+          <div class="monument-loader-label" id="monumentLoaderLabel">Loading 3D Monument...</div>
+        </div>
+        <div class="monument-viewport-hint">
+          🖱️ Drag to orbit 360° • Scroll to zoom • Right-click to pan
+        </div>
+      </div>
+
+      <!-- Sidebar Controls -->
+      <div class="monument-controls-sidebar">
+        <div>
+          <div class="sidebar-block-title">Select Heritage Marvel</div>
+          <div class="monument-select-stack">
+            <button class="monument-chip-btn active" data-model="chariot">
+              <span>Vittala Stone Chariot (Hampi)</span>
+              <span>🏛️</span>
+            </button>
+            <button class="monument-chip-btn" data-model="palace">
+              <span>Amba Vilas Palace (Mysore)</span>
+              <span>👑</span>
+            </button>
+            <button class="monument-chip-btn" data-model="dome">
+              <span>Gol Gumbaz (Vijayapura)</span>
+              <span>🕌</span>
+            </button>
+          </div>
+
+          <div class="sidebar-block-title">Lighting &amp; Environment</div>
+          <div class="lighting-chip-bar">
+            <button class="lighting-mode-chip active" data-light="day">☀️ Daylight</button>
+            <button class="lighting-mode-chip" data-light="night">🌙 Evening Glow</button>
+            <button class="lighting-mode-chip" data-light="wireframe">📐 Wireframe</button>
+          </div>
+
+          <!-- Fact Sheet -->
+          <div class="monument-fact-card">
+            <h4 class="fact-card-title" id="monumentFactTitle">Vittala Stone Chariot (Hampi)</h4>
+            <p class="fact-card-desc" id="monumentFactDesc">
+              Carved out of granite boulders in 16th century CE during King Krishnadevaraya's reign, this magnificent shrine dedicated to Garuda once had stone wheels that rotated freely on their axles. Featured on India's ₹50 currency note.
+            </p>
+          </div>
+        </div>
+
+        <!-- Auxiliary Action Buttons -->
+        <div class="monument-aux-controls">
+          <button class="btn-aux-action" id="toggleAutoRotateBtn">
+            <span>Pause ⏸</span>
+          </button>
+          <button class="btn-aux-action" id="resetCameraBtn">
+            <span>Reset View ⟲</span>
+          </button>
+          <a href="assets/models/chariot.glb" download="chariot.glb" class="btn-aux-action" id="downloadModelBtn" title="Download standalone 3D Model file (.GLB) for other websites and 3D viewers" style="text-decoration: none; color: inherit; display: inline-flex; align-items: center; justify-content: center;">
+            <span>⬇️ Download GLB</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════════
+       4. INTERACTIVE HERITAGE MAP & REGIONAL ZONES
+       ══════════════════════════════════════════════════════════════ -->
+  <section class="monuments-grid-section" id="map">
+    <div class="section-header-box">
+      <div class="section-heritage-kicker">✦ Karavali • Malnad • Old Mysuru • Kalyana &amp; Kittur Karnataka</div>
+      <h2 class="section-headline">Explore Karnataka’s Cultural Zones</h2>
+      <p class="section-description">
+        From the boulder-strewn capital of the Vijayanagara empire to the lush Western Ghats and coastal temple towns, discover five distinct historical realms.
+      </p>
+    </div>
+
+    <div class="heritage-cards-grid">
+      <div class="heritage-monument-card">
+        <div class="card-image-frame">
+          <img src="assets/images/monuments/hampi_ruins.jpg" alt="Vijayanagara Heartland" decoding="async" loading="eager">
+          <span class="card-badge-kicker">Central Karnataka</span>
+        </div>
+        <div class="card-body-content">
+          <h3 class="card-monument-title">Vijayanagara Heartland</h3>
+          <div class="card-monument-meta">
+            <span>🏛️ Capital of Krishnadevaraya</span>
+            <span>• Bellary &amp; Vijayanagara</span>
+          </div>
+          <p class="card-monument-desc">
+            The epicenter of South Indian renaissance along the sacred Tungabhadra river. Over 1,600 monuments surviving across 41 square kilometers of granite landscape.
+          </p>
+          <div class="card-footer-action">
+            <span class="card-link-btn">Hampi, Anegundi, Sandur →</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="heritage-monument-card">
+        <div class="card-image-frame">
+          <img src="assets/images/monuments/belur_chennakeshava.jpg" alt="Hoysala Realm" decoding="async" loading="eager">
+          <span class="card-badge-kicker">UNESCO 2023</span>
+        </div>
+        <div class="card-body-content">
+          <h3 class="card-monument-title">The Sacred Hoysala Realm</h3>
+          <div class="card-monument-meta">
+            <span>🛕 Chloritic Schist Mastery</span>
+            <span>• Hassan &amp; Mandya</span>
+          </div>
+          <p class="card-monument-desc">
+            Exquisite star-shaped plinths, soapstone friezes of celestial dancers, and geometric sanctum towers built by Hoysala emperors Vishnuvardhana and Ballala II.
+          </p>
+          <div class="card-footer-action">
+            <span class="card-link-btn">Belur, Halebidu, Somanathapura →</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="heritage-monument-card">
+        <div class="card-image-frame">
+          <img src="assets/images/monuments/gol_gumbaz.jpg" alt="Deccan Sultanate" decoding="async" loading="eager">
+          <span class="card-badge-kicker">Northern Realm</span>
+        </div>
+        <div class="card-body-content">
+          <h3 class="card-monument-title">Deccan Sultanate Wonders</h3>
+          <div class="card-monument-meta">
+            <span>🕌 Adil Shahi &amp; Bahmani</span>
+            <span>• Vijayapura &amp; Bidar</span>
+          </div>
+          <p class="card-monument-desc">
+            Monumental acoustic engineering, Persian-influenced domes, turquoise tilework, and formidable basalt fortifications across the Deccan plateau.
+          </p>
+          <div class="card-footer-action">
+            <span class="card-link-btn">Bijapur, Bidar, Gulbarga →</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="heritage-monument-card">
+        <div class="card-image-frame">
+          <img src="assets/images/monuments/badami_caves.jpg" alt="Chalukya Cradle" decoding="async" loading="eager">
+          <span class="card-badge-kicker">Early Medieval</span>
+        </div>
+        <div class="card-body-content">
+          <h3 class="card-monument-title">Chalukya Cradle of Architecture</h3>
+          <div class="card-monument-meta">
+            <span>🧗 Rock-Cut Sanctuaries</span>
+            <span>• Bagalkot &amp; Malaprabha</span>
+          </div>
+          <p class="card-monument-desc">
+            Where rock-cut Hindu and Jain temples harmonize with natural sandstone ravines around the sacred Agastya Lake, giving birth to the Vesara style.
+          </p>
+          <div class="card-footer-action">
+            <span class="card-link-btn">Badami, Aihole, Pattadakal →</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="heritage-monument-card">
+        <div class="card-image-frame">
+          <img src="assets/images/monuments/mysore_palace.jpg" alt="Wadiyar Royal Basin" decoding="async" loading="eager">
+          <span class="card-badge-kicker">Southern Royalty</span>
+        </div>
+        <div class="card-body-content">
+          <h3 class="card-monument-title">Wadiyar Royal Basin</h3>
+          <div class="card-monument-meta">
+            <span>👑 Cultural Capital</span>
+            <span>• Mysore &amp; Srirangapatna</span>
+          </div>
+          <p class="card-monument-desc">
+            Royal courts of gold, silk, and sandalwood. Grand palace illumination during Dasara, Chamundi Hill temples, and rich royal patronage of arts.
+          </p>
+          <div class="card-footer-action">
+            <span class="card-link-btn">Mysore, Nanjangud, Srirangapatna →</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="heritage-monument-card">
+        <div class="card-image-frame">
+          <img src="assets/images/monuments/jog_falls.jpg" alt="Coastal Canara" decoding="async" loading="eager">
+          <span class="card-badge-kicker">Coastal &amp; Ghats</span>
+        </div>
+        <div class="card-body-content">
+          <h3 class="card-monument-title">Coastal Canara &amp; Ghats</h3>
+          <div class="card-monument-meta">
+            <span>🌊 Arabian Sea &amp; Rainforests</span>
+            <span>• Udupi &amp; Uttara Kannada</span>
+          </div>
+          <p class="card-monument-desc">
+            Towering waterfalls, ancient coastal Shiva shrines, pristine sandy headlands, and the thunderous beats of Yakshagana night theatre.
+          </p>
+          <div class="card-footer-action">
+            <span class="card-link-btn">Gokarna, Udupi, Murudeshwar →</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════════
+       5. SACRED MONUMENTS & LIVING WONDERS
+       ══════════════════════════════════════════════════════════════ -->
+  <section class="monuments-grid-section" id="heritage">
+    <div class="section-header-box">
+      <div class="section-heritage-kicker">✦ Kadamba • Chalukya • Hoysala • Vijayanagara Stone Legacy</div>
+      <h2 class="section-headline">Sacred Monuments of Karnataka</h2>
+      <p class="section-description">
+        Curated across royal dynasties: Kadamba, Chalukya, Rashtrakuta, Hoysala, Vijayanagara, and Wadiyar rulers who shaped the stone heritage of Karnataka.
+      </p>
+    </div>
+
+    <div class="heritage-cards-grid">
+      <!-- Monument 1 -->
+      <article class="heritage-monument-card">
+        <div class="card-image-frame">
+          <img src="assets/images/monuments/virupaksha_hampi.jpg" alt="Virupaksha Temple Hampi" decoding="async" loading="eager">
+          <span class="card-badge-kicker">Hampi • 7th C. CE</span>
+        </div>
+        <div class="card-body-content">
+          <h3 class="card-monument-title">Virupaksha Temple &amp; Hampi Ruins</h3>
+          <div class="card-monument-meta">
+            <span>🛕 Dedicated to Lord Shiva</span>
+            <span>• Vijayanagara</span>
+          </div>
+          <p class="card-monument-desc">
+            An unbroken living place of worship for over 1,300 years. Renowned for its 50-meter eastern gopuram, inverted pinhole camera shadow phenomenon, and ornate pillared halls.
+          </p>
+          <div class="card-footer-action">
+            <span class="card-link-btn">Explore Heritage Details →</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Monument 2 -->
+      <article class="heritage-monument-card">
+        <div class="card-image-frame">
+          <img src="assets/images/monuments/mysore_palace.jpg" alt="Amba Vilas Palace Mysore" decoding="async" loading="eager">
+          <span class="card-badge-kicker">Mysore • 1912 CE</span>
+        </div>
+        <div class="card-body-content">
+          <h3 class="card-monument-title">Amba Vilas Palace (Mysore)</h3>
+          <div class="card-monument-meta">
+            <span>👑 Royal Seat of Wadiyars</span>
+            <span>• Indo-Saracenic</span>
+          </div>
+          <p class="card-monument-desc">
+            Designed by Henry Irwin, featuring carved mahogany ceilings, Belgian stained glass peacock pavilions, and 97,000 incandescent golden bulbs glowing during Dasara.
+          </p>
+          <div class="card-footer-action">
+            <span class="card-link-btn">Explore Heritage Details →</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Monument 3 -->
+      <article class="heritage-monument-card">
+        <div class="card-image-frame">
+          <img src="assets/images/monuments/badami_caves.jpg" alt="Badami Cave Temples" decoding="async" loading="eager">
+          <span class="card-badge-kicker">Badami • 6th C. CE</span>
+        </div>
+        <div class="card-body-content">
+          <h3 class="card-monument-title">Badami Cave Temples</h3>
+          <div class="card-monument-meta">
+            <span>🧗 Sandstone Rock-Cut</span>
+            <span>• Early Chalukya</span>
+          </div>
+          <p class="card-monument-desc">
+            Four monumental rock-cut shrines carved into golden-red sandstone cliffs overlooking the sacred Agastya Lake, including the 18-armed dancing Shiva Nataraja.
+          </p>
+          <div class="card-footer-action">
+            <span class="card-link-btn">Explore Heritage Details →</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Monument 4 -->
+      <article class="heritage-monument-card">
+        <div class="card-image-frame">
+          <img src="assets/images/monuments/gol_gumbaz.jpg" alt="Gol Gumbaz Vijayapura" decoding="async" loading="eager">
+          <span class="card-badge-kicker">Vijayapura • 1656 CE</span>
+        </div>
+        <div class="card-body-content">
+          <h3 class="card-monument-title">Gol Gumbaz &amp; Whispering Gallery</h3>
+          <div class="card-monument-meta">
+            <span>🕌 World's 2nd Largest Dome</span>
+            <span>• Adil Shahi</span>
+          </div>
+          <p class="card-monument-desc">
+            A 44-meter unsupported hemispherical dome where the faintest whisper echoes 11 times. Flanked by four 8-story octagonal minaret towers with winding staircases.
+          </p>
+          <div class="card-footer-action">
+            <span class="card-link-btn">Explore Heritage Details →</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Monument 5 -->
+      <article class="heritage-monument-card">
+        <div class="card-image-frame">
+          <img src="assets/images/monuments/belur_chennakeshava.jpg" alt="Belur Chennakeshava" decoding="async" loading="eager">
+          <span class="card-badge-kicker">Belur • 1117 CE</span>
+        </div>
+        <div class="card-body-content">
+          <h3 class="card-monument-title">Chennakeshava Temple (Belur)</h3>
+          <div class="card-monument-meta">
+            <span>🛕 Star-Shaped Platform</span>
+            <span>• Hoysala Empire</span>
+          </div>
+          <p class="card-monument-desc">
+            Built over 103 years by King Vishnuvardhana to commemorate victory at Talakad. Every square inch of chloritic soapstone features breath-taking micro-carvings of Madanikas.
+          </p>
+          <div class="card-footer-action">
+            <span class="card-link-btn">Explore Heritage Details →</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Monument 6 -->
+      <article class="heritage-monument-card">
+        <div class="card-image-frame">
+          <img src="assets/images/monuments/chitradurga_fort.jpg" alt="Chitradurga Fort" decoding="async" loading="eager">
+          <span class="card-badge-kicker">Chitradurga • 10th-18th C.</span>
+        </div>
+        <div class="card-body-content">
+          <h3 class="card-monument-title">Chitradurga Fort — The Stone Fortress</h3>
+          <div class="card-monument-meta">
+            <span>🛡️ 7 Concentric Walls</span>
+            <span>• Nayakas of Keladi</span>
+          </div>
+          <p class="card-monument-desc">
+            Also known as Yelu Suttina Kote (The Seven-Ringed Citadel), famous for impregnable granitic defensive ramparts, secret water reservoirs, and legendary warrior heroics.
+          </p>
+          <div class="card-footer-action">
+            <span class="card-link-btn">Explore Heritage Details →</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Monument 7 -->
+      <article class="heritage-monument-card">
+        <div class="card-image-frame">
+          <img src="assets/images/monuments/shravanabelagola.jpg" alt="Gommateshwara Shravanabelagola" decoding="async" loading="eager">
+          <span class="card-badge-kicker">Hassan • 981 CE</span>
+        </div>
+        <div class="card-body-content">
+          <h3 class="card-monument-title">Gommateshwara Bahubali Monolith</h3>
+          <div class="card-monument-meta">
+            <span>🙏 World's Tallest Free-Standing Stone</span>
+            <span>• Western Ganga</span>
+          </div>
+          <p class="card-monument-desc">
+            Carved from a single block of Vindhyagiri granite by General Chavundaraya. Stands 57 feet tall, epitomizing serene detachment, meditation, and non-violence.
+          </p>
+          <div class="card-footer-action">
+            <span class="card-link-btn">Explore Heritage Details →</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Monument 8 -->
+      <article class="heritage-monument-card">
+        <div class="card-image-frame">
+          <img src="assets/images/monuments/pattadakal.jpg" alt="Pattadakal Temples" decoding="async" loading="eager">
+          <span class="card-badge-kicker">Pattadakal • UNESCO</span>
+        </div>
+        <div class="card-body-content">
+          <h3 class="card-monument-title">Pattadakal Monumental Ensembles</h3>
+          <div class="card-monument-meta">
+            <span>🏛️ Fusion of Dravidian &amp; Nagara</span>
+            <span>• Badami Chalukyas</span>
+          </div>
+          <p class="card-monument-desc">
+            The coronation center of the Chalukya emperors along the Malaprabha river, where Northern Nagara and Southern Dravidian temple spires stand side by side in harmony.
+          </p>
+          <div class="card-footer-action">
+            <span class="card-link-btn">Explore Heritage Details →</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Monument 9 -->
+      <article class="heritage-monument-card">
+        <div class="card-image-frame">
+          <img src="assets/images/monuments/jog_falls.jpg" alt="Jog Falls Sharavathi" decoding="async" loading="eager">
+          <span class="card-badge-kicker">Shivamogga • Western Ghats</span>
+        </div>
+        <div class="card-body-content">
+          <h3 class="card-monument-title">Jog Falls &amp; Sharavathi Gorge</h3>
+          <div class="card-monument-meta">
+            <span>🌊 253-Meter Plunge</span>
+            <span>• Raja, Roarer, Rocket, Rani</span>
+          </div>
+          <p class="card-monument-desc">
+            India's second-highest untiered waterfall, tumbling down wild Sahyadri rainforest cliffs in four distinct cascades, creating constant rainbow mists.
+          </p>
+          <div class="card-footer-action">
+            <span class="card-link-btn">Explore Heritage Details →</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════════
+       6. CULINARY HERITAGE OF KARNATAKA
+       ══════════════════════════════════════════════════════════════ -->
+  <section class="showcase-showreel-section" id="food">
+    <div class="section-header-box">
+      <div class="section-heritage-kicker">✦ Palace Kitchens • Temple Prasada • Malnad &amp; North Karnataka</div>
+      <h2 class="section-headline">Flavours of the Royal Court</h2>
+      <p class="section-description">
+        From the golden ghee confections of the Mysore Wadiyars to coastal coconut curries and hearty North Karnataka millet breads, taste the royal legacy.
+      </p>
+    </div>
+
+    <div class="culinary-grid">
+      <div class="delicacy-card">
+        <div class="delicacy-image-wrapper">
+          <img src="assets/images/food/mysore_pak_royal.jpg?v=2" alt="Royal Mysore Pak" decoding="async" loading="eager">
+        </div>
+        <div class="delicacy-info-box">
+          <h3 class="delicacy-name">Royal Mysore Pak</h3>
+          <div class="delicacy-origin">👑 Amba Vilas Royal Kitchen • 1935</div>
+          <p class="delicacy-desc">
+            Invented by royal palace chef Kakasura Madappa for Maharaja Krishna Raja Wadiyar IV using pure desi ghee, gram flour, and saffron sugar syrup.
+          </p>
+        </div>
+      </div>
+
+      <div class="delicacy-card">
+        <div class="delicacy-image-wrapper">
+          <img src="assets/images/food/bisi_bele_bath.jpg" alt="Bisi Bele Bath" decoding="async" loading="eager">
+        </div>
+        <div class="delicacy-info-box">
+          <h3 class="delicacy-name">Bisi Bele Bath</h3>
+          <div class="delicacy-origin">🌶️ Mysore Royal Court Specialty</div>
+          <p class="delicacy-desc">
+            A fragrant one-pot dish of short-grain rice, toor dal, seasonal vegetables, roasted spices, tamarind, and fried cashews steeped in pure ghee.
+          </p>
+        </div>
+      </div>
+
+      <div class="delicacy-card">
+        <div class="delicacy-image-wrapper">
+          <img src="assets/images/food/dharwad_peda.jpg" alt="Dharwad Peda" decoding="async" loading="eager">
+        </div>
+        <div class="delicacy-info-box">
+          <h3 class="delicacy-name">Dharwad Peda</h3>
+          <div class="delicacy-origin">🍯 North Karnataka • GI Protected</div>
+          <p class="delicacy-desc">
+            Made from caramelized milk solids of Dharwadi buffalo milk, slow-roasted to deep golden brown and lightly rolled in castor sugar.
+          </p>
+        </div>
+      </div>
+
+      <div class="delicacy-card">
+        <div class="delicacy-image-wrapper">
+          <img src="assets/images/food/thatte_idli.jpg" alt="Bidadi Thatte Idli" decoding="async" loading="eager">
+        </div>
+        <div class="delicacy-info-box">
+          <h3 class="delicacy-name">Bidadi Thatte Idli</h3>
+          <div class="delicacy-origin">🥥 Highway Heritage of Ramanagara</div>
+          <p class="delicacy-desc">
+            Giant plate-sized steamed rice patties renowned for pillowy softness, topped with a generous dollop of white butter and spicy red coconut chutney.
+          </p>
+        </div>
+      </div>
+
+      <div class="delicacy-card">
+        <div class="delicacy-image-wrapper">
+          <img src="assets/images/food/ragi_mudde_steaming.jpg?v=2" alt="Ragi Mudde &amp; Bassaru" decoding="async" loading="eager">
+        </div>
+        <div class="delicacy-info-box">
+          <h3 class="delicacy-name">Ragi Mudde &amp; Bassaru</h3>
+          <div class="delicacy-origin">🌾 Old Mysore Millet Heritage</div>
+          <p class="delicacy-desc">
+            Wholesome finger-millet steamed balls served with aromatic dill greens broth and spicy crushed legume chutney, sustaining rural warriors for centuries.
+          </p>
+        </div>
+      </div>
+
+      <div class="delicacy-card">
+        <div class="delicacy-image-wrapper">
+          <img src="assets/images/food/filter_coffee.jpg" alt="Chikmagalur Filter Coffee" decoding="async" loading="eager">
+        </div>
+        <div class="delicacy-info-box">
+          <h3 class="delicacy-name">Chikmagalur Filter Coffee</h3>
+          <div class="delicacy-origin">☕ Baba Budan Giri Hills • 1670 CE</div>
+          <p class="delicacy-desc">
+            Brewed through a traditional brass filter with chicory-roasted Arabica beans, frothed in a brass davara-tumbler with fresh creamy cow's milk.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════════
+       7. HANDICRAFTS & LIVING TRADITIONS
+       ══════════════════════════════════════════════════════════════ -->
+  <section class="monuments-grid-section" id="crafts">
+    <div class="section-header-box">
+      <div class="section-heritage-kicker">✦ Woodcraft • Pure Zari Silk • Bidriware • Living Folk Theatre</div>
+      <h2 class="section-headline">Living Traditions &amp; Crafts</h2>
+      <p class="section-description">
+        Centuries-old artistic traditions practiced by master guild artisans across Karnataka's royal townships.
+      </p>
+    </div>
+
+    <div class="crafts-grid">
+      <div class="delicacy-card">
+        <div class="delicacy-image-wrapper">
+          <img src="assets/images/crafts/channapatna_toys.jpg" alt="Channapatna Toys" decoding="async" loading="eager">
+        </div>
+        <div class="delicacy-info-box">
+          <h3 class="delicacy-name">Channapatna Wooden Toys</h3>
+          <div class="delicacy-origin">🪵 Gombegala Ooru • GI Tagged</div>
+          <p class="delicacy-desc">
+            Hand-turned Wrightia tinctoria (Ivory Wood) finished with natural vegetable dyes and shellac polish, patronized by Tipu Sultan.
+          </p>
+        </div>
+      </div>
+
+      <div class="delicacy-card">
+        <div class="delicacy-image-wrapper">
+          <img src="assets/images/crafts/mysore_silk.jpg" alt="Royal Mysore Silk" decoding="async" loading="eager">
+        </div>
+        <div class="delicacy-info-box">
+          <h3 class="delicacy-name">Royal Mysore Silk &amp; Pure Zari</h3>
+          <div class="delicacy-origin">🧵 100% Pure Silk • KSIC Royal Looms</div>
+          <p class="delicacy-desc">
+            Woven with pure mulberry silk and electroplated with 0.65% pure silver and 0.06% 24-karat gold zari thread for coronation ceremonies.
+          </p>
+        </div>
+      </div>
+
+      <div class="delicacy-card">
+        <div class="delicacy-image-wrapper">
+          <img src="assets/images/crafts/bidriware.jpg" alt="Bidriware Metalwork" decoding="async" loading="eager">
+        </div>
+        <div class="delicacy-info-box">
+          <h3 class="delicacy-name">Bidriware Silver Inlay Metalcraft</h3>
+          <div class="delicacy-origin">✨ Bidar Fort Soil • 14th C. CE</div>
+          <p class="delicacy-desc">
+            Cast zinc-copper alloy engraved with pure silver wire inlays, blackened using historic soil gathered from inside Bidar Fort ramparts.
+          </p>
+        </div>
+      </div>
+
+      <div class="delicacy-card">
+        <div class="delicacy-image-wrapper">
+          <img src="assets/images/crafts/yakshagana.jpg" alt="Yakshagana Folk Theatre" decoding="async" loading="eager">
+        </div>
+        <div class="delicacy-info-box">
+          <h3 class="delicacy-name">Yakshagana Folk Theatre</h3>
+          <div class="delicacy-origin">🥁 Coastal Karnataka Epic Drama</div>
+          <p class="delicacy-desc">
+            All-night theatrical performances of Mahabharata and Ramayana featuring towering headgear (Muguta), vibrant facial makeup, and Chande drumming.
+          </p>
+        </div>
+      </div>
+
+      <div class="delicacy-card">
+        <div class="delicacy-image-wrapper">
+          <img src="assets/images/crafts/kinhal_craft_royal.jpg?v=2" alt="Kinhal Woodcraft" decoding="async" loading="eager">
+        </div>
+        <div class="delicacy-info-box">
+          <h3 class="delicacy-name">Kinhal Lacquered Woodcraft</h3>
+          <div class="delicacy-origin">🎨 Vijayanagara Chitragar Legacy</div>
+          <p class="delicacy-desc">
+            Handcrafted by descendants of artisans who carved the wooden royal throne and murals in Hampi's Pampapathi temple complex.
+          </p>
+        </div>
+      </div>
+
+      <div class="delicacy-card">
+        <div class="delicacy-image-wrapper">
+          <img src="assets/images/crafts/ilkal_saree.jpg" alt="Ilkal Saree" decoding="async" loading="eager">
+        </div>
+        <div class="delicacy-info-box">
+          <h3 class="delicacy-name">Ilkal Handloom &amp; Kasuti</h3>
+          <div class="delicacy-origin">🪡 Bagalkot Weaving Guilds</div>
+          <p class="delicacy-desc">
+            Famous for the 'Tope Teni' red silk pallu joint woven with a distinctive interlocking loop technique, adorned with intricate geometric Kasuti embroidery.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ FLOATING AI CHATBOT WIDGET: FULL-BODY STANDING LIPI & VARNAMALE AURA ═══════════════ -->
+  <div class="ai-chatbot-widget" id="lipiAiWidget">
+    
+    <!-- Frosted Glass Chat Window (Opens to the left of standing Lipi) -->
+    <div class="chatbot-glass-window" id="chatbotGlassWindow">
+      <div class="chatbot-header-bar">
+        <div class="chatbot-brand-flex">
+          <div class="bot-avatar-crest">
+            <img src="assets/images/lipi_avatar.png" alt="Lipi AI" />
+          </div>
+          <div class="bot-title-text">
+            <h4>LIPI AI</h4>
+            <span>Karnataka Heritage Intelligence</span>
+          </div>
+        </div>
+        <button class="chatbot-btn-close" id="chatbotCloseBtn" title="Close Chat">&times;</button>
+      </div>
+
+      <div class="chatbot-messages-feed" id="chatbotMessagesFeed">
+        <div class="chat-bubble bot">
+          <div class="bot-bubble-header">
+            <img src="assets/images/lipi_avatar.png" alt="Lipi" class="inline-bot-avatar" />
+            <span class="bot-name-label">Lipi AI</span>
+          </div>
+          Namaskara! 🙏 I am <strong>Lipi AI</strong>, your cultural heritage companion for Karnataka. Ask me anything about Karnataka's historical monuments, ancient dynasties, local festivals, hidden gems, or culinary secrets, or ask me to <em>generate an archival image</em> of any monument or tradition!
+        </div>
+      </div>
+
+
+      <!-- Input Row -->
+      <form class="chatbot-input-row" id="chatbotForm">
+        <input type="text" id="chatUserInput" placeholder="Ask Lipi about Karnataka heritage..." autocomplete="off" />
+        <button type="submit" class="btn-send-chat" id="btnSendChat" title="Send Question">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
+      </form>
+    </div>
+
+    <!-- Standing Lipi Full Body Assistant with Radiating Kannada Varnamale Aura -->
+    <div class="lipi-standing-avatar-box" id="lipiStandingTrigger" title="Click to chat with Lipi — Karnataka Heritage Guide">
+      <div class="lipi-speech-bubble" id="lipiSpeechBubble">
+        <span>Namaskara! 🙏 Ask Lipi</span>
+      </div>
+
+      <div class="lipi-standing-figure">
+        <!-- Radiating Kannada Varnamale Aura (Letters Only, No Circles) -->
+        <div class="lipi-varnamale-aura" id="lipiVarnamaleContainer"></div>
+
+        <!-- Full Body Standing Robot Cutout -->
+        <img src="assets/images/lipi_standing_full.png?v=5" alt="Lipi Royal Heritage Bot" class="lipi-standing-img" id="lipiStandingImg" />
+
+        <!-- Ground Glow & Shadow -->
+        <div class="lipi-ground-glow"></div>
+      </div>
+
+      <div class="lipi-standing-badge">
+        <span>✦</span>
+        <span>Lipi AI</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════
+       9. ROYAL FOOTER
+       ══════════════════════════════════════════════════════════════ -->
+  <footer class="royal-footer">
+    <div class="footer-top-grid">
+      <div>
+        <a href="#hero" class="brand-wrapper" style="margin-bottom: 1rem;">
+          <img src="assets/images/kala_smriti_crest.png" alt="Kala Smriti" class="brand-crest">
+          <div class="brand-title-group">
+            <span class="brand-main-title">KALA SMRITI</span>
+            <span class="brand-sub-title">Royal Heritage of Karnataka</span>
+          </div>
+        </a>
+        <p class="footer-brand-desc">
+          An interactive digital heritage archive honoring Karnataka's golden dynasties, sacred stone temples, living traditions, and architectural marvels.
+        </p>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Monuments</div>
+        <ul class="footer-links-list">
+          <li><a href="#monuments3d" class="footer-link">Vittala Stone Chariot</a></li>
+          <li><a href="#monuments3d" class="footer-link">Amba Vilas Palace</a></li>
+          <li><a href="#monuments3d" class="footer-link">Gol Gumbaz Dome</a></li>
+          <li><a href="#heritage" class="footer-link">Badami Cave Temples</a></li>
+          <li><a href="#heritage" class="footer-link">Belur Chennakeshava</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Culture &amp; Living</div>
+        <ul class="footer-links-list">
+          <li><a href="#food" class="footer-link">Royal Mysore Pak</a></li>
+          <li><a href="#food" class="footer-link">Bisi Bele Bath</a></li>
+          <li><a href="#crafts" class="footer-link">Channapatna Wooden Toys</a></li>
+          <li><a href="#crafts" class="footer-link">Mysore Pure Silk</a></li>
+          <li><a href="#crafts" class="footer-link">Bidriware Metalwork</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-col-title">UNESCO Sites</div>
+        <ul class="footer-links-list">
+          <li><a href="#heritage" class="footer-link">Hampi Monuments (1986)</a></li>
+          <li><a href="#heritage" class="footer-link">Pattadakal Temples (1987)</a></li>
+          <li><a href="#heritage" class="footer-link">Hoysala Ensembles (2023)</a></li>
+          <li><a href="#heritage" class="footer-link">Western Ghats Forests</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom-bar">
+      <div>
+        <span style="color:var(--accent-gold); font-weight:700;">"Eternal Glory to Karnataka Heritage &amp; Living Culture"</span>
+      </div>
+      <div>
+        <span>© 2026 Kala Smriti. Crafted with Hampi Royal Heritage System.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═══════════════ WATCH INTRO MODAL (CINEMATIC INTRO VIDEO) ═══════════════ -->
+  <div class="detail-modal-overlay" id="videoModalOverlay">
+    <div class="detail-modal-card" style="max-width: 820px; padding: 1.6rem; text-align: center;">
+      <button class="modal-close-btn" id="videoModalDismissBtn" title="Close Intro Video">&times;</button>
+      <div style="margin-bottom: 1rem;">
+        <span style="color:var(--accent-primary, #C28B48); font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;">✦ Karnataka Heritage Cinematic Intro ✦</span>
+        <h3 style="font-family: var(--font-serif, 'Cinzel', serif); font-size: 1.65rem; color: var(--text-primary, #F8EEDC); margin-top: 0.2rem;">A Journey Through 2,000 Years of Glory</h3>
+      </div>
+      <div style="position: relative; width: 100%; border-radius: var(--radius-sm, 8px); overflow: hidden; box-shadow: 0 12px 35px rgba(0,0,0,0.5); background: #000;">
+        <video id="introVideoPlayer" src="assets/video/karnataka_intro.mp4?v=2" preload="none" playsinline controls poster="assets/images/video_poster.jpg?v=2" style="width:100%; height:auto; max-height:460px; display:block; margin:0 auto;"></video>
+      </div>
+      <div style="margin-top: 1.2rem; display: flex; justify-content: center; gap: 1rem; align-items: center;">
+        <button class="btn-royal-primary" id="skipIntroBtn" style="padding: 0.6rem 1.6rem; font-size: 0.88rem; cursor: pointer; border-radius: 30px; background: var(--terracotta, #8A4930); color: #fff; border: 1.5px solid var(--antique-gold, #C28B48);">
+          Enter Heritage Sanctuary <span>&rarr;</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════
+       10. SCRIPTS: THREE.JS ENGINE & APPLICATION LOGIC
+       ══════════════════════════════════════════════════════════════ -->
+  <script src="assets/js/three.min.js"></script>
+  <script src="assets/js/OrbitControls.js"></script>
+  <script src="assets/js/GLTFLoader.js"></script>
+  <script src="assets/js/main.js?v=9"></script>
+</body>
+</html>

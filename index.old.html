@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kala Smriti — Uncover Karnataka's Heritage</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link rel="icon" type="image/png" sizes="128x128" href="assets/images/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/images/favicon.png" />
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,600;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Noto+Sans+Kannada:wght@500;600;700&family=Noto+Serif+Kannada:wght@600&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body data-theme="light">
+
+  <!-- ═══════════════ 1. ROYAL CRIMSON & GOLD PRELOADER (KALA SMRITI) ═══════════════ -->
+  <div id="stage" class="royal-crimson-preloader">
+    <canvas id="fx"></canvas>
+    <div class="skyline" aria-hidden="true">
+      <svg viewBox="0 0 1600 300" preserveAspectRatio="none">
+        <path fill="#2c050c" d="M0 300h1600V180l-30-20-40 20-30-50-30 50-60-15-20 15v20h-80l-20-80-15-30-15 30-20 80h-60l-30-60-20-60-20 60-30 60h-50l-15-90-15-50-15 50-15 90h-80l-20-110-15-50-15 50-20 110h-70l-30-70-20-40-20 40-30 70h-90l-25-140-20-60-20 60-25 140h-110l-25-100-20-50-20 50-25 100h-90l-30-70-20-40-20 40-30 70h-70l-20-110-15-50-15 50-20 110-110 6-20-70-30-60-30 60-20 70-80-10-25-80-15-30-15 30-25 80-100 10-20-60-20-60-20 60-20 60-60-6-20-100-15-40-15 40-20 100-80 6V300z"/>
+      </svg>
+    </div>
+    <div class="vignette"></div>
+    <main class="center" aria-live="polite">
+      <div class="emblem">
+        <svg class="mandala" viewBox="-100 -100 200 200" aria-hidden="true">
+          <g id="m1" class="ring r1"></g>
+          <g id="m2" class="ring r2"></g>
+          <g id="m3" class="ring r3"></g>
+        </svg>
+        <div class="halo"></div>
+        <img class="logo" src="assets/images/kala_smriti_crest.png" alt="Kala Smriti Royal Crest" />
+        <div class="shine"></div>
+      </div>
+      <h1 id="title" aria-label="Kala Smriti"></h1>
+      <div class="kn">ಕಲಾ ಸ್ಮೃತಿ</div>
+      <div class="tag">Memories of Karnataka’s living heritage</div>
+      <div class="orn" aria-hidden="true"><i></i><b></b><i></i></div>
+      <div class="load" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="pb">
+        <div class="track">
+          <div class="line">
+            <div class="fill" id="fill"><span class="spark"></span></div>
+          </div>
+          <div class="stops" id="stops"></div>
+        </div>
+        <div class="meta">
+          <span id="word">Awakening the stones…</span>
+          <span id="pct">0%</span>
+        </div>
+      </div>
+    </main>
+    <button class="skip-preloader-btn" id="skipPreloaderBtn" title="Enter Kala Smriti directly">Skip to Sanctuary →</button>
+  </div>
+
+  <!-- ═══════════════ AMBIENT FLUTE AUDIO ═══════════════ -->
+  <audio id="heritageAudio" loop preload="auto">
+    <source src="assets/audio/karnataka_ambient.mp3" type="audio/mp3" />
+  </audio>
+
+  <!-- ═══════════════ FLOATING DREAMY AUDIO HUD ═══════════════ -->
+  <div class="floating-audio-pill" id="audioPill">
+    <button class="audio-btn-core" id="audioToggleBtn" title="Play / Pause Ambient Flute">
+      <div class="sound-wave-bars" id="waveBars">
+        <span class="bar b1"></span>
+        <span class="bar b2"></span>
+        <span class="bar b3"></span>
+        <span class="bar b4"></span>
+        <span class="bar b5"></span>
+      </div>
+      <div class="audio-text-meta">
+        <span class="audio-kannada-tag">Temple Flute</span>
+        <span class="audio-status-pill" id="audioStatusText">Dreamy @ 18%</span>
+      </div>
+    </button>
+    <input type="range" min="0" max="100" value="18" class="dream-slider" id="dreamVolumeSlider" title="Dreamy Volume Slider" />
+  </div>
+
+  <!-- ═══════════════ TOP NAVBAR (PIXEL-PERFECT MOCKUP MATCH) ═══════════════ -->
+  <header class="top-navbar-wrapper">
+    <div class="nav-container">
+      
+      <!-- Logo: Kala Smriti Crest + KALA SMRITI + ಕಲಾ ಸ್ಮೃತಿ • ಕರ್ನಾಟಕ ದರ್ಶನ -->
+      <a href="#hero" class="nav-brand-group">
+        <div class="nav-brand-icon-box">
+          <img src="assets/images/kala_smriti_crest.png" alt="Kala Smriti Karnataka Crest" class="brand-gopuram-img" />
+        </div>
+        <div class="brand-divider-v"></div>
+        <div class="nav-brand-text">
+          <span class="brand-title-main">KALA SMRITI</span>
+          <span class="brand-title-kn">ಕಲಾ ಸ್ಮೃತಿ • ಕರ್ನಾಟಕ ದರ್ಶನ</span>
+        </div>
+      </a>
+
+      <!-- Center Nav Links -->
+      <nav class="nav-links-center" id="navLinksCenter">
+        <a href="#hero" class="nav-pill-active">Home</a>
+        <a href="#map3d" class="nav-text-link">3D Map</a>
+        <a href="#monuments3d" class="nav-text-link">3D View</a>
+        <a href="#heritage" class="nav-text-link">Heritage</a>
+        <a href="#nearby" class="nav-text-link">Circuits</a>
+        <a href="#food" class="nav-text-link">Food</a>
+        <a href="#culture" class="nav-text-link">Culture</a>
+      </nav>
+
+      <!-- Right Controls: Search, Theme Toggle, Login Pill -->
+      <div class="nav-controls-right">
+        <!-- Search Button -->
+        <button class="nav-circle-btn" id="openSearchBtn" title="Search Karnataka Heritage">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+        </button>
+
+        <!-- Dark / Light Mode Toggle Button -->
+        <button class="nav-circle-btn" id="themeToggleBtn" title="Toggle Evening / Daylight Mode">
+          <svg id="moonIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ═══════════════ HERO SECTION (EXACT MOCKUP MATCH) ═══════════════ -->
+  <section class="hero-stage" id="hero">
+    
+    <!-- Top Corner Foliage Overlays -->
+    <div class="hero-foliage-left"></div>
+    <div class="hero-foliage-right"></div>
+
+    <!-- Bottom Landscape Panorama (Temples, Stone Chariot, Hills) -->
+    <div class="hero-bottom-landscape"></div>
+
+    <div class="hero-columns-grid">
+      
+      <!-- ── Left Column: Headline, Subtitle, 2 CTAs ── -->
+      <div class="hero-left-col">
+        <div class="hero-ornament-diamond">✦</div>
+        
+        <h1 class="hero-display-title">
+          Uncover<br />
+          Karnataka's<br />
+          <span class="title-heritage-gold">Heritage</span>
+        </h1>
+
+        <p class="hero-journey-subtext">
+          A digital journey through history,<br />
+          culture and nature
+        </p>
+
+        <div class="hero-btn-row">
+          <a href="#heritage" class="btn-burgundy-explore">
+            Explore Now <span>&rarr;</span>
+          </a>
+          <button class="btn-watch-intro" id="watchIntroBtn">
+            <span class="play-circle-icon">&#9654;</span>
+            <span>Watch Intro</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ── Center Column: Karnataka Map Silhouette with Hampi, Mysore Palace & Jog Falls ── -->
+      <div class="hero-center-col">
+        <div class="hero-centerpiece-wrapper">
+          <!-- Soaring birds vector -->
+          <svg class="birds-sky-svg" viewBox="0 0 120 40" fill="none" stroke="#3A2818" stroke-width="2.5" stroke-linecap="round">
+            <path d="M10 25 Q20 12 30 25 Q40 12 50 25" />
+            <path d="M48 15 Q56 4 64 15 Q72 4 80 15" />
+            <path d="M82 28 Q89 18 96 28 Q103 18 110 28" />
+          </svg>
+
+          <!-- Faint Astronomical Compass Watermark -->
+          <div class="mandala-compass-dial"></div>
+
+          <!-- The Master Karnataka Map Montage -->
+          <img 
+            src="assets/images/karnataka_map_montage.png" 
+            alt="Karnataka Heritage Map Silhouette featuring Hampi Stone Chariot, Mysore Palace, and Jog Falls" 
+            class="center-montage-map"
+          />
+        </div>
+      </div>
+
+      <!-- ── Right Column: 2x2 Grid of 4 Floating Action Cards ── -->
+      <div class="hero-right-col">
+        <div class="action-cards-2x2-grid">
+          
+          <!-- Card 1: 3D Map -->
+          <a href="#map3d" class="action-card">
+            <div class="card-icon-art">
+              <img src="assets/images/card_icon_3d_map.png" alt="3D Map" />
+            </div>
+            <h3 class="action-card-title">3D Map</h3>
+            <span class="action-card-subtitle">Explore virtually</span>
+            <div class="card-arrow-circle">&rarr;</div>
+          </a>
+
+          <!-- Card 2: Heritage Info / 3D Monuments -->
+          <a href="#monuments3d" class="action-card">
+            <div class="card-icon-art">
+              <img src="assets/images/card_icon_heritage.png" alt="3D Monuments" />
+            </div>
+            <h3 class="action-card-title">3D Monuments</h3>
+            <span class="action-card-subtitle">360° Inspection</span>
+            <div class="card-arrow-circle">&rarr;</div>
+          </a>
+
+          <!-- Card 3: Nearby Places -->
+          <a href="#nearby" class="action-card">
+            <div class="card-icon-art">
+              <img src="assets/images/card_icon_nearby.png" alt="Nearby Places" />
+            </div>
+            <h3 class="action-card-title">Nearby Places</h3>
+            <span class="action-card-subtitle">Plan your visit</span>
+            <div class="card-arrow-circle">&rarr;</div>
+          </a>
+
+          <!-- Card 4: Food Guide -->
+          <a href="#food" class="action-card">
+            <div class="card-icon-art">
+              <img src="assets/images/card_icon_food.png" alt="Food Guide" />
+            </div>
+            <h3 class="action-card-title">Food Guide</h3>
+            <span class="action-card-subtitle">Taste Karnataka</span>
+            <div class="card-arrow-circle">&rarr;</div>
+          </a>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════ NEW FEATURE: INTERACTIVE 3D MAP OF KARNATAKA ═══════════════ -->
+  <section class="section-boundary" id="map3d">
+    <div class="section-header-box">
+      <div class="section-pill-kicker">🌐 WebGL 3D Topography</div>
+      <h2 class="section-headline">Interactive 3D Map of Karnataka</h2>
+      <p class="section-description">
+        Explore Karnataka’s geographical terrain and iconic heritage coordinates in full real-time 3D space. Drag to rotate, scroll to zoom, and click glowing pins to inspect sacred sites.
+      </p>
+    </div>
+
+    <div class="map-3d-stage-box">
+      <canvas id="threeMapCanvas"></canvas>
+      
+      <div class="map-3d-overlay-controls">
+        <button class="map-control-glass-btn" id="btnResetMapCam">🔄 Reset View</button>
+        <button class="map-control-glass-btn" id="btnFocusHampi">📍 Focus Hampi</button>
+        <button class="map-control-glass-btn" id="btnFocusMysore">👑 Focus Mysore</button>
+        <button class="map-control-glass-btn" id="btnFocusWesternGhats">⛰️ Focus Ghats</button>
+      </div>
+
+      <div class="map-3d-info-card" id="map3dInfoCard">
+        <h4 class="map-info-title" id="map3dPinTitle">Hampi (Vijayanagara)</h4>
+        <p class="map-info-desc" id="map3dPinDesc">
+          The magnificent capital of the Vijayanagara Empire on the banks of Tungabhadra river. UNESCO World Heritage Site famous for stone chariots and musical pillars.
+        </p>
+        <div class="map-info-meta">
+          <span class="meta-chip">15.3350° N, 76.4600° E</span>
+          <span class="meta-chip">UNESCO World Heritage</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ NEW FEATURE: 3D MONUMENT VISUALIZATION ═══════════════ -->
+  <section class="section-boundary" id="monuments3d">
+    <div class="section-header-box">
+      <div class="section-pill-kicker">🏛️ Three.js Architectural Engine</div>
+      <h2 class="section-headline">3D Monument Visualization</h2>
+      <p class="section-description">
+        Inspect Karnataka’s iconic heritage marvels in real-time 360° 3D inspection. Rotate with your mouse or finger, switch lighting environments, or toggle architectural blueprint wireframe.
+      </p>
+    </div>
+
+    <div class="monument-3d-wrapper">
+      <div class="monument-canvas-container">
+        <canvas id="monument3DCanvas"></canvas>
+        <div class="monument-loader" id="monumentLoader" style="display:none;">
+          <div class="monument-loader-spinner"></div>
+          <div class="monument-loader-label">Loading 3D Stone Chariot (Hampi)...</div>
+        </div>
+        <div class="monument-canvas-hint">🖱️ Drag to orbit 360° • Scroll to zoom • Right-click to pan</div>
+      </div>
+
+      <div class="monument-sidebar-controls">
+        <div>
+          <h4 style="font-family:var(--font-serif); font-size:1.1rem; color:var(--text-primary); margin-bottom:0.8rem;">Select Monument</h4>
+          <div class="monument-model-selector">
+            <button class="model-select-btn active" data-model="chariot">
+              <span>Vittala Stone Chariot (Hampi)</span>
+              <span>🏛️</span>
+            </button>
+            <button class="model-select-btn" data-model="palace">
+              <span>Amba Vilas Palace (Mysore)</span>
+              <span>👑</span>
+            </button>
+            <button class="model-select-btn" data-model="dome">
+              <span>Gol Gumbaz (Bijapur)</span>
+              <span>🕌</span>
+            </button>
+          </div>
+
+          <h5 style="font-size:0.82rem; font-weight:700; color:var(--text-secondary); text-transform:uppercase; margin-bottom:0.5rem; letter-spacing:0.05em;">Lighting & Mode</h5>
+          <div class="lighting-modes-bar">
+            <button class="light-mode-chip active" data-light="day">☀️ Daylight</button>
+            <button class="light-mode-chip" data-light="night">🌙 Evening Glow</button>
+            <button class="light-mode-chip" data-light="wireframe">📐 Wireframe</button>
+          </div>
+
+          <div class="monument-facts-box" id="monumentFactsBox">
+            <h4 id="monumentFactTitle">Vittala Stone Chariot</h4>
+            <p id="monumentFactDesc">
+              Carved out of granite boulders in 16th century CE, this shrine dedicated to Garuda once had stone wheels that rotated freely on their axles.
+            </p>
+          </div>
+        </div>
+
+        <div class="autorotate-toggle-row">
+          <span style="font-size:0.82rem; font-weight:600; color:var(--text-primary);">Auto-Rotation</span>
+          <button class="btn-glass-action" id="toggleAutoRotateBtn">Pause ⏸</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ PILLAR 1: HERITAGE INFO (8 SACRED MONUMENTS) ═══════════════ -->
+  <section class="section-boundary" id="heritage">
+    <div class="section-header-box">
+      <div class="section-pill-kicker">🏛️ Architecture & Antiquity</div>
+      <h2 class="section-headline">Sacred Monuments & Living Wonders</h2>
+      <p class="section-description">
+        Explore Karnataka’s architectural crowns spanning over 1,500 years of documented rock-cut and structural brilliance across 31 districts.
+      </p>
+    </div>
+
+    <!-- Filter Tabs Strip -->
+    <div class="filter-tabs-strip">
+      <button class="pill-filter-btn active" data-filter="all">All Karnataka Heritage</button>
+      <button class="pill-filter-btn" data-filter="temple">Temples & Caves</button>
+      <button class="pill-filter-btn" data-filter="fort">Forts & Palaces</button>
+      <button class="pill-filter-btn" data-filter="unesco">UNESCO Sites</button>
+      <button class="pill-filter-btn" data-filter="nature">Western Ghats</button>
+    </div>
+
+    <!-- 8 Pure Karnataka Monuments Cards -->
+    <div class="monuments-grid-layout" id="monumentsGrid">
+
+      <!-- 1. Hampi Virupaksha -->
+      <article class="monument-tilt-card" data-category="temple unesco" data-site="hampi">
+        <div class="monument-image-frame">
+          <img src="https://images.unsplash.com/photo-1621427642721-1f018f8e44b2?w=800&q=80&fit=crop" alt="Virupaksha Temple Hampi" loading="lazy" />
+          <div class="monument-badge-tag unesco">UNESCO Heritage</div>
+        </div>
+        <div class="monument-content-body">
+          <span class="monument-era-kicker">Vijayanagara Empire • 7th — 16th Century CE</span>
+          <h3 class="monument-card-title">Virupaksha Temple & Hampi Ruins</h3>
+          <p class="monument-description">
+            The beating spiritual heart of Vijayanagara on the sacred Tungabhadra River. Features a 160-foot eastern gopuram with an inverted optical pinhole shadow, surrounded by stone chariots and musical pillars.
+          </p>
+          <div class="monument-footer-row">
+            <span class="monument-district-chip">📍 Vijayanagara District</span>
+            <button class="btn-open-detail" data-site="hampi">Deep Dive &rarr;</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2. Mysore Palace -->
+      <article class="monument-tilt-card" data-category="fort" data-site="mysore">
+        <div class="monument-image-frame">
+          <img src="https://images.unsplash.com/photo-1600112356916-4523bdb0654a?w=800&q=80&fit=crop" alt="Amba Vilas Palace Mysore" loading="lazy" />
+          <div class="monument-badge-tag">Royal Palace</div>
+        </div>
+        <div class="monument-content-body">
+          <span class="monument-era-kicker">Wadiyar Dynasty • 1912 CE</span>
+          <h3 class="monument-card-title">Amba Vilas Palace (Mysore Palace)</h3>
+          <p class="monument-description">
+            Indo-Saracenic royal residence designed by Henry Irwin. Illuminated with 97,000 golden bulbs during Dasara festivities and home to the sacred 750-kg Golden Howdah.
+          </p>
+          <div class="monument-footer-row">
+            <span class="monument-district-chip">📍 Mysuru District</span>
+            <button class="btn-open-detail" data-site="mysore">Deep Dive &rarr;</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3. Badami Caves -->
+      <article class="monument-tilt-card" data-category="temple" data-site="badami">
+        <div class="monument-image-frame">
+          <img src="https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?w=800&q=80&fit=crop" alt="Badami Cave Temples" loading="lazy" />
+          <div class="monument-badge-tag">Rock-Cut Caves</div>
+        </div>
+        <div class="monument-content-body">
+          <span class="monument-era-kicker">Badami Chalukyas • 6th Century CE</span>
+          <h3 class="monument-card-title">Badami Cave Temples & Agastya Lake</h3>
+          <p class="monument-description">
+            Hewn directly into sheer red sandstone cliffs overlooking Agastya Lake. Features an 18-armed dancing Nataraja with 81 Mudras, alongside Varaha and Jain tirthankara sanctums.
+          </p>
+          <div class="monument-footer-row">
+            <span class="monument-district-chip">📍 Bagalkot District</span>
+            <button class="btn-open-detail" data-site="badami">Deep Dive &rarr;</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4. Belur & Halebidu -->
+      <article class="monument-tilt-card" data-category="temple unesco" data-site="belur">
+        <div class="monument-image-frame">
+          <img src="https://images.unsplash.com/photo-1570168007204-dfb528c6958f?w=800&q=80&fit=crop" alt="Hoysala Sacred Ensembles Belur" loading="lazy" />
+          <div class="monument-badge-tag unesco">UNESCO 2023</div>
+        </div>
+        <div class="monument-content-body">
+          <span class="monument-era-kicker">Hoysala Empire • 1117 CE — 1250 CE</span>
+          <h3 class="monument-card-title">Hoysala Sacred Ensembles — Belur & Halebidu</h3>
+          <p class="monument-description">
+            Star-shaped soapstone masterpieces by legendary sculptors Dasoja and Chavana. Inscribed as India's 42nd UNESCO World Heritage site, famous for intricate bracket figures (Madanikas).
+          </p>
+          <div class="monument-footer-row">
+            <span class="monument-district-chip">📍 Hassan District</span>
+            <button class="btn-open-detail" data-site="belur">Deep Dive &rarr;</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 5. Chitradurga Fort -->
+      <article class="monument-tilt-card" data-category="fort" data-site="chitradurga">
+        <div class="monument-image-frame">
+          <img src="https://images.unsplash.com/photo-1587135941948-670b381f08ce?w=800&q=80&fit=crop" alt="Chitradurga Stone Fortress" loading="lazy" />
+          <div class="monument-badge-tag">Stone Citadel</div>
+        </div>
+        <div class="monument-content-body">
+          <span class="monument-era-kicker">Nayakas of Chitradurga • 10th — 18th Century CE</span>
+          <h3 class="monument-card-title">Chitradurga Fort — The Stone Fortress</h3>
+          <p class="monument-description">
+            A seven-walled boulder fortress with 19 gateway passages and rock-cut reservoirs that never ran dry. Revered for the heroic stand of folk heroine Onake Obavva.
+          </p>
+          <div class="monument-footer-row">
+            <span class="monument-district-chip">📍 Chitradurga District</span>
+            <button class="btn-open-detail" data-site="chitradurga">Deep Dive &rarr;</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 6. Gol Gumbaz -->
+      <article class="monument-tilt-card" data-category="fort" data-site="golgumbaz">
+        <div class="monument-image-frame">
+          <img src="https://images.unsplash.com/photo-1548013146-72479768bada?w=800&q=80&fit=crop" alt="Gol Gumbaz Whispering Gallery" loading="lazy" />
+          <div class="monument-badge-tag">Acoustic Dome</div>
+        </div>
+        <div class="monument-content-body">
+          <span class="monument-era-kicker">Adil Shahi Dynasty • 1656 CE</span>
+          <h3 class="monument-card-title">Gol Gumbaz & Whispering Gallery</h3>
+          <p class="monument-description">
+            World’s second largest unsupported dome (44m diameter). Its fabled Whispering Gallery echoes the faintest murmur up to 11 times across the interior hall.
+          </p>
+          <div class="monument-footer-row">
+            <span class="monument-district-chip">📍 Vijayapura (Bijapur)</span>
+            <button class="btn-open-detail" data-site="golgumbaz">Deep Dive &rarr;</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 7. Shravanabelagola -->
+      <article class="monument-tilt-card" data-category="temple" data-site="shravanabelagola">
+        <div class="monument-image-frame">
+          <img src="https://images.unsplash.com/photo-1582510003544-4d00b7f74220?w=800&q=80&fit=crop" alt="Gommateshwara Bahubali Monolith" loading="lazy" />
+          <div class="monument-badge-tag">57ft Colossus</div>
+        </div>
+        <div class="monument-content-body">
+          <span class="monument-era-kicker">Western Ganga Dynasty • 983 CE</span>
+          <h3 class="monument-card-title">Gommateshwara Bahubali Monolith</h3>
+          <p class="monument-description">
+            The world’s tallest free-standing monolithic stone statue standing 57 feet atop Vindhyagiri Hill. Site of the celebrated 12-year Mahamastakabhisheka festival.
+          </p>
+          <div class="monument-footer-row">
+            <span class="monument-district-chip">📍 Hassan District</span>
+            <button class="btn-open-detail" data-site="shravanabelagola">Deep Dive &rarr;</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 8. Jog Falls -->
+      <article class="monument-tilt-card" data-category="nature" data-site="jogfalls">
+        <div class="monument-image-frame">
+          <img src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?w=800&q=80&fit=crop" alt="Jog Falls Sharavathi River" loading="lazy" />
+          <div class="monument-badge-tag">Geological Marvel</div>
+        </div>
+        <div class="monument-content-body">
+          <span class="monument-era-kicker">Sharavathi Biosphere • Western Ghats</span>
+          <h3 class="monument-card-title">Jog Falls & Sharavathi River Gorge</h3>
+          <p class="monument-description">
+            India’s second-highest plunge waterfall dropping 830 feet in four distinct personalities: Raja, Roarer, Rocket, and Rani into a mist-cloaked rainforest chasm.
+          </p>
+          <div class="monument-footer-row">
+            <span class="monument-district-chip">📍 Shivamogga District</span>
+            <button class="btn-open-detail" data-site="jogfalls">Deep Dive &rarr;</button>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════ PILLAR 2: REGIONAL MAP & DISTRICT EXPLORER ═══════════════ -->
+  <section class="section-boundary" id="map">
+    <div class="section-header-box">
+      <div class="section-pill-kicker">🗺️ Regional Map & Explorer</div>
+      <h2 class="section-headline">Explore Karnataka's Cultural Zones</h2>
+      <p class="section-description">
+        From the Arabian Sea coastline to the mist-covered Sahyadri rainforests and the monument-rich Deccan plains, navigate Karnataka’s 4 primary heritage regions.
+      </p>
+    </div>
+
+    <div class="regional-explorer-wrapper">
+      
+      <!-- Left Selector Menu -->
+      <div class="region-selector-menu">
+        <button class="region-menu-item active" data-reg="karavali">
+          <span class="region-item-icon">🌊</span>
+          <div class="region-item-text">
+            <span class="item-title">Coastal Karavali</span>
+            <span class="item-sub">Arabian Sea, Tulu Nadu, Yakshagana</span>
+          </div>
+        </button>
+
+        <button class="region-menu-item" data-reg="malnad">
+          <span class="region-item-icon">⛰️</span>
+          <div class="region-item-text">
+            <span class="item-title">Malnad Rainforests</span>
+            <span class="item-sub">Western Ghats, Coffee, Sacred Groves</span>
+          </div>
+        </button>
+
+        <button class="region-menu-item" data-reg="bayaluseeme">
+          <span class="region-item-icon">🏛️</span>
+          <div class="region-item-text">
+            <span class="item-title">Northern Deccan</span>
+            <span class="item-sub">Hampi, Badami, Aihole, Vijayanagara</span>
+          </div>
+        </button>
+
+        <button class="region-menu-item" data-reg="mysore">
+          <span class="region-item-icon">👑</span>
+          <div class="region-item-text">
+            <span class="item-title">Southern Old Mysore</span>
+            <span class="item-sub">Royalty, Belur Hoysalas, Pure Silk</span>
+          </div>
+        </button>
+      </div>
+
+      <!-- Right Showcase Panel -->
+      <div class="region-showcase-panel" id="regionShowcaseStage">
+        <!-- Content injected dynamically via main.js -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════ PILLAR 3: NEARBY PLACES & TRAVEL CIRCUITS ═══════════════ -->
+  <section class="section-boundary" id="nearby">
+    <div class="section-header-box">
+      <div class="section-pill-kicker">📍 Plan Your Visit</div>
+      <h2 class="section-headline">Curated Karnataka Heritage Trails</h2>
+      <p class="section-description">
+        Turn history into reality. Follow these recommended travel itineraries connecting Karnataka’s greatest monuments, scenic stops, and cultural experiences.
+      </p>
+    </div>
+
+    <div class="travel-circuits-grid">
+      
+      <!-- Circuit 1 -->
+      <div class="circuit-card">
+        <div class="circuit-img-wrap">
+          <img src="https://images.unsplash.com/photo-1621427642721-1f018f8e44b2?w=700&q=80&fit=crop" alt="Chalukya & Vijayanagara Trail" loading="lazy" />
+          <span class="circuit-duration-pill">4 Days • 350 km</span>
+        </div>
+        <div class="circuit-card-body">
+          <span class="circuit-kicker">Empire Odyssey</span>
+          <h3 class="circuit-title">The Chalukya & Vijayanagara Trail</h3>
+          <span class="circuit-route-tag">Hampi &rarr; Badami &rarr; Pattadakal &rarr; Aihole</span>
+          <p class="circuit-description">
+            Trace the evolution of stone architecture from the 6th-century rock-cut caves of Badami to the 16th-century imperial grandeur of Vijayanagara.
+          </p>
+        </div>
+      </div>
+
+      <!-- Circuit 2 -->
+      <div class="circuit-card">
+        <div class="circuit-img-wrap">
+          <img src="https://images.unsplash.com/photo-1600112356916-4523bdb0654a?w=700&q=80&fit=crop" alt="The Royal Golden Triangle" loading="lazy" />
+          <span class="circuit-duration-pill">3 Days • 280 km</span>
+        </div>
+        <div class="circuit-card-body">
+          <span class="circuit-kicker">Hoysala & Royal Splendor</span>
+          <h3 class="circuit-title">The Royal Golden Triangle</h3>
+          <span class="circuit-route-tag">Bengaluru &rarr; Srirangapatna &rarr; Mysuru &rarr; Belur</span>
+          <p class="circuit-description">
+            Experience the royal legacy of the Wadiyars, Tipu Sultan’s island fortress, and the jewelry-like soapstone carvings of the Hoysala Empire.
+          </p>
+        </div>
+      </div>
+
+      <!-- Circuit 3 -->
+      <div class="circuit-card">
+        <div class="circuit-img-wrap">
+          <img src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?w=700&q=80&fit=crop" alt="Mystic Western Ghats & Coast" loading="lazy" />
+          <span class="circuit-duration-pill">4 Days • 400 km</span>
+        </div>
+        <div class="circuit-card-body">
+          <span class="circuit-kicker">Coast & Cascades</span>
+          <h3 class="circuit-title">Mystic Coastline & Waterfalls</h3>
+          <span class="circuit-route-tag">Gokarna &rarr; Murudeshwar &rarr; Jog Falls &rarr; Udupi</span>
+          <p class="circuit-description">
+            Journey along Karnataka’s scenic coastal highway between cliff-top temples, serene beaches, all-night Yakshagana, and the mighty Jog Falls.
+          </p>
+        </div>
+      </div>
+
+      <!-- Circuit 4 -->
+      <div class="circuit-card">
+        <div class="circuit-img-wrap">
+          <img src="https://images.unsplash.com/photo-1506461883276-594a12b11cf3?w=700&q=80&fit=crop" alt="Coffee Hills & Sacred Groves" loading="lazy" />
+          <span class="circuit-duration-pill">3 Days • 220 km</span>
+        </div>
+        <div class="circuit-card-body">
+          <span class="circuit-kicker">Rainforest & Clans</span>
+          <h3 class="circuit-title">Coffee Hills & Sacred Groves</h3>
+          <span class="circuit-route-tag">Chikkamagaluru &rarr; Mullayanagiri &rarr; Coorg (Kodagu)</span>
+          <p class="circuit-description">
+            Climb Karnataka’s highest peak, wander through century-old arabica coffee plantations, and immerse yourself in sacred Kodava devarakadus.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════ PILLAR 4: FOOD GUIDE (TASTE KARNATAKA) ═══════════════ -->
+  <section class="section-boundary" id="food">
+    <div class="section-header-box">
+      <div class="section-pill-kicker">🍴 Culinary Heritage</div>
+      <h2 class="section-headline">Taste Karnataka: Legendary Flavors</h2>
+      <p class="section-description">
+        Karnataka’s culinary heritage is as diverse as its geography. Savor authentic regional delicacies that have nourished kings, poets, and communities for centuries.
+      </p>
+    </div>
+
+    <div class="food-guide-grid">
+      
+      <!-- Food 1: Mysore Pak -->
+      <div class="food-item-card">
+        <div class="food-item-thumb">
+          <img src="https://images.unsplash.com/photo-1548013146-72479768bada?w=600&q=80&fit=crop" alt="Mysore Pak Royal Sweet" loading="lazy" />
+          <span class="food-gi-badge">GI Heritage</span>
+        </div>
+        <div class="food-card-body">
+          <span class="food-origin-tag">Mysuru District • Royal Kitchens</span>
+          <h3 class="food-card-title">Mysore Pak</h3>
+          <p class="food-description">
+            Invented in the royal kitchens of Mysore Palace by master chef Kakasura Madappa for Maharaja Krishnaraja Wadiyar IV using gram flour, pure ghee, and sugar syrup.
+          </p>
+          <span class="food-ingredients-tag">✦ Besan, Pure Desi Ghee, Cardamom</span>
+        </div>
+      </div>
+
+      <!-- Food 2: Bisi Bele Bath -->
+      <div class="food-item-card">
+        <div class="food-item-thumb">
+          <img src="https://images.unsplash.com/photo-1582510003544-4d00b7f74220?w=600&q=80&fit=crop" alt="Bisi Bele Bath" loading="lazy" />
+          <span class="food-gi-badge">Iconic Dish</span>
+        </div>
+        <div class="food-card-body">
+          <span class="food-origin-tag">Old Mysore Heartland</span>
+          <h3 class="food-card-title">Bisi Bele Bath</h3>
+          <p class="food-description">
+            Literally "Hot Lentil Rice". A centuries-old wholesome dish blending toor dal, rice, seasonal vegetables, nutmeg, kapok buds (Marathi Moggu), and ghee.
+          </p>
+          <span class="food-ingredients-tag">✦ Rice, Toor Dal, Spices, Tamarind</span>
+        </div>
+      </div>
+
+      <!-- Food 3: Neer Dosa & Ghee Roast -->
+      <div class="food-item-card">
+        <div class="food-item-thumb">
+          <img src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?w=600&q=80&fit=crop" alt="Neer Dosa & Mangalore Ghee Roast" loading="lazy" />
+          <span class="food-gi-badge">Coastal Classic</span>
+        </div>
+        <div class="food-card-body">
+          <span class="food-origin-tag">Tulu Nadu & Kundapura Coast</span>
+          <h3 class="food-card-title">Neer Dosa & Ghee Roast</h3>
+          <p class="food-description">
+            Feather-light, lace-like crepes made of unfermented rice batter (Neer Dosa) paired with spicy, red Byadgi-chilli infused clarified butter roasts.
+          </p>
+          <span class="food-ingredients-tag">✦ Short Grain Rice, Byadgi Chillies, Ghee</span>
+        </div>
+      </div>
+
+      <!-- Food 4: Dharwad Peda -->
+      <div class="food-item-card">
+        <div class="food-item-thumb">
+          <img src="https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?w=600&q=80&fit=crop" alt="Dharwad Peda" loading="lazy" />
+          <span class="food-gi-badge">GI Protected</span>
+        </div>
+        <div class="food-card-body">
+          <span class="food-origin-tag">Dharwad District</span>
+          <h3 class="food-card-title">Dharwad Peda</h3>
+          <p class="food-description">
+            Handcrafted with caramelized buffalo milk khoya, slow-roasted to a rich dark caramel hue and rolled in castor sugar. Awarded GI status for its unique taste.
+          </p>
+          <span class="food-ingredients-tag">✦ Buffalo Milk, Roasted Khoya, Sugar</span>
+        </div>
+      </div>
+
+      <!-- Food 5: Davanagere Benne Dosa -->
+      <div class="food-item-card">
+        <div class="food-item-thumb">
+          <img src="https://images.unsplash.com/photo-1570168007204-dfb528c6958f?w=600&q=80&fit=crop" alt="Davanagere Benne Dosa" loading="lazy" />
+          <span class="food-gi-badge">Butter Dosa</span>
+        </div>
+        <div class="food-card-body">
+          <span class="food-origin-tag">Davanagere & Central Plains</span>
+          <h3 class="food-card-title">Davanagere Benne Dosa</h3>
+          <p class="food-description">
+            Prepared on wood-fired cast iron skillets with generous dollops of fresh churned white butter (benne). Crisp exterior with a pillowy soft interior.
+          </p>
+          <span class="food-ingredients-tag">✦ White Butter, Rice Batter, Aloo Palya</span>
+        </div>
+      </div>
+
+      <!-- Food 6: Jolada Roti Oota -->
+      <div class="food-item-card">
+        <div class="food-item-thumb">
+          <img src="https://images.unsplash.com/photo-1587135941948-670b381f08ce?w=600&q=80&fit=crop" alt="Jolada Roti North Karnataka Oota" loading="lazy" />
+          <span class="food-gi-badge">Nutritional Gem</span>
+        </div>
+        <div class="food-card-body">
+          <span class="food-origin-tag">North Karnataka Deccan</span>
+          <h3 class="food-card-title">Jolada Roti Oota</h3>
+          <p class="food-description">
+            Hand-beaten gluten-free sorghum (jowar) flatbreads served with stuffed spicy brinjals (Ennegai), spicy peanut-flaxseed chutneys, and thick yoghurt.
+          </p>
+          <span class="food-ingredients-tag">✦ Sorghum Flour, Badanekayi Ennegai</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════ LIVING CULTURE & TRADITIONS ═══════════════ -->
+  <section class="section-boundary" id="culture">
+    <div class="section-header-box">
+      <div class="section-pill-kicker">🎭 Living Culture</div>
+      <h2 class="section-headline">Festivals, Rituals & Folk Dances</h2>
+      <p class="section-description">
+        Immerse yourself in centuries of living performing arts and vibrant celebrations celebrated with unwavering pride across Karnataka.
+      </p>
+    </div>
+
+    <div class="traditions-flex-grid">
+      
+      <!-- Dasara -->
+      <div class="tradition-story-card">
+        <div class="tradition-thumb-window">
+          <img src="https://images.unsplash.com/photo-1600112356916-4523bdb0654a?w=500&q=80&fit=crop" alt="Mysore Dasara Jumboo Savari" loading="lazy" />
+        </div>
+        <span class="tradition-story-kicker">State Festival • Nada Habba</span>
+        <h3 class="tradition-story-title">Mysore Dasara & Jumboo Savari</h3>
+        <p class="tradition-story-desc">
+          A 400-year celebration continuing from the Vijayanagara era where the lead royal elephant carries the 750-kg Golden Howdah through cheering millions.
+        </p>
+      </div>
+
+      <!-- Yakshagana -->
+      <div class="tradition-story-card">
+        <div class="tradition-thumb-window">
+          <img src="https://images.unsplash.com/photo-1582510003544-4d00b7f74220?w=500&q=80&fit=crop" alt="Yakshagana Coastal Theatre" loading="lazy" />
+        </div>
+        <span class="tradition-story-kicker">Coastal Musical Theatre</span>
+        <h3 class="tradition-story-title">Yakshagana — Dance of Celestials</h3>
+        <p class="tradition-story-desc">
+          Towering wooden headgear, fierce mythological face paint, high-pitched Chande drums, and acrobatic leaps enacting epic battles all night long.
+        </p>
+      </div>
+
+      <!-- Kambala -->
+      <div class="tradition-story-card">
+        <div class="tradition-thumb-window">
+          <img src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?w=500&q=80&fit=crop" alt="Kambala Buffalo Sprint" loading="lazy" />
+        </div>
+        <span class="tradition-story-kicker">Tulu Nadu Heritage</span>
+        <h3 class="tradition-story-title">Kambala — Slush-Field Buffalo Sprint</h3>
+        <p class="tradition-story-desc">
+          Traditional paired-buffalo sprint across muddy paddy tracks. Dedicated to Lord Kadri Manjunatha, celebrated for speed and athletic camaraderie.
+        </p>
+      </div>
+
+      <!-- Bengaluru Karaga -->
+      <div class="tradition-story-card">
+        <div class="tradition-thumb-window">
+          <img src="https://images.unsplash.com/photo-1548013146-72479768bada?w=500&q=80&fit=crop" alt="Bengaluru Karaga Shaktyotsava" loading="lazy" />
+        </div>
+        <span class="tradition-story-kicker">Bengaluru's Oldest Festival</span>
+        <h3 class="tradition-story-title">Bengaluru Karaga Shaktyotsava</h3>
+        <p class="tradition-story-desc">
+          The priest balances a towering floral pyramid on his bare head through midnight streets, escorted by sword-wielding Veerakumaras in harmony.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════ GI CRAFTS & HANDLOOMS ═══════════════ -->
+  <section class="section-boundary" id="crafts">
+    <div class="section-header-box">
+      <div class="section-pill-kicker">🎨 Master Craftsmanship</div>
+      <h2 class="section-headline">GI-Tagged Crafts & Handlooms</h2>
+      <p class="section-description">
+        Karnataka holds the highest number of Geographical Indication (GI) protected handicrafts in India. Discover these master artisanal traditions.
+      </p>
+    </div>
+
+    <div class="crafts-showcase-grid">
+      
+      <div class="craft-card-box">
+        <div class="craft-photo-box">
+          <img src="https://images.unsplash.com/photo-1587135941948-670b381f08ce?w=500&q=80&fit=crop" alt="Channapatna Wooden Toys" loading="lazy" />
+        </div>
+        <span class="craft-loc-tag">Ramanagara • GI Tag</span>
+        <h3 class="craft-title">Channapatna Wooden Toys</h3>
+        <p class="craft-desc">
+          Safe, organic wooden toys polished on turning lathes with non-toxic vegetable lacquer dyes. Supported by Tipu Sultan who invited Persian artisans.
+        </p>
+      </div>
+
+      <div class="craft-card-box">
+        <div class="craft-photo-box">
+          <img src="https://images.unsplash.com/photo-1600112356916-4523bdb0654a?w=500&q=80&fit=crop" alt="Mysore Pure Silk" loading="lazy" />
+        </div>
+        <span class="craft-loc-tag">Mysuru • GI Tag</span>
+        <h3 class="craft-title">Mysore Pure Mulberry Silk</h3>
+        <p class="craft-desc">
+          Crafted from 100% pure silk and authentic gold-silver zari embroidery. Woven in factories founded by the Maharaja of Mysore in 1912.
+        </p>
+      </div>
+
+      <div class="craft-card-box">
+        <div class="craft-photo-box">
+          <img src="https://images.unsplash.com/photo-1548013146-72479768bada?w=500&q=80&fit=crop" alt="Bidriware Silver Inlay" loading="lazy" />
+        </div>
+        <span class="craft-loc-tag">Bidar • GI Tag</span>
+        <h3 class="craft-title">Bidriware Silver Inlay Art</h3>
+        <p class="craft-desc">
+          An alloy of zinc and copper inlaid with pure silver wire and blackened with soil gathered exclusively from the historic Bidar Fort grounds.
+        </p>
+      </div>
+
+      <div class="craft-card-box">
+        <div class="craft-photo-box">
+          <img src="https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?w=500&q=80&fit=crop" alt="Ilkal Sarees & Kasuti" loading="lazy" />
+        </div>
+        <span class="craft-loc-tag">Bagalkot & Dharwad</span>
+        <h3 class="craft-title">Ilkal Sarees & Kasuti</h3>
+        <p class="craft-desc">
+          Famous for the distinct Tope Teni red silk pallu joint and delicate hand-counted Kasuti embroidery replicating temple gopurams and peacocks.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════ TRIVIA 3D FLIP CARDS ═══════════════ -->
+  
+
+  <!-- ═══════════════ COMMUNITY PRESERVATION PORTAL ═══════════════ -->
+  
+
+  <!-- ═══════════════ GRAND FOOTER ═══════════════ -->
+  <footer class="site-footer" id="about">
+    <div class="footer-inner-bound">
+      
+      <div class="footer-top-columns">
+        
+        <div class="footer-brand-summary">
+          <div class="nav-brand-group">
+            <div class="nav-brand-icon-box">
+              <img src="assets/images/kala_smriti_crest.png" alt="Kala Smriti Karnataka Crest" class="brand-gopuram-img" />
+            </div>
+            <div class="brand-divider-v"></div>
+            <div class="nav-brand-text">
+              <span class="brand-title-main">KALA SMRITI</span>
+              <span class="brand-title-kn">ಕಲಾ ಸ್ಮೃತಿ • ಕರ್ನಾಟಕ ದರ್ಶನ</span>
+            </div>
+          </div>
+          <p class="footer-statement">
+            A digital platform documenting and celebrating 2,000 years of Karnataka's living monuments, dynasties, performing arts, folklore, and cuisine.
+          </p>
+          <div class="footer-mantra-box">
+            "Wherever you are, whatever you become, always cherish Karnataka's eternal heritage"
+          </div>
+        </div>
+
+        <div class="footer-nav-col">
+          <h4>Interactive 3D</h4>
+          <ul>
+            <li><a href="#map3d">3D Karnataka Map</a></li>
+            <li><a href="#monuments3d">3D Monument Viewer</a></li>
+            <li><a href="#heritage">Heritage Info</a></li>
+            <li><a href="#food">Food Guide</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-nav-col">
+          <h4>Heritage Circuits</h4>
+          <ul>
+            <li><a href="#nearby">Hampi & Badami Trail</a></li>
+            <li><a href="#nearby">Royal Golden Triangle</a></li>
+            <li><a href="#nearby">Mystic Coastal Highway</a></li>
+            <li><a href="#nearby">Coffee Hills & Groves</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-nav-col">
+          <h4>Preservation</h4>
+          <ul>
+                        <li><a href="#crafts">GI Handlooms</a></li>
+            <li><a href="#culture">Performing Arts</a></li>
+                      </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom-flex">
+        <p>&copy; 2026 Kala Smriti Karnataka. Handcrafted for cultural preservation.</p>
+        <span>Dreamy Flute Soundscape Active • Built for Karnataka</span>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ═══════════════ DEEP DIVE MODAL ═══════════════ -->
+  <div class="detail-modal-overlay" id="siteModalOverlay">
+    <div class="detail-modal-card">
+      <button class="modal-close-btn" id="modalDismissBtn">&times;</button>
+      <div id="siteModalBody"></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ WATCH INTRO MODAL (USER CINEMATIC VIDEO) ═══════════════ -->
+  <div class="detail-modal-overlay" id="videoModalOverlay">
+    <div class="detail-modal-card" style="max-width: 820px; padding: 1.6rem; text-align: center;">
+      <button class="modal-close-btn" id="videoModalDismissBtn" title="Close Intro Video">&times;</button>
+      <div style="margin-bottom: 1rem;">
+        <span style="color:var(--accent-primary); font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;">✦ Karnataka Heritage Cinematic Intro ✦</span>
+        <h3 style="font-family: var(--font-serif); font-size: 1.65rem; color: var(--text-primary); margin-top: 0.2rem;">A Journey Through 2,000 Years of Glory</h3>
+      </div>
+      <div style="position: relative; width: 100%; border-radius: var(--radius-sm); overflow: hidden; box-shadow: 0 12px 35px rgba(0,0,0,0.4); background: #000;">
+        <video id="introVideoPlayer" src="assets/video/karnataka_intro.mp4?v=2" playsinline controls poster="assets/images/video_poster.jpg?v=2" style="width:100%; height:auto; max-height:460px; display:block; margin:0 auto;"></video>
+      </div>
+      <div style="margin-top: 1.2rem; display: flex; justify-content: center; gap: 1rem; align-items: center;">
+        <button class="btn-burgundy-explore" id="skipIntroBtn" style="padding: 0.6rem 1.6rem; font-size: 0.88rem; cursor: pointer;">
+          Enter Heritage Sanctuary <span>&rarr;</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ FLOATING AI CHATBOT WIDGET: FULL-BODY STANDING LIPI & VARNAMALE AURA ═══════════════ -->
+  <div class="ai-chatbot-widget" id="lipiAiWidget">
+    
+    <!-- Frosted Glass Chat Window (Opens to the left of standing Lipi) -->
+    <div class="chatbot-glass-window" id="chatbotGlassWindow">
+      <div class="chatbot-header-bar">
+        <div class="chatbot-brand-flex">
+          <div class="bot-avatar-crest">
+            <img src="assets/images/lipi_avatar.png?v=3" alt="Lipi AI" />
+          </div>
+          <div class="bot-title-text">
+            <h4>LIPI AI • ಲಿಪಿ</h4>
+            <span>Karnataka Cultural Sage &amp; Inscriptions</span>
+          </div>
+        </div>
+        <button class="chatbot-btn-close" id="chatbotCloseBtn" title="Close Chat">&times;</button>
+      </div>
+
+      <div class="chatbot-messages-feed" id="chatbotMessagesFeed">
+        <div class="chat-bubble bot">
+          <div class="bot-bubble-header">
+            <img src="assets/images/lipi_avatar.png?v=3" alt="Lipi" class="inline-bot-avatar" />
+            <span class="bot-name-label">Lipi AI • ಲಿಪಿ</span>
+          </div>
+          <div style="text-align: center; margin: 0.4rem 0 0.8rem 0;">
+            <img src="assets/images/lipi_portrait.png?v=3" alt="Lipi Royal Kannada Heritage Robot" style="width: 140px; max-width: 80%; border-radius: 14px; filter: drop-shadow(0 6px 18px rgba(184, 125, 20, 0.35));" />
+          </div>
+          Namaskara! 🙏 I am <strong>Lipi (ಲಿಪಿ)</strong>, your cultural heritage companion for Karnataka. Ask me anything about Karnataka's historical monuments, ancient dynasties, local festivals, hidden gems, or culinary secrets!
+        </div>
+      </div>
+
+      <!-- Quick Suggestion Pills -->
+      <div class="chatbot-suggestions-strip" id="chatSuggestionsStrip">
+        <button class="suggest-chip" data-prompt="Tell me about Hampi's Stone Chariot">🏛️ Hampi Chariot</button>
+        <button class="suggest-chip" data-prompt="What is unique about Gol Gumbaz?">🕌 Gol Gumbaz Whispering</button>
+        <button class="suggest-chip" data-prompt="Best time to visit Jog Falls?">💧 Jog Falls Visit</button>
+        <button class="suggest-chip" data-prompt="Who invented Mysore Pak?">🍯 Mysore Pak History</button>
+        <button class="suggest-chip" data-prompt="Recommend a 3-day Karnataka heritage trip">🗺️ 3-Day Heritage Trip</button>
+      </div>
+
+      <!-- Input Row -->
+      <form class="chatbot-input-row" id="chatbotForm">
+        <input type="text" id="chatUserInput" placeholder="Ask Lipi about Karnataka heritage..." autocomplete="off" />
+        <button type="submit" class="btn-send-chat" id="btnSendChat" title="Send Question">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
+      </form>
+    </div>
+
+    <!-- Standing Lipi Full Body Assistant with Radiating Kannada Varnamale Aura -->
+    <div class="lipi-standing-avatar-box" id="lipiStandingTrigger" title="Click to chat with Lipi — Karnataka Heritage Guide">
+      <div class="lipi-speech-bubble" id="lipiSpeechBubble">
+        <span>Namaskara! 🙏 Ask Lipi</span>
+      </div>
+
+      <div class="lipi-standing-figure">
+        <!-- Radiating Kannada Varnamale Characters Aura (No circle stroke lines) -->
+        <div class="lipi-varnamale-aura" id="lipiVarnamaleContainer"></div>
+
+        <!-- Full Body Standing Robot Cutout -->
+        <img src="assets/images/lipi_standing_full.png?v=3" alt="Lipi Royal Kannada Heritage Bot" class="lipi-standing-img" />
+
+        <!-- Ground Glow & Shadow -->
+        <div class="lipi-ground-glow"></div>
+      </div>
+
+      <div class="lipi-standing-badge">
+        <span>✦</span>
+        <span>Lipi • ಲಿಪಿ</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- JavaScript Libraries -->
+  <script src="assets/js/three.min.js"></script>
+  <script src="assets/js/OrbitControls.js"></script>
+  <script src="assets/js/GLTFLoader.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

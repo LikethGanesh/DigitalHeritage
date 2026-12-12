@@ -1,0 +1,10 @@
+<IfModule mod_headers.c>
+  Header set Access-Control-Allow-Origin "*"
+  Header set Access-Control-Allow-Methods "GET, HEAD, OPTIONS"
+  Header set Access-Control-Allow-Headers "*"
+</IfModule>
+
+AddType model/gltf-binary .glb
+AddType model/gltf+json .gltf
+AddType video/mp4 .mp4
+AddType audio/mpeg .mp3

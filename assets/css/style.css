@@ -3421,75 +3421,7 @@ body.is-skeleton-loading .royal-navbar .nav-item-link::after {
 }
 
 [data-theme="day"] .ks-heritage-backdrop {
-  color: rgba(138, 73, 48, 0.2);
-}
-
-.ks-mandala-corner {
-  position: absolute;
-  width: clamp(320px, 42vw, 620px);
-  height: clamp(320px, 42vw, 620px);
-  opacity: 0.68;
-  will-change: transform;
-}
-
-.ks-mandala-bl {
-  left: -130px;
-  bottom: -130px;
-  animation: ksMandalaSlowSpin 140s linear infinite;
-}
-
-.ks-mandala-tr {
-  right: -150px;
-  top: -120px;
-  animation: ksMandalaSlowSpin 160s linear infinite reverse;
-}
-
-@keyframes ksMandalaSlowSpin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-.ks-temple-pillar {
-  position: absolute;
-  top: 76px;
-  height: calc(100dvh - 76px);
-  width: clamp(56px, 6.2vw, 96px);
-  opacity: 0.48;
-}
-
-.ks-pillar-left {
-  left: 6px;
-}
-
-.ks-pillar-right {
-  right: 6px;
-  transform: scaleX(-1);
-}
-
-@media (max-width: 900px) {
-  .ks-temple-pillar {
-    width: 46px;
-    opacity: 0.28;
-  }
-  .ks-mandala-corner {
-    width: 280px;
-    height: 280px;
-    opacity: 0.45;
-  }
-}
-
-@media (max-width: 640px) {
-  .ks-temple-pillar {
-    display: none;
-  }
-  .ks-mandala-bl {
-    left: -95px;
-    bottom: -95px;
-  }
-  .ks-mandala-tr {
-    right: -105px;
-    top: -85px;
-  }
+  opacity: 0.28;
 }
 
 @media (prefers-reduced-motion: reduce) {

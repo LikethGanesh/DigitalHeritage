@@ -1954,9 +1954,9 @@ function buildStoneChariotModel(group) {
   const heritageKnowledge = [
     {
       keywords: ['hampi', 'chariot', 'stone chariot', 'krishnadevaraya', 'vijayanagara', 'vittala'],
-      title: 'Vittala Stone Chariot, Hampi',
-      image: 'assets/images/monuments/hampi_chariot.jpg',
-      reply: "The <strong>Vittala Stone Chariot</strong> in Hampi is a 16th-century architectural masterpiece dedicated to Garuda. Carved from granite with rotating stone wheels, it stands inside the Vijaya Vittala temple complex, surrounded by 56 world-famous musical pillars that emit distinct musical notes when tapped."
+      title: 'Hampi Monuments & Vittala Complex',
+      image: 'assets/images/monuments/hampi_ruins.jpg',
+      reply: "<strong>Hampi</strong>, the 14th-century capital of the Vijayanagara Empire and a UNESCO World Heritage site, is famed for the monolithic <strong>Vittala Stone Chariot</strong>, 56 musical pillars, and the Virupaksha Temple along the Tungabhadra River."
     },
     {
       keywords: ['mysore', 'palace', 'amba vilas', 'wadiyar', 'dasara'],
@@ -1973,7 +1973,7 @@ function buildStoneChariotModel(group) {
     {
       keywords: ['hoysala', 'belur', 'halebidu', 'somanathapura', 'unesco', 'chennakeshava'],
       title: 'Chennakeshava Temple, Belur',
-      image: 'assets/images/monuments/belur_temple.jpg',
+      image: 'assets/images/monuments/belur_chennakeshava.jpg',
       reply: "The <strong>Sacred Ensembles of the Hoysalas</strong> (Belur, Halebidu, and Somanathapura) are 2023 UNESCO World Heritage sites. Carved out of soft chloritic soapstone, they feature iconic star-shaped plinths, intricate micro-carved friezes of war elephants, and 42 celestial Madanika bracket sculptures."
     },
     {
@@ -1991,8 +1991,20 @@ function buildStoneChariotModel(group) {
     {
       keywords: ['shravanabelagola', 'bahubali', 'gommateshwara', 'jain', 'chavundaraya'],
       title: 'Gommateshwara Bahubali Monolith',
-      image: 'assets/images/monuments/gommateshwara.jpg',
+      image: 'assets/images/monuments/shravanabelagola.jpg',
       reply: "The <strong>Gommateshwara Bahubali Monolith</strong> at Shravanabelagola stands 57 feet high atop Vindhyagiri Hill. Carved from a single block of grey granite in 981 CE by Ganga dynasty commander Chavundaraya, it is the world's tallest monolithic statue, venerated during the 12-yearly Mahamastakabhisheka."
+    },
+    {
+      keywords: ['jog falls', 'waterfall', 'sharavathi'],
+      title: 'Jog Falls, Shivamogga',
+      image: 'assets/images/monuments/jog_falls.jpg',
+      reply: "<strong>Jog Falls</strong> on the Sharavathi River in Shivamogga is India's second-highest plunge waterfall (253 meters), cascading in four dramatic streams: Raja, Rani, Roarer, and Rocket."
+    },
+    {
+      keywords: ['murudeshwar', 'shiva', 'uttara kannada'],
+      title: 'Murudeshwar Temple & Shiva Statue',
+      image: 'assets/images/monuments/murudeshwar.jpg',
+      reply: "<strong>Murudeshwar</strong> on the Arabian Sea coast features the world's second-tallest Shiva statue (123 feet) and a 20-story Raja Gopura overlooking Kanduka Hill."
     },
     {
       keywords: ['chitradurga', 'fort', 'onake obavva', 'seven round'],
@@ -2224,12 +2236,16 @@ function buildStoneChariotModel(group) {
     }
 
     // 3. Check Pre-curated Royal Heritage Knowledge Base
+    const isImageQuery = /\b(image|photo|picture|pic|draw|generate|show\s+me)\b/i.test(lower);
     const matched = heritageKnowledge.find(item => item.keywords.some(k => lower.includes(k)));
     if (matched) {
       setTimeout(() => {
         const fallbackImg = synthesizeHeritageImageUrl(matched.title || cleanQuery);
+        const replyText = isImageQuery
+          ? `Here is an authentic view of <strong>${escapeHtml(matched.title)}</strong>.`
+          : matched.reply;
         appendBotAnswerWithImage(
-          matched.reply,
+          replyText,
           matched.image || fallbackImg,
           matched.title || cleanQuery,
           fallbackImg

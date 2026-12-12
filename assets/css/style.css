@@ -2473,11 +2473,6 @@ h1, h2, h3, h4, .royal-heading {
   aspect-ratio: 1659 / 2212;
   background: var(--art) center / 100% 100% no-repeat;
   filter: drop-shadow(0 24px 48px rgba(0, 0, 0, 0.65));
-  animation: lipiGoldAura 4.5s ease-in-out infinite;
-}
-
-.chatbot-glass-window.open .stage {
-  animation: lipiStageIn 0.42s cubic-bezier(0.22, 1, 0.36, 1), lipiGoldAura 4.5s ease-in-out 0.42s infinite;
 }
 
 .chatbot-glass-window .stage::after {
@@ -2488,22 +2483,10 @@ h1, h2, h3, h4, .royal-heading {
   width: calc(1465 * var(--u));
   height: calc(1312 * var(--u));
   border-radius: calc(28 * var(--u));
-  background:
-    linear-gradient(
-      115deg,
-      transparent 28%,
-      rgba(255, 240, 200, 0.14) 45%,
-      rgba(255, 248, 226, 0.22) 50%,
-      rgba(255, 240, 200, 0.08) 55%,
-      transparent 72%
-    ),
-    linear-gradient(135deg, rgba(255, 244, 214, 0.14) 0%, rgba(255, 244, 214, 0.03) 38%, transparent 62%);
-  background-size: 240% 240%, 100% 100%;
-  background-position: 140% 0%, 0 0;
+  background: linear-gradient(135deg, rgba(255, 244, 214, 0.14) 0%, rgba(255, 244, 214, 0.03) 38%, transparent 62%);
   box-shadow: inset 0 1px 1px rgba(255, 242, 204, 0.25);
   pointer-events: none;
   z-index: 3;
-  animation: lipiGlassSweep 6.5s ease-in-out infinite;
 }
 
 .chatbot-glass-window button,
@@ -2520,54 +2503,11 @@ h1, h2, h3, h4, .royal-heading {
   background: none;
   border-radius: 999px;
   cursor: pointer;
-  transition: background-color 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
 }
 
-.chatbot-glass-window .chip {
-  animation: lipiChipGlint 4.2s ease-in-out infinite;
-}
-
-.chatbot-glass-window .chip:nth-child(2) { animation-delay: 0.7s; }
-.chatbot-glass-window .chip:nth-child(3) { animation-delay: 1.4s; }
-.chatbot-glass-window .chip:nth-child(4) { animation-delay: 2.1s; }
-
-.chatbot-glass-window .chip:hover {
-  background: rgba(255, 210, 122, 0.16);
-  transform: translateY(calc(-4 * var(--u))) scale(1.018);
-  box-shadow: 0 0 16px rgba(240, 198, 116, 0.34), inset 0 0 14px rgba(255, 224, 150, 0.18);
-}
-
-.chatbot-glass-window .close:hover,
-.chatbot-glass-window #btnSendChat:hover {
-  background: rgba(255, 210, 122, 0.18);
-  transform: scale(1.08);
-  box-shadow: 0 0 18px rgba(240, 198, 116, 0.42);
-}
-
-.chatbot-glass-window .chip:active,
-.chatbot-glass-window #btnSendChat:active,
-.chatbot-glass-window .close:active {
-  transform: scale(0.95);
-}
-
-@keyframes lipiStageIn {
-  0% { opacity: 0; transform: translateY(16px) scale(0.94); }
-  100% { opacity: 1; transform: translateY(0) scale(1); }
-}
-
-@keyframes lipiGoldAura {
-  0%, 100% { filter: drop-shadow(0 24px 48px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 10px rgba(217, 169, 89, 0.16)); }
-  50% { filter: drop-shadow(0 26px 52px rgba(0, 0, 0, 0.7)) drop-shadow(0 0 22px rgba(240, 198, 116, 0.34)); }
-}
-
-@keyframes lipiGlassSweep {
-  0%, 55% { background-position: 150% -20%, 0 0; }
-  85%, 100% { background-position: -60% 120%, 0 0; }
-}
-
-@keyframes lipiChipGlint {
-  0%, 75%, 100% { box-shadow: 0 0 0 rgba(240, 198, 116, 0); }
-  88% { box-shadow: 0 0 14px rgba(240, 198, 116, 0.28), inset 0 0 10px rgba(255, 224, 150, 0.14); }
+.chatbot-glass-window .chip:hover,
+.chatbot-glass-window .close:hover {
+  background: rgba(255, 210, 122, 0.14);
 }
 
 .chatbot-glass-window button:focus-visible {
@@ -2626,7 +2566,6 @@ h1, h2, h3, h4, .royal-heading {
   line-height: 1.5;
   overflow-wrap: anywhere;
   box-shadow: inset 0 1px 0 rgba(255, 235, 190, 0.16), 0 8px 24px rgba(0, 0, 0, 0.28);
-  animation: lipiBotBubbleIn 0.34s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .chatbot-glass-window .chat-bubble.user {
@@ -2636,17 +2575,6 @@ h1, h2, h3, h4, .royal-heading {
   border-color: rgba(240, 198, 116, 0.45);
   color: #f8e8d2;
   box-shadow: inset 0 1px 0 rgba(255, 240, 200, 0.22), 0 8px 24px rgba(0, 0, 0, 0.25);
-  animation: lipiUserBubbleIn 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-@keyframes lipiBotBubbleIn {
-  0% { opacity: 0; transform: translate(-10px, 10px) scale(0.96); }
-  100% { opacity: 1; transform: translate(0, 0) scale(1); }
-}
-
-@keyframes lipiUserBubbleIn {
-  0% { opacity: 0; transform: translate(10px, 10px) scale(0.96); }
-  100% { opacity: 1; transform: translate(0, 0) scale(1); }
 }
 
 .chatbot-glass-window .bot-bubble-header {

@@ -2464,7 +2464,7 @@ h1, h2, h3, h4, .royal-heading {
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-top: 1px solid rgba(194, 139, 72, 0.28);
-  padding: 0 clamp(1.2rem, 4vw, 4rem) 2.2rem;
+  padding: 0 clamp(1.2rem, 4vw, 4rem) 1.6rem;
   position: relative;
   z-index: 2;
   overflow: hidden;
@@ -2476,8 +2476,8 @@ h1, h2, h3, h4, .royal-heading {
   justify-content: center;
   gap: 1rem;
   max-width: 1320px;
-  margin: 0 auto 2.8rem;
-  padding-top: 1.4rem;
+  margin: 0 auto 1.75rem;
+  padding-top: 1.15rem;
 }
 
 .footer-ornament-line {
@@ -2498,13 +2498,19 @@ h1, h2, h3, h4, .royal-heading {
   margin: 0 auto;
 }
 
+@media (min-width: 1025px) {
+  .footer-inner {
+    padding-right: 150px;
+  }
+}
+
 .footer-hero-band {
   display: grid;
   grid-template-columns: 1.25fr 1fr;
-  gap: 2.5rem;
+  gap: 2rem;
   align-items: stretch;
-  padding-bottom: 2.8rem;
-  margin-bottom: 2.8rem;
+  padding-bottom: 1.85rem;
+  margin-bottom: 1.85rem;
   border-bottom: 1px solid rgba(194, 139, 72, 0.16);
 }
 
@@ -2616,9 +2622,9 @@ h1, h2, h3, h4, .royal-heading {
 
 .footer-nav-matrix {
   display: grid;
-  grid-template-columns: repeat(4, minmax(150px, 1fr));
-  gap: 2.2rem;
-  margin-bottom: 2.8rem;
+  grid-template-columns: repeat(4, minmax(140px, 1fr));
+  gap: 1.6rem;
+  margin-bottom: 1.85rem;
 }
 
 .footer-col-title {

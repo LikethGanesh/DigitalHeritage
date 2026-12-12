@@ -4,6 +4,7 @@ import mimetypes
 import os
 import json
 import urllib.request
+import urllib.parse
 import urllib.error
 from concurrent.futures import ThreadPoolExecutor
 
@@ -126,7 +127,40 @@ def call_hf_flux_image(prompt, hf_token):
     return None
 
 
-def call_nano_banana_image(prompt, api_key):
+def fetch_wikimedia_image(topic):
+    if not topic:
+        return None
+    headers = {'User-Agent': 'KalaSmriti/1.0 (Karnataka Heritage Archive)'}
+    try:
+        # Try direct summary lookup first
+        q = urllib.parse.quote(topic.strip().replace(' ', '_'))
+        req = urllib.request.Request(f'https://en.wikipedia.org/api/rest_v1/page/summary/{q}', headers=headers)
+        with urllib.request.urlopen(req, timeout=8) as r:
+            d = json.loads(r.read().decode('utf-8'))
+            img = (d.get('thumbnail') or {}).get('source') or (d.get('originalimage') or {}).get('source')
+            if img:
+                return img
+    except Exception:
+        pass
+
+    try:
+        # Fallback to Wikipedia search -> summary thumbnail
+        sr = urllib.parse.quote(topic.strip())
+        s_url = f'https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch={sr}&utf8=&format=json'
+        with urllib.request.urlopen(urllib.request.Request(s_url, headers=headers), timeout=8) as r:
+            s_data = json.loads(r.read().decode('utf-8'))
+            hits = (s_data.get('query') or {}).get('search') or []
+            if hits:
+                title = urllib.parse.quote(hits[0]['title'].replace(' ', '_'))
+                with urllib.request.urlopen(urllib.request.Request(f'https://en.wikipedia.org/api/rest_v1/page/summary/{title}', headers=headers), timeout=8) as r2:
+                    d2 = json.loads(r2.read().decode('utf-8'))
+                    return (d2.get('thumbnail') or {}).get('source') or (d2.get('originalimage') or {}).get('source')
+    except Exception:
+        pass
+    return None
+
+
+def call_nano_banana_image(prompt, api_key, fallback_topic=''):
     # Nano Banana: try gemini-3.1-flash-image, gemini-2.5-flash-image, gemini-nano-banana-2.1
     quota_exceeded = False
     for img_model in ('gemini-3.1-flash-image', 'gemini-2.5-flash-image', 'gemini-nano-banana-2.1'):
@@ -152,10 +186,15 @@ def call_nano_banana_image(prompt, api_key):
         except Exception:
             continue
 
-    # Free AI fallback: Hugging Face FLUX.1-schnell (if HF_TOKEN is configured)
+    # Free AI fallback: Hugging Face FLUX.1-schnell (if HF_TOKEN has credits)
     hf_img = call_hf_flux_image(prompt, get_hf_token())
     if hf_img:
         return hf_img, False
+
+    # Watermark-free authentic photo fallback via Wikimedia Commons / Wikipedia
+    wiki_img = fetch_wikimedia_image(fallback_topic or prompt)
+    if wiki_img:
+        return wiki_img, quota_exceeded
     return None, quota_exceeded
 
 
@@ -261,7 +300,11 @@ class CORSHTTPRequestHandler(http.server.SimpleHTTPRequestHandler):
             img_data_url = None
             image_quota_exceeded = False
             if text_res.get('needs_image') and text_res.get('image_prompt'):
-                img_data_url, image_quota_exceeded = call_nano_banana_image(text_res['image_prompt'], api_key)
+                img_data_url, image_quota_exceeded = call_nano_banana_image(
+                    text_res['image_prompt'],
+                    api_key,
+                    fallback_topic=text_res.get('title') or query
+                )
 
             payload = {
                 'ok': True,

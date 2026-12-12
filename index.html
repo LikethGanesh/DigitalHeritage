@@ -461,7 +461,24 @@
         </div>
 
         <div class="lighting-chip-bar" role="group" aria-label="Lighting Mode">
-          <button class="lighting-mode-chip active" data-light="day">☀️ Daylight</button>
+          <button class="lighting-mode-chip active" data-light="day">
+            <svg class="lighting-sun-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.4" fill="#FFE6A3"/>
+              <g fill="#FFE6A3">
+                <polygon points="12,1.5 13.3,5.6 10.7,5.6"/>
+                <polygon points="12,22.5 13.3,18.4 10.7,18.4"/>
+                <polygon points="1.5,12 5.6,10.7 5.6,13.3"/>
+                <polygon points="22.5,12 18.4,10.7 18.4,13.3"/>
+              </g>
+              <g fill="#E07D26">
+                <polygon points="4.6,4.6 8.3,6.6 6.6,8.3"/>
+                <polygon points="19.4,4.6 17.4,8.3 15.7,6.6"/>
+                <polygon points="4.6,19.4 6.6,15.7 8.3,17.4"/>
+                <polygon points="19.4,19.4 15.7,17.4 17.4,15.7"/>
+              </g>
+            </svg>
+            <span>Daylight</span>
+          </button>
           <button class="lighting-mode-chip" data-light="night">🌙 Evening</button>
           <button class="lighting-mode-chip" data-light="wireframe">📐 Wireframe</button>
         </div>

@@ -4,6 +4,64 @@
 
 document.addEventListener('DOMContentLoaded', () => {
   // ══════════════════════════════════════════════════════════════
+  // MOBILE / NARROW-VIEWPORT NAVIGATION DRAWER
+  // ══════════════════════════════════════════════════════════════
+  const mobileNavToggle = document.getElementById('mobileNavToggle');
+  const mobileNavDrawer = document.getElementById('mobileNavDrawer');
+
+  function setMobileNavOpen(isOpen) {
+    if (!mobileNavToggle || !mobileNavDrawer) return;
+    mobileNavToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    mobileNavToggle.setAttribute('aria-label', isOpen ? 'Close Navigation' : 'Open Navigation');
+    mobileNavToggle.textContent = isOpen ? '✕' : '☰';
+    if (isOpen) {
+      mobileNavDrawer.hidden = false;
+      requestAnimationFrame(() => mobileNavDrawer.classList.add('open'));
+    } else {
+      mobileNavDrawer.classList.remove('open');
+      setTimeout(() => {
+        if (!mobileNavDrawer.classList.contains('open')) {
+          mobileNavDrawer.hidden = true;
+        }
+      }, 220);
+    }
+  }
+
+  if (mobileNavToggle && mobileNavDrawer) {
+    mobileNavToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const nextOpen = mobileNavToggle.getAttribute('aria-expanded') !== 'true';
+      setMobileNavOpen(nextOpen);
+    });
+
+    mobileNavDrawer.querySelectorAll('.mobile-drawer-link').forEach((link) => {
+      link.addEventListener('click', () => setMobileNavOpen(false));
+    });
+
+    document.addEventListener('click', (e) => {
+      if (
+        mobileNavDrawer.classList.contains('open') &&
+        !mobileNavDrawer.contains(e.target) &&
+        !mobileNavToggle.contains(e.target)
+      ) {
+        setMobileNavOpen(false);
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && mobileNavDrawer.classList.contains('open')) {
+        setMobileNavOpen(false);
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 1024 && mobileNavDrawer.classList.contains('open')) {
+        setMobileNavOpen(false);
+      }
+    });
+  }
+
+  // ══════════════════════════════════════════════════════════════
   // 3. ROYAL AUDIO AMBIANCE CONTROLLER (TEMPLE FLUTE)
   // ══════════════════════════════════════════════════════════════
   const audioEl = document.getElementById('heritageAudio');

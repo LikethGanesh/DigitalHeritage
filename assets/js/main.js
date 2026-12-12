@@ -8,12 +8,38 @@ document.addEventListener('DOMContentLoaded', () => {
   // ══════════════════════════════════════════════════════════════
   const mobileNavToggle = document.getElementById('mobileNavToggle');
   const mobileNavDrawer = document.getElementById('mobileNavDrawer');
+  const mobileNavLottie = document.getElementById('mobileNavLottie');
+  let mobileMenuAnim = null;
+
+  if (mobileNavLottie && window.lottie) {
+    mobileMenuAnim = window.lottie.loadAnimation({
+      container: mobileNavLottie,
+      renderer: 'svg',
+      loop: false,
+      autoplay: false,
+      path: 'assets/animations/menu_toggle.json'
+    });
+    mobileMenuAnim.setSpeed(1.4);
+  } else if (mobileNavLottie) {
+    mobileNavLottie.textContent = '☰';
+  }
 
   function setMobileNavOpen(isOpen) {
     if (!mobileNavToggle || !mobileNavDrawer) return;
+    const wasOpen = mobileNavToggle.getAttribute('aria-expanded') === 'true';
     mobileNavToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
     mobileNavToggle.setAttribute('aria-label', isOpen ? 'Close Navigation' : 'Open Navigation');
-    mobileNavToggle.textContent = isOpen ? '✕' : '☰';
+
+    if (mobileMenuAnim) {
+      if (isOpen && !wasOpen) {
+        mobileMenuAnim.playSegments([0, 65], true);
+      } else if (!isOpen && wasOpen) {
+        mobileMenuAnim.playSegments([128, 208], true);
+      }
+    } else if (mobileNavLottie) {
+      mobileNavLottie.textContent = isOpen ? '✕' : '☰';
+    }
+
     if (isOpen) {
       mobileNavDrawer.hidden = false;
       requestAnimationFrame(() => mobileNavDrawer.classList.add('open'));

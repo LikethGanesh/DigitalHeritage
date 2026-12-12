@@ -1107,64 +1107,23 @@
   <!-- ═══════════════ FLOATING AI CHATBOT WIDGET: FULL-BODY STANDING LIPI & VARNAMALE AURA ═══════════════ -->
   <div class="ai-chatbot-widget" id="lipiAiWidget">
     
-    <!-- Frosted Glass Chat Window (Opens to the left of standing Lipi) -->
-    <div class="chatbot-glass-window" id="chatbotGlassWindow">
-      <div class="lipi-crown-ornament" aria-hidden="true">
-        <svg viewBox="0 0 140 24" width="120" height="20" fill="none">
-          <path d="M8 18 Q36 18 54 10 Q64 4 70 2 Q76 4 86 10 Q104 18 132 18" stroke="#E2B464" stroke-width="1.5" stroke-linecap="round"/>
-          <circle cx="70" cy="8" r="3" fill="#FFE6A3"/>
-          <circle cx="52" cy="13" r="1.8" fill="#E2B464"/>
-          <circle cx="88" cy="13" r="1.8" fill="#E2B464"/>
-          <path d="M62 15 L70 11 L78 15 L70 19 Z" fill="#D9A959" opacity="0.85"/>
-        </svg>
-      </div>
-
-      <div class="chatbot-header-bar">
-        <div class="chatbot-brand-flex">
-          <div class="bot-avatar-crest">
-            <img src="assets/images/lipi_avatar.png" alt="Lipi AI" />
-            <span class="lipi-online-dot" aria-hidden="true"></span>
-          </div>
-          <div class="bot-title-text">
-            <div class="bot-title-row">
-              <h4>LIPI AI</h4>
-              <span class="bot-guide-badge">✦ 24/7 Cultural Guide</span>
-            </div>
-            <span>Karnataka Heritage Intelligence</span>
+    <!-- Ornate Artwork Chat Window (Opens to the left of standing Lipi) -->
+    <div class="chatbot-glass-window" id="chatbotGlassWindow" role="region" aria-label="Lipi AI chat">
+      <div class="stage">
+        <div class="log chatbot-messages-feed" id="chatbotMessagesFeed" aria-live="polite">
+          <div class="intro" role="img" aria-label="Namaskara! I am Lipi AI, your cultural heritage companion for Karnataka. What would you like to explore?">
+            <button type="button" class="chip lipi-explore-chip" aria-label="Explore Hampi Chariot" data-query="Tell me about the Vittala Stone Chariot in Hampi" style="left:calc(67*var(--u));top:calc(929*var(--u));width:calc(610*var(--u));height:calc(102*var(--u))"></button>
+            <button type="button" class="chip lipi-explore-chip" aria-label="Vijayanagara Dynasty" data-query="Tell me about the Vijayanagara Dynasty" style="left:calc(707*var(--u));top:calc(929*var(--u));width:calc(590*var(--u));height:calc(102*var(--u))"></button>
+            <button type="button" class="chip lipi-explore-chip" aria-label="Yakshagana &amp; Folklore" data-query="Tell me about Yakshagana &amp; Karnataka folklore" style="left:calc(67*var(--u));top:calc(1061*var(--u));width:calc(610*var(--u));height:calc(102*var(--u))"></button>
+            <button type="button" class="chip lipi-explore-chip" aria-label="Royal Mysore Cuisine" data-query="Tell me about Royal Mysore Cuisine" style="left:calc(707*var(--u));top:calc(1061*var(--u));width:calc(583*var(--u));height:calc(102*var(--u))"></button>
           </div>
         </div>
-        <button class="chatbot-btn-close" id="chatbotCloseBtn" title="Close Chat">&times;</button>
+        <button type="button" class="close" id="chatbotCloseBtn" aria-label="Close chat" title="Close Chat" style="left:calc(1390*var(--u));top:calc(255*var(--u));width:calc(100*var(--u));height:calc(100*var(--u))"></button>
+        <form class="chatbot-input-row" id="chatbotForm">
+          <input type="text" id="chatUserInput" aria-label="Ask Lipi about Karnataka's golden heritage" placeholder=" " autocomplete="off" />
+          <button type="submit" id="btnSendChat" aria-label="Send" title="Send Question" style="left:calc(1340*var(--u));top:calc(1901*var(--u));width:calc(122*var(--u));height:calc(122*var(--u))"></button>
+        </form>
       </div>
-
-      <div class="chatbot-messages-feed" id="chatbotMessagesFeed">
-        <div class="chat-bubble bot">
-          <div class="bot-bubble-header">
-            <img src="assets/images/lipi_avatar.png" alt="Lipi" class="inline-bot-avatar" />
-            <span class="bot-name-label">Lipi AI</span>
-          </div>
-          Namaskara! 🙏 I am <strong>Lipi AI</strong>, your cultural heritage companion for Karnataka. Ask me anything about Karnataka's historical monuments, ancient dynasties, local festivals, hidden gems, or culinary secrets, or ask me to <em>generate an archival image</em> of any monument or tradition!
-        </div>
-
-        <div class="lipi-explore-prompts" id="lipiExplorePrompts">
-          <div class="lipi-explore-kicker">✦ WHAT WOULD YOU LIKE TO EXPLORE?</div>
-          <div class="lipi-explore-grid">
-            <button type="button" class="lipi-explore-chip" data-query="Tell me about the Vittala Stone Chariot in Hampi">✦ Explore Hampi Chariot</button>
-            <button type="button" class="lipi-explore-chip" data-query="Tell me about the Vijayanagara Dynasty">✦ Vijayanagara Dynasty</button>
-            <button type="button" class="lipi-explore-chip" data-query="Tell me about Yakshagana & Karnataka folklore">✦ Yakshagana &amp; Folklore</button>
-            <button type="button" class="lipi-explore-chip" data-query="Tell me about Royal Mysore Cuisine">✦ Royal Mysore Cuisine</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Input Row -->
-      <form class="chatbot-input-row" id="chatbotForm">
-        <input type="text" id="chatUserInput" placeholder="Ask Lipi about Karnataka's golden heritage..." autocomplete="off" />
-        <button type="submit" class="btn-send-chat" id="btnSendChat" title="Send Question">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
-          </svg>
-        </button>
-      </form>
     </div>
 
     <!-- Standing Lipi Full Body Assistant with Radiating Kannada Varnamale Aura -->

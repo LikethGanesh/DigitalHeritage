@@ -93,8 +93,9 @@ def call_gemini_text(query, api_key, history=None):
 
 
 def call_nano_banana_image(prompt, api_key):
-    # Nano Banana: try gemini-3.1-flash-image, fallback to gemini-nano-banana-2.1
-    for img_model in ('gemini-3.1-flash-image', 'gemini-nano-banana-2.1'):
+    # Nano Banana: try gemini-3.1-flash-image, gemini-2.5-flash-image, gemini-nano-banana-2.1
+    quota_exceeded = False
+    for img_model in ('gemini-3.1-flash-image', 'gemini-2.5-flash-image', 'gemini-nano-banana-2.1'):
         try:
             url = f"https://generativelanguage.googleapis.com/v1beta/models/{img_model}:generateContent?key={api_key}"
             payload = {
@@ -109,10 +110,14 @@ def call_nano_banana_image(prompt, api_key):
                 inline = part.get("inlineData") or part.get("inline_data")
                 if inline and inline.get("data"):
                     mime = inline.get("mimeType") or inline.get("mime_type") or "image/png"
-                    return f"data:{mime};base64,{inline['data']}"
+                    return f"data:{mime};base64,{inline['data']}", False
+        except urllib.error.HTTPError as e:
+            if e.code == 429:
+                quota_exceeded = True
+            continue
         except Exception:
             continue
-    return None
+    return None, quota_exceeded
 
 
 class CORSHTTPRequestHandler(http.server.SimpleHTTPRequestHandler):
@@ -215,19 +220,18 @@ class CORSHTTPRequestHandler(http.server.SimpleHTTPRequestHandler):
         try:
             text_res = call_gemini_text(query, api_key, history)
             img_data_url = None
+            image_quota_exceeded = False
             if text_res.get('needs_image') and text_res.get('image_prompt'):
-                try:
-                    img_data_url = call_nano_banana_image(text_res['image_prompt'], api_key)
-                except Exception:
-                    img_data_url = None
+                img_data_url, image_quota_exceeded = call_nano_banana_image(text_res['image_prompt'], api_key)
 
             payload = {
                 'ok': True,
                 'title': text_res.get('title', query),
                 'reply': text_res.get('reply', ''),
                 'image': img_data_url,
+                'image_quota_exceeded': image_quota_exceeded,
                 'needs_image': bool(text_res.get('needs_image')),
-                'engine': 'Gemini 2.5 Flash + Nano Banana'
+                'engine': 'Gemini 3.5 Flash Lite + Nano Banana'
             }
             if cache_key:
                 LIPI_BACKEND_CACHE[cache_key] = payload

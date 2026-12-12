@@ -2213,7 +2213,7 @@ function buildStoneChariotModel(group) {
             lipiChatHistory.push({ role: 'model', text: apiData.reply });
             const matchedLocal = heritageKnowledge.find(item => item.keywords.some(k => lower.includes(k)));
             const needsImg = apiData.needs_image !== false;
-            const fallbackImg = needsImg ? (matchedLocal?.image || synthesizeHeritageImageUrl(apiData.title || cleanQuery)) : '';
+            const fallbackImg = needsImg ? (matchedLocal?.image || '') : '';
             const primaryImg = apiData.image || fallbackImg;
             const title = apiData.title || cleanQuery;
             lipiQueryCache.set(lower, { cleanAnswer: apiData.reply, primaryImg, pageTitle: title, fallbackImg });

@@ -1667,21 +1667,16 @@ h1, h2, h3, h4, .royal-heading {
 }
 
 .monument-loader-spinner {
-  width: 54px;
-  height: 54px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border: 3px solid rgba(194, 139, 72, 0.2);
+  border-top-color: var(--accent-gold);
+  border-radius: 50%;
+  animation: spinLoader 0.85s linear infinite;
 }
 
-.monument-loader-spinner svg {
-  width: 100% !important;
-  height: 100% !important;
-  display: block;
-}
-
-.monument-loader-spinner svg path {
-  stroke: var(--accent-gold, #E8B45A) !important;
+@keyframes spinLoader {
+  to { transform: rotate(360deg); }
 }
 
 .monument-loader-label {

@@ -1446,21 +1446,43 @@ h1, h2, h3, h4, .royal-heading {
 }
 
 .monument-3d-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 340px;
-  gap: 1.8rem;
-  background: var(--bg-surface);
-  border: 1px solid var(--border-gold-subtle);
-  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  max-width: 1240px;
+  margin: 0 auto;
+  background: rgba(24, 10, 9, 0.72);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(217, 169, 89, 0.28);
+  border-radius: 24px;
   overflow: hidden;
-  box-shadow: var(--shadow-deep);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 232, 185, 0.12);
+}
+
+.monument-stage-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.8rem;
+  padding: 1.15rem 1.6rem;
+  background: rgba(34, 15, 13, 0.78);
+  border-bottom: 1px solid rgba(217, 169, 89, 0.2);
+}
+
+.monument-stage-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
 }
 
 .monument-viewport-container {
   position: relative;
-  min-height: 260px;
-  height: clamp(280px, 56dvh, 580px);
-  background: radial-gradient(circle at center, rgba(138, 73, 48, 0.15) 0%, rgba(31, 13, 11, 0.9) 80%);
+  min-height: 320px;
+  height: clamp(340px, 58dvh, 600px);
+  background:
+    radial-gradient(ellipse 65% 55% at 50% 48%, rgba(194, 139, 72, 0.14) 0%, rgba(36, 15, 12, 0.45) 55%, rgba(18, 7, 6, 0.92) 100%);
   overflow: hidden;
 }
 
@@ -1476,19 +1498,29 @@ h1, h2, h3, h4, .royal-heading {
   cursor: grabbing;
 }
 
-.monument-viewport-hint {
+.monument-viewport-hud {
   position: absolute;
-  bottom: 1.2rem;
-  left: 1.4rem;
-  font-size: 0.78rem;
-  color: var(--sandstone);
-  background: rgba(31, 13, 11, 0.75);
-  backdrop-filter: blur(8px);
-  border: 1px solid var(--border-gold-subtle);
-  padding: 0.4rem 1rem;
-  border-radius: var(--radius-pill);
+  left: 1.25rem;
+  right: 1.25rem;
+  bottom: 1.1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
   pointer-events: none;
   z-index: 5;
+}
+
+.monument-viewport-hint {
+  font-size: 0.78rem;
+  color: var(--sandstone);
+  background: rgba(24, 10, 9, 0.78);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(217, 169, 89, 0.25);
+  padding: 0.48rem 1rem;
+  border-radius: var(--radius-pill);
+  pointer-events: none;
 }
 
 .monument-loader {
@@ -1531,76 +1563,75 @@ h1, h2, h3, h4, .royal-heading {
   letter-spacing: 0.04em;
 }
 
-/* Sidebar Controls */
+/* Bottom Architectural Plaque */
 .monument-controls-sidebar {
-  background: var(--bg-glass-card);
-  padding: 2rem 1.6rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  border-left: 1px solid var(--border-gold-subtle);
+  background: rgba(30, 13, 11, 0.82);
+  padding: 1.25rem 1.6rem;
+  border-top: 1px solid rgba(217, 169, 89, 0.2);
 }
 
 .sidebar-block-title {
-  font-size: 0.82rem;
+  font-size: 0.72rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   color: var(--accent-gold);
-  margin-bottom: 0.8rem;
+  margin-bottom: 0;
+  white-space: nowrap;
 }
 
 .monument-select-stack {
   display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  margin-bottom: 1.8rem;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: 0;
 }
 
 .monument-chip-btn {
-  background: rgba(84, 37, 31, 0.45);
-  border: 1px solid var(--border-gold-subtle);
+  background: rgba(84, 37, 31, 0.42);
+  border: 1px solid rgba(217, 169, 89, 0.24);
   color: var(--text-primary);
-  padding: 0.85rem 1.1rem;
-  border-radius: var(--radius-md);
+  padding: 0.52rem 0.95rem;
+  border-radius: 999px;
   font-family: var(--font-sans);
-  font-size: 0.92rem;
+  font-size: 0.82rem;
   font-weight: 600;
-  text-align: left;
+  text-align: center;
   cursor: pointer;
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
+  gap: 0.45rem;
   transition: var(--transition-fast);
 }
 
 .monument-chip-btn:hover {
   background: rgba(138, 73, 48, 0.5);
   border-color: var(--accent-gold);
-  transform: translateX(4px);
+  transform: translateY(-1px);
 }
 
 .monument-chip-btn.active {
-  background: linear-gradient(135deg, var(--terracotta) 0%, var(--temple-brown) 100%);
-  border-color: var(--accent-gold);
-  color: #FFFFFF;
-  box-shadow: 0 4px 16px rgba(84, 37, 31, 0.6), 0 0 10px var(--accent-gold-glow);
+  background: linear-gradient(135deg, #D9A959 0%, #A96B28 100%);
+  border-color: transparent;
+  color: #1D0B08;
+  font-weight: 700;
+  box-shadow: 0 4px 16px rgba(217, 169, 89, 0.28);
 }
 
 .lighting-chip-bar {
   display: flex;
-  gap: 0.5rem;
-  margin-bottom: 1.8rem;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0;
 }
 
 .lighting-mode-chip {
-  flex: 1;
   background: rgba(84, 37, 31, 0.35);
-  border: 1px solid var(--border-gold-subtle);
+  border: 1px solid rgba(217, 169, 89, 0.24);
   color: var(--text-secondary);
-  padding: 0.55rem 0.5rem;
-  border-radius: var(--radius-sm);
-  font-size: 0.8rem;
+  padding: 0.48rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
   font-weight: 600;
   text-align: center;
   cursor: pointer;
@@ -1615,54 +1646,64 @@ h1, h2, h3, h4, .royal-heading {
 }
 
 .monument-fact-card {
-  background: var(--apple-glass-bg);
-  backdrop-filter: blur(16px) saturate(180%);
-  -webkit-backdrop-filter: blur(16px) saturate(180%);
-  border: 1px solid var(--apple-glass-border);
-  border-radius: var(--radius-md);
-  padding: 1.2rem;
-  margin-bottom: 1.5rem;
-  box-shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.2), var(--apple-glass-specular);
+  background: rgba(255, 245, 224, 0.04);
+  border: 1px solid rgba(217, 169, 89, 0.16);
+  border-radius: 14px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 0;
+}
+
+.fact-card-kicker {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent-gold);
+  margin-bottom: 0.25rem;
 }
 
 .fact-card-title {
   font-family: var(--font-serif);
-  font-size: 1.1rem;
+  font-size: 1.08rem;
   color: var(--sandstone);
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.35rem;
 }
 
 .fact-card-desc {
-  font-size: 0.85rem;
+  font-size: 0.86rem;
   color: var(--text-muted);
-  line-height: 1.6;
+  line-height: 1.62;
+  margin: 0;
 }
 
 .monument-aux-controls {
   display: flex;
-  gap: 0.6rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  pointer-events: auto;
 }
 
 .btn-aux-action {
-  flex: 1;
-  background: rgba(194, 139, 72, 0.15);
-  border: 1px solid var(--border-gold-subtle);
-  color: var(--text-primary);
-  padding: 0.6rem 0.8rem;
-  border-radius: var(--radius-sm);
-  font-size: 0.82rem;
+  background: rgba(24, 10, 9, 0.82);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(217, 169, 89, 0.3);
+  color: var(--sandstone);
+  padding: 0.48rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
   font-weight: 600;
   cursor: pointer;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.4rem;
+  gap: 0.35rem;
   transition: var(--transition-fast);
 }
 
 .btn-aux-action:hover {
-  background: rgba(194, 139, 72, 0.3);
+  background: rgba(194, 139, 72, 0.28);
   border-color: var(--accent-gold);
+  transform: translateY(-1px);
 }
 
 /* ═════════════════════════════════════════════════════════════════════════

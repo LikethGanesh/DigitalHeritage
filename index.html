@@ -443,64 +443,67 @@
     </div>
 
     <div class="monument-3d-layout">
-      <!-- 3D Viewport Canvas -->
+      <!-- Top Museum Command Bar -->
+      <div class="monument-stage-topbar">
+        <div class="monument-stage-group">
+          <span class="sidebar-block-title">Select Heritage Marvel</span>
+          <div class="monument-select-stack">
+            <button class="monument-chip-btn active" data-model="chariot">
+              <span>🏛️ Vittala Stone Chariot</span>
+            </button>
+            <button class="monument-chip-btn" data-model="palace">
+              <span>👑 Amba Vilas Palace</span>
+            </button>
+            <button class="monument-chip-btn" data-model="dome">
+              <span>🕌 Gol Gumbaz</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="monument-stage-group">
+          <span class="sidebar-block-title">Lighting &amp; Environment</span>
+          <div class="lighting-chip-bar">
+            <button class="lighting-mode-chip active" data-light="day">☀️ Daylight</button>
+            <button class="lighting-mode-chip" data-light="night">🌙 Evening Glow</button>
+            <button class="lighting-mode-chip" data-light="wireframe">📐 Wireframe</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full-Width 3D Viewport Canvas -->
       <div class="monument-viewport-container">
         <canvas id="monument3DCanvas"></canvas>
         <div class="monument-loader" id="monumentLoader" style="display:none;">
           <div class="monument-loader-spinner"></div>
           <div class="monument-loader-label" id="monumentLoaderLabel">Loading 3D Monument...</div>
         </div>
-        <div class="monument-viewport-hint">
-          🖱️ Drag to orbit 360° • Scroll to zoom • Right-click to pan
+
+        <div class="monument-viewport-hud">
+          <div class="monument-viewport-hint">
+            🖱️ Drag to orbit 360° • Scroll to zoom • Right-click to pan
+          </div>
+          <div class="monument-aux-controls">
+            <button class="btn-aux-action" id="toggleAutoRotateBtn">
+              <span>Pause ⏸</span>
+            </button>
+            <button class="btn-aux-action" id="resetCameraBtn">
+              <span>Reset View ⟲</span>
+            </button>
+            <a href="assets/models/chariot.glb" download="chariot.glb" class="btn-aux-action" id="downloadModelBtn" title="Download standalone 3D Model file (.GLB) for other websites and 3D viewers" style="text-decoration: none; color: inherit; display: inline-flex; align-items: center; justify-content: center;">
+              <span>⬇️ Download GLB</span>
+            </a>
+          </div>
         </div>
       </div>
 
-      <!-- Sidebar Controls -->
+      <!-- Bottom Architectural Fact Plaque -->
       <div class="monument-controls-sidebar">
-        <div>
-          <div class="sidebar-block-title">Select Heritage Marvel</div>
-          <div class="monument-select-stack">
-            <button class="monument-chip-btn active" data-model="chariot">
-              <span>Vittala Stone Chariot (Hampi)</span>
-              <span>🏛️</span>
-            </button>
-            <button class="monument-chip-btn" data-model="palace">
-              <span>Amba Vilas Palace (Mysore)</span>
-              <span>👑</span>
-            </button>
-            <button class="monument-chip-btn" data-model="dome">
-              <span>Gol Gumbaz (Vijayapura)</span>
-              <span>🕌</span>
-            </button>
-          </div>
-
-          <div class="sidebar-block-title">Lighting &amp; Environment</div>
-          <div class="lighting-chip-bar">
-            <button class="lighting-mode-chip active" data-light="day">☀️ Daylight</button>
-            <button class="lighting-mode-chip" data-light="night">🌙 Evening Glow</button>
-            <button class="lighting-mode-chip" data-light="wireframe">📐 Wireframe</button>
-          </div>
-
-          <!-- Fact Sheet -->
-          <div class="monument-fact-card">
-            <h4 class="fact-card-title" id="monumentFactTitle">Vittala Stone Chariot (Hampi)</h4>
-            <p class="fact-card-desc" id="monumentFactDesc">
-              Carved out of granite boulders in 16th century CE during King Krishnadevaraya's reign, this magnificent shrine dedicated to Garuda once had stone wheels that rotated freely on their axles. Featured on India's ₹50 currency note.
-            </p>
-          </div>
-        </div>
-
-        <!-- Auxiliary Action Buttons -->
-        <div class="monument-aux-controls">
-          <button class="btn-aux-action" id="toggleAutoRotateBtn">
-            <span>Pause ⏸</span>
-          </button>
-          <button class="btn-aux-action" id="resetCameraBtn">
-            <span>Reset View ⟲</span>
-          </button>
-          <a href="assets/models/chariot.glb" download="chariot.glb" class="btn-aux-action" id="downloadModelBtn" title="Download standalone 3D Model file (.GLB) for other websites and 3D viewers" style="text-decoration: none; color: inherit; display: inline-flex; align-items: center; justify-content: center;">
-            <span>⬇️ Download GLB</span>
-          </a>
+        <div class="monument-fact-card">
+          <div class="fact-card-kicker">Architectural Plaque</div>
+          <h4 class="fact-card-title" id="monumentFactTitle">Vittala Stone Chariot (Hampi)</h4>
+          <p class="fact-card-desc" id="monumentFactDesc">
+            Carved out of granite boulders in 16th century CE during King Krishnadevaraya's reign, this magnificent shrine dedicated to Garuda once had stone wheels that rotated freely on their axles. Featured on India's ₹50 currency note.
+          </p>
         </div>
       </div>
     </div>

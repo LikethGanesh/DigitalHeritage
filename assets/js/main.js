@@ -929,13 +929,45 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
 
-    // Auto-Rotate Button
+    // Auto-Rotate Button (Lottie Play <-> Pause morph)
     const rotateBtn = document.getElementById('toggleAutoRotateBtn');
+    const rotateLabel = document.getElementById('toggleAutoRotateLabel');
+    const playPauseLottie = document.getElementById('playPauseLottie');
+    let playPauseAnim = null;
+
+    if (playPauseLottie && window.lottie) {
+      playPauseAnim = window.lottie.loadAnimation({
+        container: playPauseLottie,
+        renderer: 'svg',
+        loop: false,
+        autoplay: false,
+        path: 'assets/animations/play_pause.json'
+      });
+      playPauseAnim.setSpeed(1.25);
+      playPauseAnim.addEventListener('DOMLoaded', () => {
+        // Start on Pause (frame 40) since auto-rotation begins active
+        playPauseAnim.goToAndStop(isAutoRotating ? 40 : 115, true);
+      });
+    } else if (playPauseLottie) {
+      playPauseLottie.textContent = '⏸';
+    }
+
     if (rotateBtn) {
       rotateBtn.addEventListener('click', () => {
         isAutoRotating = !isAutoRotating;
         if (monControls) monControls.autoRotate = isAutoRotating;
-        rotateBtn.textContent = isAutoRotating ? 'Pause ⏸' : 'Auto-Rotate ▶';
+        if (rotateLabel) {
+          rotateLabel.textContent = isAutoRotating ? 'Pause' : 'Auto-Rotate';
+        }
+        if (playPauseAnim) {
+          if (isAutoRotating) {
+            playPauseAnim.playSegments([3, 40], true);
+          } else {
+            playPauseAnim.playSegments([74, 115], true);
+          }
+        } else if (playPauseLottie) {
+          playPauseLottie.textContent = isAutoRotating ? '⏸' : '▶';
+        }
       });
     }
 

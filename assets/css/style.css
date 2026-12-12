@@ -1862,6 +1862,26 @@ h1, h2, h3, h4, .royal-heading {
   transform: translateY(-1px);
 }
 
+.btn-aux-lottie {
+  width: 16px;
+  height: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  pointer-events: none;
+}
+
+.btn-aux-lottie svg {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+[data-theme="day"] .btn-aux-lottie svg path {
+  stroke: #2B120F !important;
+}
+
 /* ═════════════════════════════════════════════════════════════════════════
    HERITAGE MONUMENTS SHOWCASE GRID (APPLE LIQUID GLASS ARCHITECTURE)
    ═════════════════════════════════════════════════════════════════════════ */

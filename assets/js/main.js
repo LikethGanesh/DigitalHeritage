@@ -1840,9 +1840,56 @@ function buildStoneChariotModel(group) {
 
   function closeLipiChat(e) {
     if (e) e.stopPropagation();
-    if (chatbotWindow) {
+    if (!chatbotWindow || !chatbotWindow.classList.contains('open')) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       chatbotWindow.classList.remove('open');
+      return;
     }
+    chatbotWindow.classList.add('closing');
+    setTimeout(() => {
+      chatbotWindow.classList.remove('closing');
+      chatbotWindow.classList.remove('open');
+    }, 250);
+  }
+
+  // Floating gold dust & sparkle burst on button clicks inside Lipi chat
+  const lipiStage = chatbotWindow ? chatbotWindow.querySelector('.stage') : null;
+  if (lipiStage) {
+    function createLipiDot(cls, styles) {
+      const d = document.createElement('i');
+      d.className = cls;
+      for (const [k, v] of Object.entries(styles)) d.style.setProperty(k, v);
+      lipiStage.appendChild(d);
+      return d;
+    }
+
+    for (let i = 0; i < 16; i++) {
+      createLipiDot('dust', {
+        left: 8 + Math.random() * 84 + '%',
+        '--dx': Math.random() * 60 - 30 + 'px',
+        'animation-duration': 6 + Math.random() * 6 + 's',
+        'animation-delay': -Math.random() * 12 + 's'
+      });
+    }
+
+    chatbotWindow.addEventListener('click', (e) => {
+      const btn = e.target.closest('button');
+      if (!btn) return;
+      const r = btn.getBoundingClientRect();
+      const s = lipiStage.getBoundingClientRect();
+      const x = (e.clientX || r.x + r.width / 2) - s.x;
+      const y = (e.clientY || r.y + r.height / 2) - s.y;
+      for (let i = 0; i < 12; i++) {
+        const a = (i * Math.PI) / 6;
+        const d = createLipiDot('burst', {
+          left: x + 'px',
+          top: y + 'px',
+          '--dx': Math.cos(a) * 40 + 'px',
+          '--dy': Math.sin(a) * 40 + 'px'
+        });
+        setTimeout(() => d.remove(), 700);
+      }
+    });
   }
 
   if (lipiStandingTrigger) {

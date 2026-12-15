@@ -927,6 +927,10 @@ document.addEventListener('DOMContentLoaded', () => {
   let cachedChariotGLB = null;
   let cachedPalaceGLB = null;
   let cachedDomeGLB = null;
+  let cachedWaterfallGLB = null;
+  let monMixer = null;
+  let monWaterfallMixer = null;
+  const monClock = new THREE.Clock();
 
   const monumentFacts = {
     chariot: {
@@ -940,6 +944,10 @@ document.addEventListener('DOMContentLoaded', () => {
     dome: {
       title: "Gol Gumbaz (Vijayapura)",
       desc: "Completed in 1656 CE, this mausoleum of Mohammed Adil Shah boasts the world's second-largest unsupported dome (44m diameter). Its fabled Whispering Gallery reverberates the softest whisper up to 11 times."
+    },
+    waterfall: {
+      title: "Jog Falls Diorama (Shivamogga)",
+      desc: "India's second-highest plunge waterfall on the Sharavathi River in Shivamogga, cascading 253 meters through lush Western Ghats cliffs in four roaring streams: Raja, Rani, Roarer, and Rocket."
     }
   };
 
@@ -1276,6 +1284,10 @@ document.addEventListener('DOMContentLoaded', () => {
     // Animation Loop
     function animateMonument() {
       requestAnimationFrame(animateMonument);
+      const delta = monClock.getDelta();
+      if (monMixer && currentModelType === 'waterfall') {
+        monMixer.update(delta);
+      }
       if (monControls) monControls.update();
       monRenderer.render(monScene, monCamera);
     }
@@ -1302,6 +1314,9 @@ document.addEventListener('DOMContentLoaded', () => {
     } else if (currentModelType === 'dome') {
       monCamera.position.set(3.2, 2.5, 6.2);
       monControls.target.set(0, 1.45, 0);
+    } else if (currentModelType === 'waterfall') {
+      monCamera.position.set(3.2, 2.5, 5.8);
+      monControls.target.set(0, 1.2, 0);
     }
     monControls.update();
   }
@@ -1319,8 +1334,9 @@ document.addEventListener('DOMContentLoaded', () => {
     if (dlBtn) {
       const fileMap = {
         chariot: 'assets/models/chariot.glb',
-        palace: 'assets/models/mysore_palace.glb',
-        dome: 'assets/models/gol_gumbaz.glb'
+        palace: 'assets/models/mysore_palace.glb?v=2',
+        dome: 'assets/models/gol_gumbaz.glb',
+        waterfall: 'assets/models/waterfall_diorama_animated.glb?v=2'
       };
       const fileName = fileMap[modelKey] || 'assets/models/chariot.glb';
       dlBtn.href = fileName;
@@ -1623,6 +1639,7 @@ function buildStoneChariotModel(group) {
 
 
   function loadMonumentModel(type) {
+    monMixer = null;
     if (currentModelGroup) {
       monScene.remove(currentModelGroup);
     }
@@ -1688,7 +1705,7 @@ function buildStoneChariotModel(group) {
       }
 
       loadGLBModel(
-        'assets/models/mysore_palace.glb',
+        'assets/models/mysore_palace.glb?v=2',
         'Loading 3D Amba Vilas Palace (Mysore)...',
         5.6,
         -Math.PI / 10,
@@ -1705,6 +1722,7 @@ function buildStoneChariotModel(group) {
         }
       );
     } else if (type === 'dome') {
+      monMixer = null;
       if (cachedDomeGLB) {
         if (loaderEl) loaderEl.style.display = 'none';
         currentModelGroup.add(cachedDomeGLB);
@@ -1728,6 +1746,40 @@ function buildStoneChariotModel(group) {
         },
         () => {
           applyFallbackProcedural('dome');
+        }
+      );
+    } else if (type === 'waterfall') {
+      if (cachedWaterfallGLB) {
+        if (loaderEl) loaderEl.style.display = 'none';
+        currentModelGroup.add(cachedWaterfallGLB);
+        monMixer = monWaterfallMixer;
+        resetCameraView();
+        window.applyLightingMode(currentLightMode);
+        return;
+      }
+
+      loadGLBModel(
+        'assets/models/waterfall_diorama_animated.glb?v=2',
+        'Loading 3D Jog Falls Diorama...',
+        5.2,
+        -Math.PI / 8,
+        (model, gltf) => {
+          cachedWaterfallGLB = model;
+          if (gltf && gltf.animations && gltf.animations.length > 0) {
+            monWaterfallMixer = new THREE.AnimationMixer(model);
+            gltf.animations.forEach((clip) => {
+              monWaterfallMixer.clipAction(clip).play();
+            });
+          }
+          if (currentModelType === 'waterfall') {
+            monMixer = monWaterfallMixer;
+            currentModelGroup.add(model);
+            resetCameraView();
+            window.applyLightingMode(currentLightMode);
+          }
+        },
+        () => {
+          applyFallbackProcedural('chariot');
         }
       );
     }
@@ -1786,7 +1838,7 @@ function buildStoneChariotModel(group) {
             }
           });
 
-          onSuccess(model);
+          onSuccess(model, gltf);
         },
         (xhr) => {
           if (labelEl && xhr.total > 0) {

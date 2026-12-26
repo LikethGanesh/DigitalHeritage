@@ -3053,11 +3053,13 @@ h1, h2, h3, h4, .royal-heading {
    ROYAL FOOTER (REDESIGNED)
    ═════════════════════════════════════════════════════════════════════════ */
 .royal-footer {
-  background: linear-gradient(180deg, rgba(24, 10, 9, 0.92) 0%, #100605 100%);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-top: 1px solid rgba(194, 139, 72, 0.28);
-  padding: 0 clamp(1.2rem, 4vw, 4rem) 1.6rem;
+  background:
+    radial-gradient(ellipse 75% 45% at 50% 0%, rgba(217, 169, 89, 0.12), transparent 70%),
+    linear-gradient(180deg, rgba(24, 10, 9, 0.94) 0%, #0e0504 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-top: 1px solid rgba(217, 169, 89, 0.34);
+  padding: 0 clamp(1.2rem, 4vw, 4rem) 1.75rem;
   position: relative;
   z-index: 2;
   overflow: hidden;
@@ -3129,15 +3131,24 @@ h1, h2, h3, h4, .royal-heading {
 .footer-stat-pill {
   display: inline-flex;
   align-items: center;
-  padding: 0.34rem 0.78rem;
+  padding: 0.36rem 0.84rem;
   border-radius: 999px;
   font-size: 0.74rem;
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: #F3D9A4;
-  background: rgba(194, 139, 72, 0.1);
-  border: 1px solid rgba(194, 139, 72, 0.25);
+  background: rgba(194, 139, 72, 0.12);
+  border: 1px solid rgba(194, 139, 72, 0.28);
+  text-decoration: none;
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.footer-stat-pill:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-gold, #D9A959);
+  background: rgba(217, 169, 89, 0.22);
+  color: #FFF4D4;
 }
 
 .footer-action-panel {

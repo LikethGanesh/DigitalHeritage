@@ -2961,4 +2961,51 @@ function buildStoneChariotModel(group) {
     renderQuestion();
   }
 
+  // =========================================================================
+  // 12. INTERACTIVE FOOTER LINKS & ACTION BUTTONS
+  // =========================================================================
+  initFooterLinks();
+
+  function initFooterLinks() {
+    const watchBtn = document.getElementById('footerWatchIntroBtn');
+    const askLipiBtn = document.getElementById('footerAskLipiBtn');
+
+    if (watchBtn) {
+      watchBtn.addEventListener('click', () => {
+        document.getElementById('watchIntroBtn')?.click();
+      });
+    }
+
+    if (askLipiBtn) {
+      askLipiBtn.addEventListener('click', () => {
+        document.getElementById('lipiStandingTrigger')?.click();
+      });
+    }
+
+    document.querySelectorAll('#royalFooter [data-footer-model]').forEach((link) => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const modelKey = link.getAttribute('data-footer-model');
+        const targetSection = document.getElementById('monuments3d');
+        if (targetSection) {
+          targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        const chip = document.querySelector(`.monument-chip-btn[data-model="${modelKey}"]`);
+        if (chip) chip.click();
+      });
+    });
+
+    document.querySelectorAll('#royalFooter a[href^="#"]:not([data-footer-model])').forEach((link) => {
+      link.addEventListener('click', (e) => {
+        const href = link.getAttribute('href');
+        if (!href || href === '#') return;
+        const target = document.querySelector(href);
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  }
+
 });

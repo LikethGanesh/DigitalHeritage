@@ -1108,6 +1108,60 @@
     </div>
   </section>
 
+  <!-- ══════════════════════════════════════════════════════════════
+       8. HERITAGE KNOWLEDGE QUIZ (TEST WHAT YOU LEARNED)
+       ══════════════════════════════════════════════════════════════ -->
+  <section class="monuments-grid-section heritage-quiz-section" id="heritageQuiz">
+    <div class="section-header-box">
+      <div class="section-heritage-kicker">✦ 3D Monuments • Sacred Sites • Royal Flavours • Living Crafts</div>
+      <h2 class="section-headline">Test Your Karnataka Heritage Knowledge</h2>
+      <p class="section-description">
+        Reflect on your journey through Karnataka's golden past—answer 8 questions from the monuments, flavours, and living traditions you just explored.
+      </p>
+    </div>
+
+    <div class="heritage-quiz-shell" id="heritageQuizShell">
+      <div class="quiz-topbar">
+        <div class="quiz-progress-meta">
+          <span class="quiz-step-label" id="quizStepLabel">Question 1 of 8</span>
+          <span class="quiz-category-pill" id="quizCategoryPill">✦ 3D Monuments</span>
+        </div>
+        <div class="quiz-score-pill" id="quizScorePill">Score: 0 / 8</div>
+      </div>
+
+      <div class="quiz-progress-track" aria-hidden="true">
+        <div class="quiz-progress-fill" id="quizProgressFill" style="width: 12.5%;"></div>
+      </div>
+
+      <!-- Active Question View -->
+      <div class="quiz-question-stage" id="quizQuestionStage">
+        <h3 class="quiz-question-text" id="quizQuestionText"></h3>
+        <div class="quiz-options-grid" id="quizOptionsGrid" role="radiogroup" aria-label="Quiz answer options"></div>
+
+        <div class="quiz-feedback-box" id="quizFeedbackBox" hidden>
+          <div class="quiz-feedback-badge" id="quizFeedbackBadge"></div>
+          <p class="quiz-feedback-text" id="quizFeedbackText"></p>
+        </div>
+
+        <div class="quiz-actions-row">
+          <button type="button" class="quiz-next-btn" id="quizNextBtn" hidden>Next Question →</button>
+        </div>
+      </div>
+
+      <!-- Final Results View -->
+      <div class="quiz-results-stage" id="quizResultsStage" hidden>
+        <div class="quiz-results-crown" aria-hidden="true">👑</div>
+        <div class="quiz-results-rank" id="quizResultsRank">Royal Heritage Scholar</div>
+        <div class="quiz-results-score" id="quizResultsScore">0 / 8</div>
+        <p class="quiz-results-summary" id="quizResultsSummary"></p>
+        <div class="quiz-results-actions">
+          <button type="button" class="quiz-retake-btn" id="quizRetakeBtn">Retake Quiz ↺</button>
+          <button type="button" class="quiz-ask-lipi-btn" id="quizAskLipiBtn">Ask Lipi AI More ✨</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ═══════════════ FLOATING AI CHATBOT WIDGET: FULL-BODY STANDING LIPI & VARNAMALE AURA ═══════════════ -->
   <div class="ai-chatbot-widget" id="lipiAiWidget">
     
@@ -1249,6 +1303,7 @@
             <li><a href="#heritage" class="footer-link">Sacred Sites Gallery</a></li>
             <li><a href="#food" class="footer-link">Royal Gastronomy</a></li>
             <li><a href="#crafts" class="footer-link">GI-Tagged Handicrafts</a></li>
+            <li><a href="#heritageQuiz" class="footer-link">Heritage Knowledge Quiz</a></li>
           </ul>
         </div>
       </div>

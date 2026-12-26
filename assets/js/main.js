@@ -2729,4 +2729,236 @@ function buildStoneChariotModel(group) {
     });
   }
 
+  // =========================================================================
+  // 11. HERITAGE KNOWLEDGE QUIZ (WHAT VISITORS LEARNED)
+  // =========================================================================
+  initHeritageQuiz();
+
+  function initHeritageQuiz() {
+    const shell = document.getElementById('heritageQuizShell');
+    if (!shell) return;
+
+    const questions = [
+      {
+        category: '✦ 3D Monuments · Hampi',
+        question: 'Which celestial deity is the 16th-century Vittala Stone Chariot at Hampi dedicated to, and which Indian currency note features it?',
+        options: [
+          'Garuda — featured on the ₹50 note',
+          'Nandi — featured on the ₹100 note',
+          'Ganesha — featured on the ₹200 note',
+          'Hanuman — featured on the ₹20 note'
+        ],
+        correct: 0,
+        explanation: 'Carved from solid granite during King Krishnadevaraya’s reign, the Vittala Stone Chariot is a shrine dedicated to Garuda and is proudly depicted on India’s ₹50 currency note.'
+      },
+      {
+        category: '✦ 3D Monuments · Mysore',
+        question: 'How many golden incandescent bulbs illuminate Amba Vilas Palace (Mysore) during the royal Dasara festivities?',
+        options: [
+          '25,000 bulbs',
+          '50,000 bulbs',
+          '97,000 bulbs',
+          '150,000 bulbs'
+        ],
+        correct: 2,
+        explanation: 'Designed by Henry Irwin for the Wadiyar dynasty, Amba Vilas Palace is illuminated by 97,000 golden incandescent bulbs during Dasara nights.'
+      },
+      {
+        category: '✦ 3D Monuments · Vijayapura',
+        question: 'What is the famous acoustic marvel inside Gol Gumbaz, home to the world’s second-largest unsupported dome?',
+        options: [
+          'Musical Pillars that play carnatic ragas',
+          'The Whispering Gallery that echoes up to 11 times',
+          'Subterranean water resonance chambers',
+          'A rotating bronze bell tower'
+        ],
+        correct: 1,
+        explanation: 'Completed in 1656 CE, Gol Gumbaz’s circular Whispering Gallery carries even the softest whisper across its 44-meter dome, echoing up to 11 times.'
+      },
+      {
+        category: '✦ 3D Monuments · Shivamogga',
+        question: 'What are the four dramatic streams that make up Jog Falls (253 m) on the Sharavathi River?',
+        options: [
+          'Ganga, Yamuna, Kaveri, and Tungabhadra',
+          'Raja, Rani, Roarer, and Rocket',
+          'Indra, Surya, Vayu, and Agni',
+          'Shiva, Shakti, Garuda, and Nandi'
+        ],
+        correct: 1,
+        explanation: 'Jog Falls in Shivamogga plunges 253 meters through Western Ghats cliffs in four distinct streams named Raja, Rani, Roarer, and Rocket.'
+      },
+      {
+        category: '✦ Sacred Sites · Shravanabelagola',
+        question: 'Which 10th-century monolithic granite statue in Shravanabelagola stands 57 feet tall as the world’s tallest monolithic statue?',
+        options: [
+          'Vijaya Vittala',
+          'Narasimha of Hampi',
+          'Gommateshwara (Bahubali)',
+          'Channakeshava of Belur'
+        ],
+        correct: 2,
+        explanation: 'Carved from a single granite hill in the 10th century CE, the 57-foot Gommateshwara (Bahubali) statue is anointed during the grand Mahamastakabhisheka.'
+      },
+      {
+        category: '✦ Royal Flavours · Mysore',
+        question: 'Who invented Royal Mysore Pak in the palace kitchens for Maharaja Krishna Raja Wadiyar IV?',
+        options: [
+          'Chef Kakasura Madappa',
+          'Saint Baba Budan',
+          'Architect Henry Irwin',
+          'King Krishnadevaraya'
+        ],
+        correct: 0,
+        explanation: 'Royal palace chef Kakasura Madappa created Mysore Pak using pure desi ghee, gram flour, and saffron sugar syrup for Maharaja Krishna Raja Wadiyar IV.'
+      },
+      {
+        category: '✦ Royal Flavours · Chikmagalur',
+        question: 'How did Karnataka become the cradle of Indian coffee in the 17th century?',
+        options: [
+          'Portuguese traders planted estates in Hampi',
+          'Sufi saint Baba Budan brought seven coffee beans from Yemen',
+          'Wadiyar kings imported roasted beans from Europe',
+          'Tipu Sultan discovered wild coffee in Bidar'
+        ],
+        correct: 1,
+        explanation: 'In the 17th century, Sufi saint Baba Budan brought seven coffee beans from Yemen and planted them in the misty hills of Chikmagalur.'
+      },
+      {
+        category: '✦ Living Traditions · Bidar',
+        question: 'What gives Bidriware silver-inlay metalcraft its signature deep matte black finish?',
+        options: [
+          'Natural vegetable dye from Channapatna',
+          'Sandalwood oil and charcoal glaze',
+          'Historic soil gathered from inside Bidar Fort ramparts',
+          'Molten silver electroplating'
+        ],
+        correct: 2,
+        explanation: 'Bidriware artisans engrave a zinc-copper alloy with pure silver wire and blacken it using mineral-rich soil collected from inside Bidar Fort.'
+      }
+    ];
+
+    const stepLabel = document.getElementById('quizStepLabel');
+    const categoryPill = document.getElementById('quizCategoryPill');
+    const scorePill = document.getElementById('quizScorePill');
+    const progressFill = document.getElementById('quizProgressFill');
+    const questionStage = document.getElementById('quizQuestionStage');
+    const questionText = document.getElementById('quizQuestionText');
+    const optionsGrid = document.getElementById('quizOptionsGrid');
+    const feedbackBox = document.getElementById('quizFeedbackBox');
+    const feedbackBadge = document.getElementById('quizFeedbackBadge');
+    const feedbackText = document.getElementById('quizFeedbackText');
+    const nextBtn = document.getElementById('quizNextBtn');
+    const resultsStage = document.getElementById('quizResultsStage');
+    const resultsRank = document.getElementById('quizResultsRank');
+    const resultsScore = document.getElementById('quizResultsScore');
+    const resultsSummary = document.getElementById('quizResultsSummary');
+    const retakeBtn = document.getElementById('quizRetakeBtn');
+    const askLipiBtn = document.getElementById('quizAskLipiBtn');
+
+    let currentIdx = 0;
+    let score = 0;
+    let answered = false;
+
+    function renderQuestion() {
+      const q = questions[currentIdx];
+      answered = false;
+
+      questionStage.hidden = false;
+      resultsStage.hidden = true;
+      feedbackBox.hidden = true;
+      feedbackBox.classList.remove('is-correct', 'is-wrong');
+      nextBtn.hidden = true;
+
+      stepLabel.textContent = `Question ${currentIdx + 1} of ${questions.length}`;
+      categoryPill.textContent = q.category;
+      scorePill.textContent = `Score: ${score} / ${questions.length}`;
+      progressFill.style.width = `${((currentIdx + 1) / questions.length) * 100}%`;
+      questionText.textContent = q.question;
+
+      optionsGrid.innerHTML = '';
+      const keys = ['A', 'B', 'C', 'D'];
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'quiz-option-btn';
+        btn.innerHTML = `<span class="quiz-option-key">${keys[idx]}</span><span>${optText}</span>`;
+        btn.addEventListener('click', () => handleAnswer(idx));
+        optionsGrid.appendChild(btn);
+      });
+    }
+
+    function handleAnswer(selectedIdx) {
+      if (answered) return;
+      answered = true;
+
+      const q = questions[currentIdx];
+      const buttons = optionsGrid.querySelectorAll('.quiz-option-btn');
+      const isCorrect = selectedIdx === q.correct;
+
+      if (isCorrect) score += 1;
+      scorePill.textContent = `Score: ${score} / ${questions.length}`;
+
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === q.correct) btn.classList.add('is-correct');
+        else if (idx === selectedIdx) btn.classList.add('is-wrong');
+      });
+
+      feedbackBox.hidden = false;
+      feedbackBox.classList.add(isCorrect ? 'is-correct' : 'is-wrong');
+      feedbackBadge.textContent = isCorrect ? '✓ Correct! Heritage Mastered' : '✕ Not quite — Here is what we learned:';
+      feedbackText.textContent = q.explanation;
+
+      nextBtn.textContent = currentIdx === questions.length - 1 ? 'See My Results →' : 'Next Question →';
+      nextBtn.hidden = false;
+    }
+
+    function showResults() {
+      questionStage.hidden = true;
+      resultsStage.hidden = false;
+      progressFill.style.width = '100%';
+
+      let rank = 'Karnataka Explorer';
+      let summary = 'A great start! Explore the 3D Monuments, Royal Flavours, and Crafts sections again or ask Lipi AI to uncover more stories.';
+      if (score === questions.length) {
+        rank = 'Grand Vijayanagara Laureate';
+        summary = 'Flawless score! You have mastered every architectural marvel, sacred site, royal delicacy, and living craft in Kala Smriti.';
+      } else if (score >= 6) {
+        rank = 'Royal Heritage Scholar';
+        summary = 'Impressive knowledge of Karnataka’s dynasties, temple architecture, culinary secrets, and GI-tagged traditions.';
+      } else if (score >= 4) {
+        rank = 'Deccan Chronicler';
+        summary = 'Well done! You picked up key highlights across Hampi, Mysore, Vijayapura, and Shivamogga.';
+      }
+
+      resultsRank.textContent = rank;
+      resultsScore.textContent = `Final Score: ${score} / ${questions.length}`;
+      resultsSummary.textContent = summary;
+    }
+
+    nextBtn.addEventListener('click', () => {
+      if (currentIdx < questions.length - 1) {
+        currentIdx += 1;
+        renderQuestion();
+      } else {
+        showResults();
+      }
+    });
+
+    retakeBtn.addEventListener('click', () => {
+      currentIdx = 0;
+      score = 0;
+      renderQuestion();
+    });
+
+    if (askLipiBtn) {
+      askLipiBtn.addEventListener('click', () => {
+        const trigger = document.getElementById('lipiStandingTrigger');
+        if (trigger) trigger.click();
+      });
+    }
+
+    renderQuestion();
+  }
+
 });

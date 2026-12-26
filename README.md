@@ -49,3 +49,12 @@ DigitalHeritage/
 ## 📸 Images
 
 The portal uses Unsplash images via URL. For production, download and serve them locally for better performance.
+
+## 🌍 UN Sustainable Development Goals (SDG) Alignment
+
+Kala Smriti (DigitalHeritage) demonstrates both technical innovation and measurable social and cultural impact across four UN SDGs:
+
+- **Primary Goal — SDG 11 (Sustainable Cities and Communities):** Preserving Karnataka's historical monuments and cultural heritage through digital documentation and interactive 3D visualization.
+- **Major Supporting Goal — SDG 4 (Quality Education):** Promoting interactive learning about Karnataka's history, architecture, traditional arts, and culture.
+- **Major Supporting Goal — SDG 9 (Industry, Innovation and Infrastructure):** Using AI (Lipi AI), 3D modelling (Three.js GLB assets), and digital web technologies for heritage preservation and documentation.
+- **Supporting Goal — SDG 8 (Decent Work and Economic Growth):** Promoting cultural tourism and creating awareness about traditional artisans, GI-tagged crafts, and regional culture.

@@ -4978,3 +4978,33 @@ body.is-skeleton-loading .royal-navbar .nav-item-link::after {
     grid-template-columns: 1fr;
   }
 }
+
+/* ══════════════════════════════════════════════════════════════
+   PERFORMANCE & GPU OPTIMIZATIONS (SMOOTH 60FPS SCROLLING)
+   ══════════════════════════════════════════════════════════════ */
+.ks-scroll-progress {
+  width: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
+}
+
+/* Pause all Lipi chatbot keyframe animations when the chat window is closed */
+.chatbot-glass-window:not(.open):not(.closing) * {
+  animation-play-state: paused !important;
+}
+
+.chatbot-glass-window:not(.open):not(.closing) .dust,
+.chatbot-glass-window:not(.open):not(.closing) .burst {
+  display: none;
+}
+
+/* Skip off-screen layout & paint work for below-the-fold sections */
+#heritage,
+#food,
+#crafts,
+#heritageQuiz,
+#royalFooter {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 720px;
+}

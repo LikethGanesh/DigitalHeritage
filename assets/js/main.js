@@ -966,9 +966,9 @@ document.addEventListener('DOMContentLoaded', () => {
     monCamera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
     monCamera.position.set(2.8, 2.2, 5.2);
 
-    monRenderer = new THREE.WebGLRenderer({ canvas: monumentCanvas, alpha: true, antialias: true });
+    monRenderer = new THREE.WebGLRenderer({ canvas: monumentCanvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
     monRenderer.setSize(width, height);
-    monRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    monRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
 
     if (typeof THREE.sRGBEncoding !== 'undefined') {
       monRenderer.outputEncoding = THREE.sRGBEncoding;
@@ -1281,9 +1281,26 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
+    // Pause 3D rendering when #monuments3d is scrolled off-screen or tab is hidden
+    let isMonumentVisible = true;
+    const monSection = document.getElementById('monuments3d');
+    if (monSection && 'IntersectionObserver' in window) {
+      const visObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            isMonumentVisible = entry.isIntersecting;
+            if (isMonumentVisible) monClock.getDelta();
+          });
+        },
+        { threshold: 0.01, rootMargin: '220px 0px' }
+      );
+      visObserver.observe(monSection);
+    }
+
     // Animation Loop
     function animateMonument() {
       requestAnimationFrame(animateMonument);
+      if (!isMonumentVisible || document.hidden) return;
       const delta = monClock.getDelta();
       if (monMixer && currentModelType === 'waterfall') {
         monMixer.update(delta);
@@ -2584,11 +2601,27 @@ function buildStoneChariotModel(group) {
       })
       .filter(Boolean);
 
-    function onExploreScroll() {
+    let cachedMaxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    let cachedSectionBounds = [];
+
+    function refreshScrollBounds() {
+      cachedMaxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      cachedSectionBounds = trackedSections.map(({ link, el }) => ({
+        link,
+        top: el.offsetTop,
+        bottom: el.offsetTop + el.offsetHeight
+      }));
+    }
+    refreshScrollBounds();
+    window.addEventListener('resize', refreshScrollBounds, { passive: true });
+    window.addEventListener('load', refreshScrollBounds, { passive: true });
+
+    let scrollRafPending = false;
+    function updateExploreScrollFrame() {
+      scrollRafPending = false;
       const scrollTop = window.scrollY;
-      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      const pct = Math.min(100, Math.max(0, (scrollTop / maxScroll) * 100));
-      progressBar.style.width = `${pct.toFixed(2)}%`;
+      const ratio = Math.min(1, Math.max(0, scrollTop / cachedMaxScroll));
+      progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
 
       // Smooth hero backdrop & banner depth parallax while scrolling
       if (scrollTop < window.innerHeight * 1.2) {
@@ -2602,13 +2635,11 @@ function buildStoneChariotModel(group) {
         }
       }
 
-      // Navbar active section scrollspy
+      // Navbar active section scrollspy using cached bounds (zero layout reflow)
       const probeY = scrollTop + window.innerHeight * 0.32;
       let activeItem = null;
-      for (const item of trackedSections) {
-        const top = item.el.offsetTop;
-        const bottom = top + item.el.offsetHeight;
-        if (probeY >= top && probeY < bottom) {
+      for (const item of cachedSectionBounds) {
+        if (probeY >= item.top && probeY < item.bottom) {
           activeItem = item;
           break;
         }
@@ -2619,8 +2650,15 @@ function buildStoneChariotModel(group) {
       }
     }
 
+    function onExploreScroll() {
+      if (!scrollRafPending) {
+        scrollRafPending = true;
+        requestAnimationFrame(updateExploreScrollFrame);
+      }
+    }
+
     window.addEventListener('scroll', onExploreScroll, { passive: true });
-    onExploreScroll();
+    updateExploreScrollFrame();
 
     // 2. Slow Cinematic Blur-to-Sharp Pop-Up Reveals
     const revealTargets = document.querySelectorAll(
@@ -2661,33 +2699,43 @@ function buildStoneChariotModel(group) {
       revealTargets.forEach((el) => el.classList.add('ks-revealed'));
     }
 
-    // 3. Modern 3D Magnetic Tilt & Cursor Spotlight on Exploration Cards
+    // 3. Modern 3D Magnetic Tilt & Cursor Spotlight on Exploration Cards (rAF-throttled)
     const interactiveCards = document.querySelectorAll('.heritage-monument-card, .delicacy-card, .stat-royal-box');
     interactiveCards.forEach((card) => {
+      let tiltRaf = false;
+      let lastEvt = null;
       card.addEventListener('mousemove', (e) => {
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        const px = (x / rect.width) * 100;
-        const py = (y / rect.height) * 100;
-        const tiltY = ((x / rect.width) - 0.5) * 6;
-        const tiltX = ((y / rect.height) - 0.5) * -6;
+        lastEvt = e;
+        if (tiltRaf) return;
+        tiltRaf = true;
+        requestAnimationFrame(() => {
+          tiltRaf = false;
+          if (!lastEvt) return;
+          const rect = card.getBoundingClientRect();
+          const x = lastEvt.clientX - rect.left;
+          const y = lastEvt.clientY - rect.top;
+          const px = (x / rect.width) * 100;
+          const py = (y / rect.height) * 100;
+          const tiltY = ((x / rect.width) - 0.5) * 6;
+          const tiltX = ((y / rect.height) - 0.5) * -6;
 
-        card.style.setProperty('--mx', `${px.toFixed(1)}%`);
-        card.style.setProperty('--my', `${py.toFixed(1)}%`);
-        card.style.transform = `perspective(900px) rotateX(${tiltX.toFixed(2)}deg) rotateY(${tiltY.toFixed(2)}deg) translate3d(0, -6px, 0) scale(1.014)`;
-      });
+          card.style.setProperty('--mx', `${px.toFixed(1)}%`);
+          card.style.setProperty('--my', `${py.toFixed(1)}%`);
+          card.style.transform = `perspective(900px) rotateX(${tiltX.toFixed(2)}deg) rotateY(${tiltY.toFixed(2)}deg) translate3d(0, -6px, 0) scale(1.014)`;
+        });
+      }, { passive: true });
 
       card.addEventListener('mouseleave', () => {
+        lastEvt = null;
         card.style.transform = '';
       });
     });
 
-    // 4. Ambient Floating Golden Dust Motes
+    // 4. Ambient Floating Golden Dust Motes (lightweight count for smooth 60fps)
     const motesLayer = document.createElement('div');
     motesLayer.className = 'ks-ambient-motes';
     motesLayer.setAttribute('aria-hidden', 'true');
-    for (let i = 0; i < 18; i++) {
+    for (let i = 0; i < 8; i++) {
       const mote = document.createElement('span');
       mote.className = 'ks-mote';
       const size = 3 + Math.random() * 5;

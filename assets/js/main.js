@@ -2054,79 +2054,79 @@ function buildStoneChariotModel(group) {
     {
       keywords: ['hampi', 'chariot', 'stone chariot', 'krishnadevaraya', 'vijayanagara', 'vittala'],
       title: 'Hampi Monuments & Vittala Complex',
-      image: 'assets/images/monuments/hampi_ruins.jpg',
+      image: 'assets/images/monuments/hampi_ruins.webp',
       reply: "<strong>Hampi</strong>, the 14th-century capital of the Vijayanagara Empire and a UNESCO World Heritage site, is famed for the monolithic <strong>Vittala Stone Chariot</strong>, 56 musical pillars, and the Virupaksha Temple along the Tungabhadra River."
     },
     {
       keywords: ['mysore', 'palace', 'amba vilas', 'wadiyar', 'dasara'],
       title: 'Amba Vilas Palace, Mysore',
-      image: 'assets/images/monuments/mysore_palace.jpg',
+      image: 'assets/images/monuments/mysore_palace.webp',
       reply: "<strong>Amba Vilas Palace</strong> in Mysore is the royal seat of the Wadiyar dynasty. Designed by Henry Irwin in magnificent Indo-Saracenic style, it showcases carved rosewood ceilings, Belgian stained glass peacock pavilions, and 97,000 golden incandescent bulbs that ignite the night sky during Dasara."
     },
     {
       keywords: ['gol gumbaz', 'bijapur', 'vijayapura', 'whispering', 'dome', 'adil shahi'],
       title: 'Gol Gumbaz, Vijayapura',
-      image: 'assets/images/monuments/gol_gumbaz.jpg',
+      image: 'assets/images/monuments/gol_gumbaz.webp',
       reply: "<strong>Gol Gumbaz</strong> is the mausoleum of King Mohammed Adil Shah, completed in 1656 CE in Vijayapura. Its colossal 44-meter hemispherical dome is the world's second largest unsupported dome. In its circular Whispering Gallery, even the softest sigh echoes 11 distinct times across 37 meters!"
     },
     {
       keywords: ['hoysala', 'belur', 'halebidu', 'somanathapura', 'unesco', 'chennakeshava'],
       title: 'Chennakeshava Temple, Belur',
-      image: 'assets/images/monuments/belur_chennakeshava.jpg',
+      image: 'assets/images/monuments/belur_chennakeshava.webp',
       reply: "The <strong>Sacred Ensembles of the Hoysalas</strong> (Belur, Halebidu, and Somanathapura) are 2023 UNESCO World Heritage sites. Carved out of soft chloritic soapstone, they feature iconic star-shaped plinths, intricate micro-carved friezes of war elephants, and 42 celestial Madanika bracket sculptures."
     },
     {
       keywords: ['badami', 'cave', 'caves', 'chalukya', 'agastya'],
       title: 'Badami Cave Temples',
-      image: 'assets/images/monuments/badami_caves.jpg',
+      image: 'assets/images/monuments/badami_caves.webp',
       reply: "The <strong>Badami Cave Temples</strong> date to the 6th century CE, carved by the Early Chalukya kings into towering red sandstone cliffs overlooking the sacred Agastya Lake. Cave 1 houses an 18-armed Dancing Shiva Nataraja sculpting 81 classical Bharatanatyam mudras."
     },
     {
       keywords: ['pattadakal', 'aihole', 'cradle of architecture'],
       title: 'Pattadakal UNESCO Temples',
-      image: 'assets/images/monuments/pattadakal.jpg',
+      image: 'assets/images/monuments/pattadakal.webp',
       reply: "<strong>Pattadakal</strong> is a UNESCO World Heritage site along the Malaprabha River where Early Chalukyan kings were crowned. It showcases a harmonious blend of Northern Nagara and Southern Dravidian temple vimanas. Nearby <strong>Aihole</strong>, with over 120 temples, is celebrated as the 'Cradle of Hindu Rock Architecture'."
     },
     {
       keywords: ['shravanabelagola', 'bahubali', 'gommateshwara', 'jain', 'chavundaraya'],
       title: 'Gommateshwara Bahubali Monolith',
-      image: 'assets/images/monuments/shravanabelagola.jpg',
+      image: 'assets/images/monuments/shravanabelagola.webp',
       reply: "The <strong>Gommateshwara Bahubali Monolith</strong> at Shravanabelagola stands 57 feet high atop Vindhyagiri Hill. Carved from a single block of grey granite in 981 CE by Ganga dynasty commander Chavundaraya, it is the world's tallest monolithic statue, venerated during the 12-yearly Mahamastakabhisheka."
     },
     {
       keywords: ['jog falls', 'waterfall', 'sharavathi'],
       title: 'Jog Falls, Shivamogga',
-      image: 'assets/images/monuments/jog_falls.jpg',
+      image: 'assets/images/monuments/jog_falls.webp',
       reply: "<strong>Jog Falls</strong> on the Sharavathi River in Shivamogga is India's second-highest plunge waterfall (253 meters), cascading in four dramatic streams: Raja, Rani, Roarer, and Rocket."
     },
     {
       keywords: ['murudeshwar', 'shiva', 'uttara kannada'],
       title: 'Murudeshwar Temple & Shiva Statue',
-      image: 'assets/images/monuments/murudeshwar.jpg',
+      image: 'assets/images/monuments/murudeshwar.webp',
       reply: "<strong>Murudeshwar</strong> on the Arabian Sea coast features the world's second-tallest Shiva statue (123 feet) and a 20-story Raja Gopura overlooking Kanduka Hill."
     },
     {
       keywords: ['chitradurga', 'fort', 'onake obavva', 'seven round'],
       title: 'Chitradurga Stone Fortress',
-      image: 'assets/images/monuments/chitradurga_fort.jpg',
+      image: 'assets/images/monuments/chitradurga_fort.webp',
       reply: "<strong>Chitradurga Fort</strong> (the 'Stone Fortress') features seven concentric fortified walls (Yelu Suttina Kote), 19 gateways, 38 postern gates, and ingenious rainwater harvesting systems. It is immortalized by heroine Onake Obavva, who defended the fort against invading forces using a wooden pestle."
     },
     {
       keywords: ['food', 'mysore pak', 'bisi bele', 'dosa', 'peda', 'dish', 'eat', 'cuisine'],
       title: 'Royal Mysore Pak & Heritage Flavors',
-      image: 'assets/images/food/mysore_pak_royal.jpg',
+      image: 'assets/images/food/mysore_pak_royal.webp',
       reply: "Karnataka's culinary traditions are royally revered: melt-in-mouth <strong>Mysore Pak</strong> (crafted in the palace by royal chef Kakasura Madappa), slow-cooked <strong>Bisi Bele Bath</strong>, Dharwad Peda (GI-tagged), Maddur Vada, Benne Dosa, and aromatic filter coffee from the hills of Chikmagalur."
     },
     {
       keywords: ['craft', 'toys', 'silk', 'bidriware', 'channapatna', 'saree'],
       title: 'Channapatna Wooden Toys & Handicrafts',
-      image: 'assets/images/crafts/channapatna_toys.jpg',
+      image: 'assets/images/crafts/channapatna_toys.webp',
       reply: "Master crafts of Karnataka include GI-tagged <strong>Channapatna Wooden Toys</strong> lacquered with non-toxic vegetable dyes, <strong>Mysore Pure Silk</strong> handwoven with pure gold zari, intricate silver-inlaid <strong>Bidriware</strong> from Bidar, and delicate Kasuti hand embroidery."
     },
     {
       keywords: ['yakshagana', 'dance', 'theatre', 'art', 'folklore'],
       title: 'Yakshagana Traditional Theatre Art',
-      image: 'assets/images/crafts/yakshagana.jpg',
+      image: 'assets/images/crafts/yakshagana.webp',
       reply: "<strong>Yakshagana</strong> is Karnataka's traditional coastal and Malnad theatrical art form. It combines dramatic dialogue, thunderous chande beats, elaborate facial makeup, towering headdresses (Muguta), and energetic spinning footwork depicting tales from the Mahabharata and Ramayana."
     }
   ];

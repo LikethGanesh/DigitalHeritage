@@ -4588,7 +4588,7 @@ body.is-skeleton-loading .royal-navbar .nav-item-link::after {
   inset: -3%;
   background:
     linear-gradient(180deg, rgba(28, 13, 11, 0.35) 0%, rgba(28, 13, 11, 0.2) 50%, rgba(28, 13, 11, 0.45) 100%),
-    url('../images/hampi_ui_background.jpg') center center / cover no-repeat;
+    url('../images/hampi_ui_background.webp') center center / cover no-repeat;
   will-change: transform;
   animation: ksTempleBreath 28s ease-in-out infinite alternate;
 }

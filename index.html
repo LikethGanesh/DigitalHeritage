@@ -407,7 +407,7 @@
     <a href="#heritage" class="mobile-drawer-link">🛕 Sacred Sites</a>
     <a href="#food" class="mobile-drawer-link">🍲 Royal Flavours</a>
     <a href="#crafts" class="mobile-drawer-link">🎭 Arts &amp; Lore</a>
-    <a href="#hero" class="mobile-drawer-link" onclick="document.getElementById('lipiToggleBtn')?.click()">✍️ Ask Lipi AI</a>
+    <a href="#hero" class="mobile-drawer-link" onclick="document.getElementById('lipiStandingTrigger')?.click()">✍️ Ask Lipi AI</a>
   </nav>
 
   <!-- ══════════════════════════════════════════════════════════════
@@ -1233,28 +1233,32 @@
             </div>
           </a>
           <p class="footer-brand-desc">
-            An interactive digital heritage archive honoring Karnataka's golden dynasties, sacred stone temples, living traditions, and architectural marvels.
+            An interactive digital heritage archive honoring Karnataka's golden dynasties, sacred stone temples, living traditions, and 3D architectural marvels.
           </p>
           <div class="footer-stats-pills">
-            <span class="footer-stat-pill">31 Districts</span>
-            <span class="footer-stat-pill">3 UNESCO Sites</span>
-            <span class="footer-stat-pill">3D GLB Archive</span>
+            <a href="#map" class="footer-stat-pill">31 Districts</a>
+            <a href="#heritage" class="footer-stat-pill">3 UNESCO Sites</a>
+            <a href="#monuments3d" class="footer-stat-pill">4 3D Models</a>
+            <a href="#heritageQuiz" class="footer-stat-pill">8-Q Quiz</a>
           </div>
         </div>
 
         <div class="footer-action-panel">
-          <div class="footer-action-kicker">Interactive Experience</div>
+          <div class="footer-action-kicker">✦ Interactive Experience</div>
           <h3 class="footer-action-title">Continue Your Journey</h3>
           <p class="footer-action-copy">
-            Revisit the cinematic prologue, converse with Lipi AI in Kannada or English, or return to the grand courtyard.
+            Revisit the cinematic prologue, chat with Lipi AI, test your knowledge in the quiz, or return to the grand courtyard.
           </p>
           <div class="footer-action-buttons">
-            <button type="button" class="footer-pill-btn primary" onclick="document.getElementById('introPillBtn')?.click()">
+            <button type="button" class="footer-pill-btn primary" id="footerWatchIntroBtn">
               <span>▶ Watch Intro</span>
             </button>
-            <button type="button" class="footer-pill-btn" onclick="document.getElementById('lipiToggleBtn')?.click()">
+            <button type="button" class="footer-pill-btn" id="footerAskLipiBtn">
               <span>✦ Ask Lipi AI</span>
             </button>
+            <a href="#heritageQuiz" class="footer-pill-btn">
+              <span>🏆 Take Quiz</span>
+            </a>
             <a href="#hero" class="footer-pill-btn">
               <span>↑ Top</span>
             </a>
@@ -1264,34 +1268,32 @@
 
       <div class="footer-nav-matrix">
         <div class="footer-nav-col">
-          <div class="footer-col-title">Monuments</div>
+          <div class="footer-col-title">3D Monuments</div>
           <ul class="footer-links-list">
-            <li><a href="#monuments3d" class="footer-link">Vittala Stone Chariot</a></li>
-            <li><a href="#monuments3d" class="footer-link">Amba Vilas Palace</a></li>
-            <li><a href="#monuments3d" class="footer-link">Gol Gumbaz Dome</a></li>
-            <li><a href="#heritage" class="footer-link">Badami Cave Temples</a></li>
-            <li><a href="#heritage" class="footer-link">Belur Chennakeshava</a></li>
+            <li><a href="#monuments3d" class="footer-link" data-footer-model="chariot">Vittala Stone Chariot</a></li>
+            <li><a href="#monuments3d" class="footer-link" data-footer-model="palace">Amba Vilas Palace</a></li>
+            <li><a href="#monuments3d" class="footer-link" data-footer-model="dome">Gol Gumbaz Dome</a></li>
+            <li><a href="#monuments3d" class="footer-link" data-footer-model="waterfall">Jog Falls Diorama</a></li>
           </ul>
         </div>
 
         <div class="footer-nav-col">
-          <div class="footer-col-title">Culture &amp; Living</div>
-          <ul class="footer-links-list">
-            <li><a href="#food" class="footer-link">Royal Mysore Pak</a></li>
-            <li><a href="#food" class="footer-link">Bisi Bele Bath</a></li>
-            <li><a href="#crafts" class="footer-link">Kinhal Lacquered Woodcraft</a></li>
-            <li><a href="#crafts" class="footer-link">Mysore Pure Silk</a></li>
-            <li><a href="#crafts" class="footer-link">Bidriware Metalwork</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-nav-col">
-          <div class="footer-col-title">UNESCO Sites</div>
+          <div class="footer-col-title">Sacred &amp; UNESCO</div>
           <ul class="footer-links-list">
             <li><a href="#heritage" class="footer-link">Hampi Monuments (1986)</a></li>
             <li><a href="#heritage" class="footer-link">Pattadakal Temples (1987)</a></li>
             <li><a href="#heritage" class="footer-link">Hoysala Ensembles (2023)</a></li>
-            <li><a href="#heritage" class="footer-link">Western Ghats Forests</a></li>
+            <li><a href="#heritage" class="footer-link">Badami &amp; Belur Temples</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-nav-col">
+          <div class="footer-col-title">Flavours &amp; Crafts</div>
+          <ul class="footer-links-list">
+            <li><a href="#food" class="footer-link">Royal Mysore Pak</a></li>
+            <li><a href="#food" class="footer-link">Bisi Bele Bath</a></li>
+            <li><a href="#crafts" class="footer-link">Channapatna Wooden Toys</a></li>
+            <li><a href="#crafts" class="footer-link">Mysore Silk &amp; Bidriware</a></li>
           </ul>
         </div>
 
@@ -1301,8 +1303,6 @@
             <li><a href="#monuments3d" class="footer-link">3D Architectural Engine</a></li>
             <li><a href="#map" class="footer-link">Geo-Cultural Map</a></li>
             <li><a href="#heritage" class="footer-link">Sacred Sites Gallery</a></li>
-            <li><a href="#food" class="footer-link">Royal Gastronomy</a></li>
-            <li><a href="#crafts" class="footer-link">GI-Tagged Handicrafts</a></li>
             <li><a href="#heritageQuiz" class="footer-link">Heritage Knowledge Quiz</a></li>
           </ul>
         </div>

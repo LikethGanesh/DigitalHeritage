@@ -31,25 +31,159 @@
       border-bottom: 1px solid rgba(217, 169, 89, 0.28);
     }
 
-    .region-back-btn {
+    .region-back-btn,
+    .region-btn {
+      position: relative;
+      overflow: hidden;
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      padding: 0.55rem 1.2rem;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.66rem 1.35rem;
       border-radius: 999px;
-      border: 1px solid rgba(217, 169, 89, 0.45);
-      background: rgba(62, 31, 20, 0.84);
-      color: #ffe6a3;
+      border: 1.5px solid rgba(217, 169, 89, 0.55);
+      background: linear-gradient(145deg, rgba(72, 35, 22, 0.92), rgba(40, 18, 12, 0.95));
+      color: #ffe8ad;
       text-decoration: none;
-      font-size: 0.88rem;
-      font-weight: 600;
-      transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 232, 185, 0.18);
+      transition: transform 0.25s cubic-bezier(0.2, 1.3, 0.4, 1), box-shadow 0.25s ease, border-color 0.25s ease, background 0.25s ease;
     }
 
-    .region-back-btn:hover {
-      transform: translateY(-1px);
-      background: rgba(217, 169, 89, 0.22);
-      border-color: #f3d27a;
+    .region-back-btn::after,
+    .region-btn::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 32%, rgba(255, 236, 179, 0.26) 50%, transparent 68%) no-repeat;
+      background-size: 230% 100%;
+      background-position: 160% 0;
+      transition: background-position 0.65s ease;
+      pointer-events: none;
+    }
+
+    .region-back-btn:hover,
+    .region-btn:hover {
+      transform: translateY(-2px) scale(1.02);
+      border-color: #f7d983;
+      box-shadow: 0 12px 28px rgba(212, 175, 55, 0.28), inset 0 1px 0 rgba(255, 240, 200, 0.3);
+    }
+
+    .region-back-btn:hover::after,
+    .region-btn:hover::after {
+      background-position: -60% 0;
+    }
+
+    .region-back-btn:active,
+    .region-btn:active {
+      transform: scale(0.96);
+    }
+
+    .region-btn--primary {
+      background: linear-gradient(135deg, #f5d682, #d4a438);
+      color: #24110c;
+      border-color: #ffe8ad;
+      box-shadow: 0 10px 26px rgba(212, 175, 55, 0.32);
+    }
+
+    .region-btn--primary:hover {
+      background: linear-gradient(135deg, #ffe29a, #e2b446);
+      color: #1a0b07;
+      box-shadow: 0 14px 32px rgba(212, 175, 55, 0.44);
+    }
+
+    .region-btn-arrow {
+      display: inline-block;
+      transition: transform 0.22s ease;
+    }
+
+    .region-back-btn:hover .region-btn-arrow,
+    .region-btn:hover .region-btn-arrow {
+      transform: translateX(-4px);
+    }
+
+    /* Subpage Entrance & Scroll Animations */
+    @keyframes regionFadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(22px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes regionKickerSweep {
+      0%, 45% { background-position: 150% 0; }
+      80%, 100% { background-position: -50% 0; }
+    }
+
+    .region-frame-shell {
+      animation: regionFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .region-kicker {
+      background-image: linear-gradient(105deg, transparent 38%, rgba(255, 232, 175, 0.22) 50%, transparent 62%);
+      background-size: 240% 100%;
+      animation: regionKickerSweep 4.8s ease-in-out infinite;
+    }
+
+    .region-hero-media img {
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .region-hero-media:hover img {
+      transform: scale(1.04);
+    }
+
+    .region-subcard-img {
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .region-subcard:hover .region-subcard-img {
+      transform: scale(1.05);
+    }
+
+    .region-king-card {
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .region-king-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(243, 210, 122, 0.65);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35);
+    }
+
+    .region-anim-item {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .region-anim-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .region-frame-shell,
+      .region-kicker {
+        animation: none !important;
+      }
+      .region-anim-item {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      .region-back-btn,
+      .region-btn,
+      .region-subcard-img,
+      .region-hero-media img {
+        transition: none;
+      }
     }
 
     /* Unified Single-Frame Dossier Container */
@@ -345,8 +479,9 @@
       </div>
     </a>
 
-    <a href="index.html#map" class="region-back-btn">
-      <span>← Back to Kala Smriti</span>
+    <a href="index.html#map" class="region-btn">
+      <span class="region-btn-arrow">←</span>
+      <span>Back to Kala Smriti</span>
     </a>
   </header>
 
@@ -398,8 +533,14 @@
     </section>
 
     <div class="region-footer-bar">
-      <a href="index.html#map" class="region-back-btn">← Return to Main Page</a>
-      <a href="index.html#heritageQuiz" class="region-back-btn">Test Your Knowledge 🏆</a>
+      <a href="index.html#map" class="region-btn">
+        <span class="region-btn-arrow">←</span>
+        <span>Return to Main Page</span>
+      </a>
+      <a href="index.html#heritageQuiz" class="region-btn region-btn--primary">
+        <span>Test Your Knowledge</span>
+        <span>🏆</span>
+      </a>
     </div>
   </main>
 
@@ -857,6 +998,28 @@
       renderCards('regionLandmarksRow', data.landmarks);
       renderCards('regionFoodRow', data.foods);
       renderCards('regionTraditionsRow', data.traditions);
+
+      // Bidirectional scroll-reveal animations on region dossier cards
+      const animTargets = document.querySelectorAll('.region-king-card, .region-subcard, .region-meta-box');
+      animTargets.forEach((el, i) => {
+        el.classList.add('region-anim-item');
+        el.style.transitionDelay = `${(i % 3) * 70}ms`;
+      });
+
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+            } else {
+              entry.target.classList.remove('is-visible');
+            }
+          });
+        }, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
+        animTargets.forEach((el) => io.observe(el));
+      } else {
+        animTargets.forEach((el) => el.classList.add('is-visible'));
+      }
     })();
   </script>
 </body>

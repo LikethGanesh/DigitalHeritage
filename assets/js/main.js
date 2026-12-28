@@ -492,9 +492,17 @@ document.addEventListener('DOMContentLoaded', () => {
   const wordEl = document.getElementById('word');
   const stopsEl = document.getElementById('stops');
   const skipBtn = document.getElementById('skipPreloaderBtn');
-  let preloaderDismissed = false;
+  let hasVisitedThisSession = false;
+  try {
+    hasVisitedThisSession = sessionStorage.getItem('ks_intro_shown') === '1';
+  } catch (e) {}
+  let preloaderDismissed = hasVisitedThisSession;
   let particleAnimFrame = null;
   let progressRaf = null;
+
+  if (hasVisitedThisSession && stage) {
+    stage.style.display = 'none';
+  }
 
   // Staggered letters for 'Kala Smriti'
   if (stageTitle && stageTitle.children.length === 0) {
@@ -620,6 +628,9 @@ document.addEventListener('DOMContentLoaded', () => {
   function dismissPreloaderAndStart() {
     if (preloaderDismissed) return;
     preloaderDismissed = true;
+    try {
+      sessionStorage.setItem('ks_intro_shown', '1');
+    } catch (e) {}
     if (particleAnimFrame) cancelAnimationFrame(particleAnimFrame);
     if (progressRaf) cancelAnimationFrame(progressRaf);
 
@@ -692,7 +703,9 @@ document.addEventListener('DOMContentLoaded', () => {
       setTimeout(dismissPreloaderAndStart, 400);
     }
   }
-  progressRaf = requestAnimationFrame(progressLoop);
+  if (!hasVisitedThisSession) {
+    progressRaf = requestAnimationFrame(progressLoop);
+  }
 
 
 

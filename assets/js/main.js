@@ -3054,6 +3054,23 @@ function buildStoneChariotModel(group) {
         }
       });
     });
+
+    // Heritage Map region cards -> open dedicated region.html subwebpage
+    document.querySelectorAll('#map .heritage-monument-card[data-region]').forEach((card) => {
+      const openRegion = () => {
+        const slug = card.getAttribute('data-region');
+        if (slug) {
+          window.location.href = `region.html?region=${encodeURIComponent(slug)}`;
+        }
+      };
+      card.addEventListener('click', openRegion);
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openRegion();
+        }
+      });
+    });
   }
 
 });

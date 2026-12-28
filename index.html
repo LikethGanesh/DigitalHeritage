@@ -1113,27 +1113,55 @@
     <div class="heritage-quiz-shell" id="heritageQuizShell">
       <div class="quiz-topbar">
         <div class="quiz-progress-meta">
-          <span class="quiz-step-label" id="quizStepLabel">Question 1 of 8</span>
-          <span class="quiz-category-pill" id="quizCategoryPill">✦ 3D Monuments</span>
+          <span class="quiz-category-pill" id="quizCategoryPill">✦ 3D MONUMENTS · HAMPI</span>
+          <span class="quiz-step-label" id="quizStepLabel">QUESTION 01 OF 08</span>
         </div>
-        <div class="quiz-score-pill" id="quizScorePill">Score: 0 / 8</div>
+        <div class="quiz-score-cluster">
+          <span class="quiz-trophy-badge" aria-hidden="true">🏆</span>
+          <div class="quiz-score-stack">
+            <span class="quiz-score-pill" id="quizScorePill">Score: 0 / 8</span>
+            <span class="quiz-xp-pill" id="quizXpPill">+0 XP</span>
+          </div>
+        </div>
       </div>
 
-      <div class="quiz-progress-track" aria-hidden="true">
-        <div class="quiz-progress-fill" id="quizProgressFill" style="width: 12.5%;"></div>
+      <!-- 8-Step Numbered Progress Timeline -->
+      <div class="quiz-timeline" id="quizTimeline" aria-hidden="true">
+        <div class="quiz-timeline-track">
+          <div class="quiz-timeline-fill" id="quizProgressFill" style="width: 0%;"></div>
+        </div>
+        <div class="quiz-timeline-nodes" id="quizTimelineNodes"></div>
       </div>
 
-      <!-- Active Question View -->
+      <!-- Active Question View (2-Column Archway + Options) -->
       <div class="quiz-question-stage" id="quizQuestionStage">
-        <h3 class="quiz-question-text" id="quizQuestionText"></h3>
-        <div class="quiz-options-grid" id="quizOptionsGrid" role="radiogroup" aria-label="Quiz answer options"></div>
+        <div class="quiz-split-layout">
+          <div class="quiz-archway-col">
+            <div class="quiz-archway-frame">
+              <img id="quizArchwayImg" src="assets/images/monuments/vittala_stone_chariot.webp" alt="Heritage Monument" loading="lazy" decoding="async" />
+              <div class="quiz-archway-ornament" aria-hidden="true"></div>
+              <div class="quiz-archway-footer">
+                <span class="quiz-archway-badge" id="quizArchwayBadge">✦ Heritage Archive</span>
+                <div class="quiz-archway-caption" id="quizArchwayCaption">Vittala Stone Chariot · Hampi</div>
+              </div>
+            </div>
+          </div>
 
-        <div class="quiz-feedback-box" id="quizFeedbackBox" hidden>
-          <div class="quiz-feedback-badge" id="quizFeedbackBadge"></div>
-          <p class="quiz-feedback-text" id="quizFeedbackText"></p>
+          <div class="quiz-content-col">
+            <h3 class="quiz-question-text" id="quizQuestionText"></h3>
+            <div class="quiz-flourish-divider" aria-hidden="true"><span>❦</span></div>
+            <div class="quiz-options-grid" id="quizOptionsGrid" role="radiogroup" aria-label="Quiz answer options"></div>
+
+            <div class="quiz-feedback-box" id="quizFeedbackBox" hidden>
+              <div class="quiz-feedback-badge" id="quizFeedbackBadge"></div>
+              <p class="quiz-feedback-text" id="quizFeedbackText"></p>
+            </div>
+          </div>
         </div>
 
         <div class="quiz-actions-row">
+          <button type="button" class="quiz-prev-btn" id="quizPrevBtn">← Previous Question</button>
+          <div class="quiz-dots-row" id="quizDotsRow" aria-hidden="true"></div>
           <button type="button" class="quiz-next-btn" id="quizNextBtn" hidden>Next Question →</button>
         </div>
       </div>

@@ -773,58 +773,6 @@
       </p>
     </div>
 
-    <!-- Interactive Live Heritage Map & GPS Directions -->
-    <div class="live-heritage-map-shell" id="liveHeritageMapShell">
-      <div class="live-map-toolbar">
-        <div class="live-map-status-wrap">
-          <span class="live-map-dot" aria-hidden="true"></span>
-          <span class="live-map-status" id="mapLocationStatus">Select any heritage site or enable your live location for turn-by-turn directions.</span>
-        </div>
-        <div class="live-map-controls">
-          <button type="button" class="live-map-btn primary" id="locateUserBtn">
-            <span>📍 Use My Live Location</span>
-          </button>
-          <button type="button" class="live-map-btn" id="mapFitAllBtn">
-            <span>🗺️ View All Sites</span>
-          </button>
-        </div>
-      </div>
-
-      <div class="live-map-grid">
-        <div class="live-map-canvas-wrap">
-          <div id="karnatakaLiveMap" aria-label="Interactive Heritage Map of Karnataka"></div>
-        </div>
-
-        <aside class="live-map-sidebar">
-          <div class="live-map-route-card" id="mapRouteSummary">
-            <div class="route-card-header">
-              <img id="routeSiteImg" src="assets/images/monuments/hampi_ruins.webp" alt="Selected Heritage Site" loading="lazy" decoding="async" />
-              <div>
-                <div class="route-card-kicker" id="routeSiteKicker">✦ Vijayanagara · UNESCO 1986</div>
-                <h3 class="route-card-title" id="routeSiteTitle">Hampi (Vittala &amp; Virupaksha)</h3>
-              </div>
-            </div>
-            <div class="route-metrics-row">
-              <div class="route-metric">
-                <span class="route-metric-label">Distance</span>
-                <span class="route-metric-val" id="routeDistanceVal">—</span>
-              </div>
-              <div class="route-metric">
-                <span class="route-metric-label">Est. Drive</span>
-                <span class="route-metric-val" id="routeDurationVal">—</span>
-              </div>
-            </div>
-            <a id="mapDirectionsLink" class="live-map-directions-btn" href="https://www.google.com/maps/dir/?api=1&destination=15.3350,76.4600&travelmode=driving" target="_blank" rel="noopener noreferrer">
-              <span>🧭 Get Live Directions in Google Maps</span>
-            </a>
-          </div>
-
-          <div class="live-map-list-label">Heritage Sites in Karnataka (10)</div>
-          <div class="live-map-site-list" id="mapSiteList" role="listbox" aria-label="Heritage Destinations"></div>
-        </aside>
-      </div>
-    </div>
-
     <div class="heritage-cards-grid">
       <!-- Monument 1 -->
       <article class="heritage-monument-card" data-region="vijayanagara" role="link" tabindex="0" style="cursor: pointer;">

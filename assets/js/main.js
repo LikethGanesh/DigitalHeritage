@@ -3385,6 +3385,223 @@ function buildStoneChariotModel(group) {
         }
       });
     });
+
+    // Live Interactive Heritage Map with User GPS Location & Directions
+    initLiveHeritageMap();
+  }
+
+  function initLiveHeritageMap() {
+    const mapEl = document.getElementById('karnatakaLiveMap');
+    if (!mapEl || typeof L === 'undefined') return;
+
+    const HERITAGE_LOCATIONS = [
+      { id: 'hampi', name: 'Hampi (Vittala & Virupaksha)', kicker: '✦ Vijayanagara · UNESCO 1986', lat: 15.3350, lng: 76.4600, img: 'assets/images/monuments/hampi_ruins.webp' },
+      { id: 'mysore', name: 'Amba Vilas Palace (Mysore)', kicker: '✦ Wadiyar Royal Capital', lat: 12.3052, lng: 76.6552, img: 'assets/images/monuments/mysore_palace.webp' },
+      { id: 'badami', name: 'Badami Cave Temples', kicker: '✦ Bagalkot · Chalukya Cradle', lat: 15.9189, lng: 75.6768, img: 'assets/images/monuments/badami_caves.webp' },
+      { id: 'golgumbaz', name: 'Gol Gumbaz (Vijayapura)', kicker: '✦ Deccan · Whispering Dome', lat: 16.8302, lng: 75.7357, img: 'assets/images/monuments/gol_gumbaz.webp' },
+      { id: 'belur', name: 'Chennakeshava Temple (Belur)', kicker: '✦ Hassan · UNESCO 2023', lat: 13.1623, lng: 75.8606, img: 'assets/images/monuments/belur_chennakeshava.webp' },
+      { id: 'chitradurga', name: 'Chitradurga Fort', kicker: '✦ Seven-Ringed Citadel', lat: 14.2194, lng: 76.3970, img: 'assets/images/monuments/chitradurga_fort.webp' },
+      { id: 'shravanabelagola', name: 'Gommateshwara (Shravanabelagola)', kicker: '✦ 57ft Monolithic Statue', lat: 12.8576, lng: 76.4876, img: 'assets/images/monuments/shravanabelagola.webp' },
+      { id: 'pattadakal', name: 'Pattadakal Temples', kicker: '✦ Bagalkot · UNESCO 1987', lat: 15.9489, lng: 75.8168, img: 'assets/images/monuments/pattadakal.webp' },
+      { id: 'jogfalls', name: 'Jog Falls (Shivamogga)', kicker: '✦ 253m Plunge Waterfall', lat: 14.2294, lng: 74.8124, img: 'assets/images/monuments/jog_falls.webp' },
+      { id: 'murudeshwar', name: 'Murudeshwar Temple', kicker: '✦ Coastal Canara · Arabian Sea', lat: 14.0942, lng: 74.4845, img: 'assets/images/monuments/murudeshwar.webp' }
+    ];
+
+    const map = L.map('karnatakaLiveMap', { scrollWheelZoom: false }).setView([14.75, 75.85], 7);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors',
+      maxZoom: 18
+    }).addTo(map);
+
+    const statusEl = document.getElementById('mapLocationStatus');
+    const locateBtn = document.getElementById('locateUserBtn');
+    const fitAllBtn = document.getElementById('mapFitAllBtn');
+    const siteListEl = document.getElementById('mapSiteList');
+    const routeImg = document.getElementById('routeSiteImg');
+    const routeKicker = document.getElementById('routeSiteKicker');
+    const routeTitle = document.getElementById('routeSiteTitle');
+    const routeDist = document.getElementById('routeDistanceVal');
+    const routeDur = document.getElementById('routeDurationVal');
+    const dirLink = document.getElementById('mapDirectionsLink');
+
+    let userPos = null;
+    let userMarker = null;
+    let routeLayer = null;
+    let selectedId = HERITAGE_LOCATIONS[0].id;
+    const markers = {};
+
+    function haversineKm(lat1, lon1, lat2, lon2) {
+      const R = 6371;
+      const dLat = ((lat2 - lat1) * Math.PI) / 180;
+      const dLon = ((lon2 - lon1) * Math.PI) / 180;
+      const a =
+        Math.sin(dLat / 2) ** 2 +
+        Math.cos((lat1 * Math.PI) / 180) * Math.cos((lat2 * Math.PI) / 180) * Math.sin(dLon / 2) ** 2;
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function formatDriveTime(minutes) {
+      const mins = Math.round(minutes);
+      if (mins < 60) return `${mins} min`;
+      const hrs = Math.floor(mins / 60);
+      const rem = mins % 60;
+      return rem > 0 ? `${hrs} hr ${rem} min` : `${hrs} hr`;
+    }
+
+    function buildMarkerIcon(active) {
+      return L.divIcon({
+        className: '',
+        html: `<div class="ks-map-marker${active ? ' is-active' : ''}"></div>`,
+        iconSize: [28, 28],
+        iconAnchor: [14, 28],
+        popupAnchor: [0, -26]
+      });
+    }
+
+    HERITAGE_LOCATIONS.forEach((site) => {
+      const m = L.marker([site.lat, site.lng], { icon: buildMarkerIcon(site.id === selectedId) }).addTo(map);
+      m.bindPopup(`<strong>${site.name}</strong><br><small>${site.kicker}</small>`);
+      m.on('click', () => selectSite(site.id));
+      markers[site.id] = m;
+    });
+
+    function renderSiteList() {
+      if (!siteListEl) return;
+      const sorted = HERITAGE_LOCATIONS.slice().sort((a, b) => {
+        if (!userPos) return 0;
+        return haversineKm(userPos.lat, userPos.lng, a.lat, a.lng) - haversineKm(userPos.lat, userPos.lng, b.lat, b.lng);
+      });
+
+      siteListEl.innerHTML = sorted.map((site) => {
+        const dist = userPos ? `${Math.round(haversineKm(userPos.lat, userPos.lng, site.lat, site.lng))} km` : 'View';
+        return `
+          <button type="button" class="live-map-site-item${site.id === selectedId ? ' active' : ''}" data-site-id="${site.id}">
+            <span>${site.name}</span>
+            <span class="live-map-site-dist">${dist}</span>
+          </button>
+        `;
+      }).join('');
+
+      siteListEl.querySelectorAll('.live-map-site-item').forEach((btn) => {
+        btn.addEventListener('click', () => selectSite(btn.getAttribute('data-site-id')));
+      });
+    }
+
+    async function drawRouteToSite(site) {
+      if (routeLayer) {
+        map.removeLayer(routeLayer);
+        routeLayer = null;
+      }
+
+      if (!userPos) {
+        if (routeDist) routeDist.textContent = 'Enable GPS';
+        if (routeDur) routeDur.textContent = 'Live Route';
+        if (dirLink) {
+          dirLink.href = `https://www.google.com/maps/dir/?api=1&destination=${site.lat},${site.lng}&travelmode=driving`;
+        }
+        return;
+      }
+
+      if (dirLink) {
+        dirLink.href = `https://www.google.com/maps/dir/?api=1&origin=${userPos.lat},${userPos.lng}&destination=${site.lat},${site.lng}&travelmode=driving`;
+      }
+
+      const straightKm = haversineKm(userPos.lat, userPos.lng, site.lat, site.lng);
+      if (routeDist) routeDist.textContent = `${Math.round(straightKm)} km`;
+      if (routeDur) routeDur.textContent = formatDriveTime((straightKm / 55) * 60);
+
+      try {
+        const url = `https://router.project-osrm.org/route/v1/driving/${userPos.lng},${userPos.lat};${site.lng},${site.lat}?overview=full&geometries=geojson`;
+        const res = await fetch(url);
+        if (res.ok) {
+          const data = await res.json();
+          const route = data.routes && data.routes[0];
+          if (route && route.geometry && route.geometry.coordinates) {
+            const latLngs = route.geometry.coordinates.map(([lon, lat]) => [lat, lon]);
+            routeLayer = L.polyline(latLngs, { color: '#f3d27a', weight: 4, opacity: 0.9 }).addTo(map);
+            map.fitBounds(routeLayer.getBounds(), { padding: [36, 36] });
+            if (routeDist) routeDist.textContent = `${Math.round(route.distance / 1000)} km`;
+            if (routeDur) routeDur.textContent = formatDriveTime(route.duration / 60);
+            return;
+          }
+        }
+      } catch (_) {}
+
+      routeLayer = L.polyline([[userPos.lat, userPos.lng], [site.lat, site.lng]], {
+        color: '#f3d27a',
+        weight: 3,
+        dashArray: '6 8',
+        opacity: 0.85
+      }).addTo(map);
+      map.fitBounds(routeLayer.getBounds(), { padding: [40, 40] });
+    }
+
+    function selectSite(id) {
+      const site = HERITAGE_LOCATIONS.find((s) => s.id === id) || HERITAGE_LOCATIONS[0];
+      selectedId = site.id;
+
+      Object.entries(markers).forEach(([k, m]) => {
+        m.setIcon(buildMarkerIcon(k === selectedId));
+      });
+      markers[selectedId].openPopup();
+
+      if (routeImg) routeImg.src = site.img;
+      if (routeKicker) routeKicker.textContent = site.kicker;
+      if (routeTitle) routeTitle.textContent = site.name;
+
+      renderSiteList();
+      if (!userPos) {
+        map.setView([site.lat, site.lng], 9, { animate: true });
+      }
+      drawRouteToSite(site);
+    }
+
+    if (locateBtn) {
+      locateBtn.addEventListener('click', () => {
+        if (!navigator.geolocation) {
+          if (statusEl) statusEl.textContent = 'Geolocation is not supported by your browser.';
+          return;
+        }
+        if (statusEl) statusEl.textContent = 'Detecting your live GPS location...';
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            userPos = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+            if (userMarker) map.removeLayer(userMarker);
+            userMarker = L.marker([userPos.lat, userPos.lng], {
+              icon: L.divIcon({ className: '', html: '<div class="ks-map-user-marker"></div>', iconSize: [18, 18], iconAnchor: [9, 9] })
+            }).addTo(map).bindPopup('<strong>Your Live Location</strong>');
+
+            if (statusEl) statusEl.textContent = 'Live location connected — sites sorted by nearest distance.';
+            const site = HERITAGE_LOCATIONS.find((s) => s.id === selectedId) || HERITAGE_LOCATIONS[0];
+            renderSiteList();
+            drawRouteToSite(site);
+          },
+          () => {
+            if (statusEl) statusEl.textContent = 'Location permission denied. Using Bengaluru as sample origin for directions.';
+            userPos = { lat: 12.9716, lng: 77.5946 };
+            if (userMarker) map.removeLayer(userMarker);
+            userMarker = L.marker([userPos.lat, userPos.lng], {
+              icon: L.divIcon({ className: '', html: '<div class="ks-map-user-marker"></div>', iconSize: [18, 18], iconAnchor: [9, 9] })
+            }).addTo(map).bindPopup('<strong>Bengaluru (Default Origin)</strong>');
+            const site = HERITAGE_LOCATIONS.find((s) => s.id === selectedId) || HERITAGE_LOCATIONS[0];
+            renderSiteList();
+            drawRouteToSite(site);
+          },
+          { enableHighAccuracy: true, timeout: 10000 }
+        );
+      });
+    }
+
+    if (fitAllBtn) {
+      fitAllBtn.addEventListener('click', () => {
+        const pts = HERITAGE_LOCATIONS.map((s) => [s.lat, s.lng]);
+        if (userPos) pts.push([userPos.lat, userPos.lng]);
+        map.fitBounds(pts, { padding: [32, 32] });
+      });
+    }
+
+    renderSiteList();
+    selectSite(selectedId);
   }
 
 });

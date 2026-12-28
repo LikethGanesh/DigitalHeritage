@@ -4756,6 +4756,289 @@ body.is-skeleton-loading .royal-navbar .nav-item-link::after {
 }
 
 /* ══════════════════════════════════════════════════════════════
+   LIVE INTERACTIVE HERITAGE MAP & GPS DIRECTIONS
+   ══════════════════════════════════════════════════════════════ */
+.live-heritage-map-shell {
+  max-width: 1280px;
+  margin: 0 auto 2.5rem;
+  padding: clamp(1rem, 2.5vw, 1.65rem);
+  border-radius: 24px;
+  background: linear-gradient(165deg, rgba(44, 21, 14, 0.94), rgba(22, 10, 7, 0.97));
+  border: 1.5px solid rgba(212, 175, 55, 0.38);
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 230, 163, 0.1);
+}
+
+.live-map-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.live-map-status-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.88rem;
+  color: #e6d7bb;
+}
+
+.live-map-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 10px #4ade80;
+  flex-shrink: 0;
+}
+
+.live-map-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.live-map-btn {
+  padding: 0.56rem 1.05rem;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  background: rgba(54, 26, 17, 0.85);
+  color: #ffe6a3;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.live-map-btn:hover {
+  transform: translateY(-1px);
+  border-color: #f3d27a;
+}
+
+.live-map-btn.primary {
+  background: linear-gradient(135deg, #f3d27a, #d4af37);
+  color: #24110c;
+  border-color: transparent;
+  box-shadow: 0 6px 18px rgba(212, 175, 55, 0.28);
+}
+
+.live-map-grid {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 1.15rem;
+  align-items: stretch;
+}
+
+.live-map-canvas-wrap {
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1.5px solid rgba(212, 175, 55, 0.35);
+  min-height: 430px;
+  background: #1a0b07;
+}
+
+#karnatakaLiveMap {
+  width: 100%;
+  height: 100%;
+  min-height: 430px;
+}
+
+/* Warm antique-gold dark filter for OSM/Carto map tiles */
+#karnatakaLiveMap .leaflet-tile-pane {
+  filter: sepia(28%) hue-rotate(-14deg) saturate(110%) brightness(0.92) contrast(1.04);
+}
+
+.ks-map-marker {
+  width: 28px;
+  height: 28px;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  background: linear-gradient(135deg, #f5d682, #c88b32);
+  border: 2px solid #24110c;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ks-map-marker.is-active {
+  background: linear-gradient(135deg, #fff0b8, #f59e0b);
+  transform: rotate(-45deg) scale(1.2);
+  box-shadow: 0 0 16px rgba(243, 210, 122, 0.85);
+}
+
+.ks-map-user-marker {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #38bdf8;
+  border: 3px solid #ffffff;
+  box-shadow: 0 0 0 6px rgba(56, 189, 248, 0.35);
+}
+
+.live-map-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.live-map-route-card {
+  padding: 0.95rem;
+  border-radius: 16px;
+  background: rgba(26, 11, 8, 0.86);
+  border: 1px solid rgba(212, 175, 55, 0.34);
+}
+
+.route-card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 0.75rem;
+}
+
+.route-card-header img {
+  width: 60px;
+  height: 60px;
+  border-radius: 12px;
+  object-fit: cover;
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  flex-shrink: 0;
+}
+
+.route-card-kicker {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #d9a959;
+}
+
+.route-card-title {
+  margin: 0.15rem 0 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.08rem;
+  color: #f8edd5;
+}
+
+.route-metrics-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin-bottom: 0.75rem;
+}
+
+.route-metric {
+  padding: 0.5rem 0.7rem;
+  border-radius: 10px;
+  background: rgba(46, 22, 14, 0.72);
+  border: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.route-metric-label {
+  display: block;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #cbb894;
+}
+
+.route-metric-val {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: #ffe6a3;
+}
+
+.live-map-directions-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  width: 100%;
+  padding: 0.66rem 1rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f3d27a, #d4af37);
+  color: #24110c;
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(212, 175, 55, 0.28);
+  transition: transform 0.18s ease, box-shadow 0.2s ease;
+}
+
+.live-map-directions-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(212, 175, 55, 0.42);
+}
+
+.live-map-list-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #d9a959;
+}
+
+.live-map-site-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  max-height: 225px;
+  overflow-y: auto;
+  padding-right: 0.2rem;
+}
+
+.live-map-site-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  width: 100%;
+  text-align: left;
+  padding: 0.56rem 0.78rem;
+  border-radius: 12px;
+  border: 1px solid rgba(212, 175, 55, 0.22);
+  background: rgba(34, 15, 10, 0.72);
+  color: #f4ebd4;
+  font-family: inherit;
+  font-size: 0.84rem;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.live-map-site-item:hover {
+  border-color: rgba(243, 210, 122, 0.65);
+  background: rgba(58, 28, 18, 0.85);
+}
+
+.live-map-site-item.active {
+  border-color: #f3d27a;
+  background: rgba(212, 175, 55, 0.18);
+  color: #ffe8ad;
+  font-weight: 700;
+}
+
+.live-map-site-dist {
+  font-size: 0.76rem;
+  color: #f3d27a;
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .live-map-grid {
+    grid-template-columns: 1fr;
+  }
+  .live-map-canvas-wrap,
+  #karnatakaLiveMap {
+    min-height: 320px;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
    HERITAGE KNOWLEDGE QUIZ SECTION (ORNATE ARCHWAY & TIMELINE UI)
    ══════════════════════════════════════════════════════════════ */
 .heritage-quiz-section {

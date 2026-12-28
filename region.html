@@ -204,7 +204,7 @@
 
     .region-kings-row {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 1rem;
       margin-bottom: 1.5rem;
     }
@@ -241,7 +241,7 @@
 
     .region-cards-row {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 1.15rem;
     }
 
@@ -466,15 +466,9 @@
             },
             {
               img: 'assets/images/food/bisi_bele_bath.webp',
-              kicker: 'Palace Court Classic',
+              kicker: 'Mysore Court Classic',
               title: 'Bisi Bele Bath & Mysore Masala Dosa',
               desc: 'Spiced lentil-rice delicacy and crisp ghee-roasted dosas layered with fiery red garlic chutney and potato palya.'
-            },
-            {
-              img: 'assets/images/food/thatte_idli.webp',
-              kicker: 'Morning Favorite',
-              title: 'Bidadi Thatte Idli & Filter Kaapi',
-              desc: 'Soft plate-sized steamed idlis topped with fresh butter and served beside frothy South Indian brass-filter coffee.'
             }
           ],
           traditions: [
@@ -485,13 +479,7 @@
               desc: 'Lustrous mulberry silk sarees woven with genuine silver and 24-karat gold zari threads originally patronized for royal coronations.'
             },
             {
-              img: 'assets/images/crafts/channapatna_toys.webp',
-              kicker: 'GI-Tagged Toy Heritage',
-              title: 'Channapatna Toys & Dasara Dolls',
-              desc: 'Hand-turned ivory-wood toys colored with natural turmeric and indigo dyes, arranged in traditional Navaratri Gombe displays.'
-            },
-            {
-              img: 'assets/images/crafts/kinhal_craft_royal.webp',
+              img: 'assets/images/monuments/mysore_palace.webp',
               kicker: 'Nada Habba · 10-Day Festival',
               title: 'Mysuru Dasara & Jamboo Savari',
               desc: 'Grand royal elephant procession carrying the golden howdah through illuminated streets amid folk music and torchlight parades.'
@@ -521,11 +509,6 @@
               era: '1509 – 1529 CE · Golden Age',
               name: 'Emperor Krishnadevaraya',
               note: 'Built the Hazara Rama and Vittala temple halls, patronized Ashtadiggaja poets, and ushered in South India’s renaissance.'
-            },
-            {
-              era: '1542 – 1565 CE · Late Empire',
-              name: 'Aliya Rama Raya',
-              note: 'Expanded royal fortifications and maintained Vijayanagara’s vast global trade in diamonds, horses, and spices.'
             }
           ],
           placesTitle: 'Hampi & Nearest Places to Visit',
@@ -541,52 +524,28 @@
               kicker: 'Vijaya Vittala Complex',
               title: 'Vittala Stone Chariot & Musical Pillars',
               desc: 'A granite Garuda shrine with carved stone wheels surrounded by 56 pillars tuned to emit classical Carnatic musical notes.'
-            },
-            {
-              img: 'assets/images/monuments/chitradurga_fort.webp',
-              kicker: 'Nearest Fortress & Anegundi',
-              title: 'Anegundi & Chitradurga Bastions',
-              desc: 'Ancient river crossings across the Tungabhadra and seven-ringed granite fortresses guarding the central plateau.'
             }
           ],
           foods: [
             {
               img: 'assets/images/food/ragi_mudde_steaming.webp',
-              kicker: 'Heartland Staple',
-              title: 'Ragi Mudde, Jolada Rotti & Bassaru',
-              desc: 'Finger-millet dumplings and crisp jowar flatbreads paired with spiced lentil-green stew, stuffed brinjal ennegayi, and sesame chutney.'
-            },
-            {
-              img: 'assets/images/food/bisi_bele_bath.webp',
-              kicker: 'Temple Feast',
-              title: 'Hampi Temple Huggi & Bisi Bele Bath',
-              desc: 'Fragrant ghee-tempered rice and lentils slow-cooked with roasted spices, curry leaves, and cashews.'
-            },
-            {
-              img: 'assets/images/food/filter_coffee.webp',
-              kicker: 'Morning Ritual',
-              title: 'Brass-Filter Kaapi & Obbattu',
-              desc: 'Frothy South Indian filter coffee served along the Tungabhadra ghats beside sweet cardamom puran poli.'
+              kicker: 'Tungabhadra Staple',
+              title: 'Jolada Rotti, Ragi Mudde & Ennegayi',
+              desc: 'Crisp jowar flatbreads and finger-millet dumplings paired with stuffed brinjal ennegayi, lentil bassaru, and sesame chutney.'
             }
           ],
           traditions: [
             {
               img: 'assets/images/crafts/kinhal_craft_royal.webp',
-              kicker: 'Chitragar Royal Guild',
+              kicker: 'Vijayanagara Chitragar Guild',
               title: 'Kinhal Lacquered Woodcraft',
               desc: 'Hand-carved lightwood panels and temple figures painted with natural mineral pigments by Vijayanagara-era artisan lineages.'
             },
             {
-              img: 'assets/images/crafts/ilkal_saree.webp',
-              kicker: 'Regional Handloom',
-              title: 'Ilkal Handloom & Temple Borders',
-              desc: 'Traditional cotton-silk weaves featuring red tope-teni pallus and geometric kasuti motifs worn during Hampi Utsav.'
-            },
-            {
-              img: 'assets/images/crafts/yakshagana.webp',
+              img: 'assets/images/monuments/virupaksha_hampi.webp',
               kicker: 'Annual Heritage Festival',
-              title: 'Hampi Utsav & Classical Dance',
-              desc: 'Annual festival lighting the stone pavilions with classical music, folk theatre, and torchlit processions.'
+              title: 'Hampi Utsav & Rathotsava',
+              desc: 'Annual festival lighting the stone pavilions with classical music, temple chariot processions, and stone-carving showcases.'
             }
           ]
         },
@@ -636,49 +595,25 @@
             },
             {
               img: 'assets/images/monuments/shravanabelagola.webp',
-              kicker: 'Nearest Monolith · Hassan',
+              kicker: 'Hassan District',
               title: 'Gommateshwara, Shravanabelagola',
               desc: 'The 57-foot monolithic granite statue of Bahubali standing serene above 600 rock-cut steps on Vindhyagiri Hill.'
             }
           ],
           foods: [
             {
-              img: 'assets/images/food/thatte_idli.webp',
-              kicker: 'Hassan & Old Mysuru',
-              title: 'Steaming Thatte Idli & Akki Rotti',
-              desc: 'Fluffy plate-sized steamed rice cakes and roasted rice-flour flatbreads served with fresh coconut-coriander chutney.'
-            },
-            {
               img: 'assets/images/food/ragi_mudde_steaming.webp',
-              kicker: 'Countryside Classic',
+              kicker: 'Hassan Countryside',
               title: 'Ragi Mudde & Upsaaru',
               desc: 'Wholesome finger-millet dumplings paired with rustic salted-greens broth, avarekalu beans, and fiery red chili chutney.'
-            },
-            {
-              img: 'assets/images/food/filter_coffee.webp',
-              kicker: 'Neighboring Estates',
-              title: 'Malnad Estate Filter Coffee',
-              desc: 'Single-origin Arabica coffee harvested from the nearby Baba Budan hills, brewed fresh in traditional brass filters.'
             }
           ],
           traditions: [
             {
-              img: 'assets/images/crafts/channapatna_toys.webp',
-              kicker: 'Sculpting Guilds',
-              title: 'Stone Sculpture & Wood Turning',
-              desc: 'Hereditary sthapathis and lacquer-wood artisans preserving centuries-old carving and natural-dye traditions.'
-            },
-            {
-              img: 'assets/images/crafts/mysore_silk.webp',
-              kicker: 'Sacred Festival',
-              title: 'Mahamastakabhisheka & Temple Silk',
-              desc: 'The grand once-in-twelve-years anointing of Bahubali with saffron, milk, and sandalwood amid silk banners.'
-            },
-            {
-              img: 'assets/images/crafts/yakshagana.webp',
-              kicker: 'Temple Arts',
-              title: 'Harikatha & Classical Bharatanatyam',
-              desc: 'Temple courtyards alive with rhythmic mridangam and classical dance inspired by Belur’s madanika sculptures.'
+              img: 'assets/images/monuments/shravanabelagola.webp',
+              kicker: 'Hassan Sacred Festival',
+              title: 'Mahamastakabhisheka',
+              desc: 'The grand once-in-twelve-years anointing of the 57-foot Bahubali monolith with saffron, milk, and sandalwood.'
             }
           ]
         },
@@ -712,65 +647,29 @@
               note: 'Built the iconic turquoise-tiled Bidar Madrasa and turned Bidar into an international seat of astronomy and learning.'
             }
           ],
-          placesTitle: 'Vijayapura, Bidar & Nearest Places',
+          placesTitle: 'Vijayapura & Deccan Landmarks',
           landmarks: [
             {
               img: 'assets/images/monuments/gol_gumbaz.webp',
               kicker: '1656 CE · Vijayapura',
               title: 'Gol Gumbaz & Whispering Gallery',
               desc: 'Its 44-meter dome and circular gallery carry a faint whisper clearly across the hall up to 11 times.'
-            },
-            {
-              img: 'assets/images/monuments/pattadakal.webp',
-              kicker: 'Bijapur Heritage',
-              title: 'Ibrahim Rauza & Bara Kaman',
-              desc: 'Symmetrical mausoleums, slender minarets, and carved basalt pavilions reflecting in serene stone-lined pools.'
-            },
-            {
-              img: 'assets/images/monuments/chitradurga_fort.webp',
-              kicker: '15th C. CE · Bidar',
-              title: 'Bidar Fort & Karez Aqueducts',
-              desc: 'Formidable laterite-and-basalt bastions housing Persian mosaic arches and medieval underground water channels.'
             }
           ],
           foods: [
             {
-              img: 'assets/images/food/dharwad_peda.webp',
-              kicker: 'GI-Tagged Sweet',
-              title: 'Dharwad & Vijayapura Milk Peda',
-              desc: 'Slow-caramelized buffalo-milk fudge dusted with fine sugar, a beloved specialty across northern Karnataka.'
-            },
-            {
               img: 'assets/images/food/ragi_mudde_steaming.webp',
-              kicker: 'Uttara Karnataka Thali',
+              kicker: 'Uttara Karnataka Staple',
               title: 'Jolada Rotti & Ennegayi',
               desc: 'Hand-patted sorghum rotis served with stuffed baby brinjal curry, roasted peanut chutney, and fresh curd.'
-            },
-            {
-              img: 'assets/images/food/bisi_bele_bath.webp',
-              kicker: 'Deccan Spice Craft',
-              title: 'Bidar Tahari & Spiced Rice',
-              desc: 'Aromatic Deccan rice dishes infused with whole cloves, cinnamon, caramelized onions, and saffron.'
             }
           ],
           traditions: [
             {
               img: 'assets/images/crafts/bidriware.webp',
-              kicker: '14th C. CE · GI Tagged',
+              kicker: '14th C. CE · Bidar GI Craft',
               title: 'Bidriware Silver Inlay Metalwork',
-              desc: 'Zinc-copper vessels inlaid with pure silver wire and blackened using mineral soil gathered from inside Bidar Fort.'
-            },
-            {
-              img: 'assets/images/crafts/ilkal_saree.webp',
-              kicker: 'North Karnataka Looms',
-              title: 'Ilkal Handloom & Kasuti Embroidery',
-              desc: 'Hand-woven sarees adorned with intricate geometric stitches depicting temple chariots, lotuses, and peacocks.'
-            },
-            {
-              img: 'assets/images/crafts/kinhal_craft_royal.webp',
-              kicker: 'Deccan Craftsmanship',
-              title: 'Floral Arabesques & Brass Inlay',
-              desc: 'Fine stonework rosettes and carved ornamental lamps crafted across Bidar and Vijayapura.'
+              desc: 'Zinc-copper vessels inlaid with pure silver wire and blackened using mineral soil gathered exclusively from inside Bidar Fort.'
             }
           ]
         },
@@ -817,52 +716,22 @@
               kicker: 'UNESCO 1987 · 22 km from Badami',
               title: 'Pattadakal Virupaksha & Papanatha',
               desc: 'Ten royal sandstone temples showcasing northern Nagara towers and southern Dravidian vimanas side by side.'
-            },
-            {
-              img: 'assets/images/monuments/hampi_ruins.webp',
-              kicker: '5th–8th C. CE · 35 km from Badami',
-              title: 'Aihole Durga & Lad Khan Temples',
-              desc: 'Over 120 experimental stone temples along the Malaprabha River, famed as the cradle of Hindu temple architecture.'
             }
           ],
           foods: [
-            {
-              img: 'assets/images/food/dharwad_peda.webp',
-              kicker: 'North Karnataka Sweet',
-              title: 'Dharwad Peda & Karadantu',
-              desc: 'Rich edible-gum and dry-fruit confections alongside slow-cooked caramelized milk peda.'
-            },
             {
               img: 'assets/images/food/ragi_mudde_steaming.webp',
               kicker: 'Malaprabha Harvest',
               title: 'Jolada Rotti & Kaalu Palya',
               desc: 'Sun-ripened sorghum flatbreads paired with sprouted-gram curries, spicy garlic chutney, and homemade butter.'
-            },
-            {
-              img: 'assets/images/food/filter_coffee.webp',
-              kicker: 'Local Market Favorite',
-              title: 'Girmit, Mirchi & Spiced Tea',
-              desc: 'Crisp puffed-rice girmit tossed with tangy tamarind-spice paste around Badami and Bagalkot markets.'
             }
           ],
           traditions: [
             {
               img: 'assets/images/crafts/ilkal_saree.webp',
-              kicker: 'Bagalkot Heritage',
+              kicker: 'Bagalkot District Looms',
               title: 'Ilkal Sarees & Tope Teni Weave',
               desc: 'Woven right in Bagalkot district using interlocking cotton warp and silk weft, paired with hand-stitched Kasuti patterns.'
-            },
-            {
-              img: 'assets/images/crafts/kinhal_craft_royal.webp',
-              kicker: 'Stone & Wood Reliefs',
-              title: 'Chalukyan Motif Carving',
-              desc: 'Artisans carving mythical makaras, lotus medallions, and flying gandharvas inspired by Badami’s cave ceilings.'
-            },
-            {
-              img: 'assets/images/crafts/yakshagana.webp',
-              kicker: 'Annual Dance Festival',
-              title: 'Chalukya Utsava & Folk Arts',
-              desc: 'Classical dance and dollu kunitha drumming held against the illuminated red cliffs of Badami and Pattadakal.'
             }
           ]
         },
@@ -896,7 +765,7 @@
               note: 'Ruled the Sharavathi-Canara coast for over 50 years, commanding pepper trade near Jog Falls and Honnavar.'
             }
           ],
-          placesTitle: 'Jog Falls, Udupi & Nearest Places',
+          placesTitle: 'Jog Falls, Murudeshwar & Nearest Places',
           landmarks: [
             {
               img: 'assets/images/monuments/jog_falls.webp',
@@ -909,32 +778,14 @@
               kicker: 'Arabian Sea Headland',
               title: 'Murudeshwar & Gokarna Shrines',
               desc: 'A 123-foot coastal Shiva statue flanked by the sea and a towering 20-story Raja Gopuram near ancient Gokarna.'
-            },
-            {
-              img: 'assets/images/monuments/virupaksha_hampi.webp',
-              kicker: '13th C. CE · Udupi',
-              title: 'Udupi Sri Krishna Matha',
-              desc: 'Revered coastal temple complex famous for Kanakana Kindi, sacred car streets, and unbroken anna prasada feasts.'
             }
           ],
           foods: [
             {
-              img: 'assets/images/food/thatte_idli.webp',
-              kicker: 'Udupi Vegetarian Heritage',
-              title: 'Udupi Neer Dosa, Goli Baje & Idli',
-              desc: 'Delicate lacy rice crepes, crispy mangalore buns, and spiced temple sambar prepared with fresh coastal coconut.'
-            },
-            {
               img: 'assets/images/food/filter_coffee.webp',
               kicker: 'Malnad Mist Hills',
-              title: 'Chikmagalur & Kodagu Filter Coffee',
-              desc: 'Aromatic shade-grown coffee rooted in the 17th-century Baba Budan hills, enjoyed warm amid monsoon rains.'
-            },
-            {
-              img: 'assets/images/food/bisi_bele_bath.webp',
-              kicker: 'Temple Prasada',
-              title: 'Coastal Temple Anna Prasada',
-              desc: 'Wholesome sattvic meals served on fresh plantain leaves with coconut payasa and kokum-spiced rasam.'
+              title: 'Chikmagalur & Malnad Filter Coffee',
+              desc: 'Aromatic shade-grown coffee rooted in the Western Ghats hills, enjoyed warm amid monsoon rains.'
             }
           ],
           traditions: [
@@ -943,18 +794,6 @@
               kicker: 'Coastal Epic Theatre',
               title: 'Yakshagana All-Night Dance Drama',
               desc: 'Dazzling hand-painted facial makeup, towering golden muguta crowns, and thunderous chande-maddale drumming.'
-            },
-            {
-              img: 'assets/images/crafts/mysore_silk.webp',
-              kicker: 'Temple Festivals',
-              title: 'Paryaya & Kambala Traditions',
-              desc: 'Udupi’s biennial Paryaya procession, temple chariot festivals (Rathotsava), and coastal agrarian celebrations.'
-            },
-            {
-              img: 'assets/images/crafts/channapatna_toys.webp',
-              kicker: 'Malnad Craft',
-              title: 'Areca-Leaf, Bamboo & Sandalwood Craft',
-              desc: 'Sustainable rainforest crafts, woven mats, and fragrant sandalwood carvings crafted by Malnad and Karavali artisans.'
             }
           ]
         }
@@ -997,6 +836,12 @@
       function renderCards(containerId, items) {
         const el = document.getElementById(containerId);
         if (!el) return;
+        const block = el.closest('.region-block');
+        if (!items || items.length === 0) {
+          if (block) block.hidden = true;
+          return;
+        }
+        if (block) block.hidden = false;
         el.innerHTML = items.map((item) => `
           <article class="region-subcard">
             <img class="region-subcard-img" src="${item.img}" alt="${item.title}" loading="lazy" decoding="async" />

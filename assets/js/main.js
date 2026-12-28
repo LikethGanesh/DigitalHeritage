@@ -1375,8 +1375,20 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  const intensitySlider = document.getElementById('lightingIntensitySlider');
+  if (intensitySlider) {
+    intensitySlider.addEventListener('input', (e) => {
+      if (monRenderer) {
+        monRenderer.toneMappingExposure = parseFloat(e.target.value) || 1.35;
+      }
+    });
+  }
+
   window.applyLightingMode = function(mode) {
     if (!monAmbLight || !monDirLight || !monPointLight) return;
+
+    const viewport = document.querySelector('.monument-viewport-container');
+    if (viewport) viewport.setAttribute('data-lighting', mode);
 
     if (mode === 'day') {
       monAmbLight.color.setHex(0xfff8f0);
@@ -1387,6 +1399,19 @@ document.addEventListener('DOMContentLoaded', () => {
         monFillLight.color.setHex(0xeef4ff);
         monFillLight.intensity = 1.1;
       }
+      monPointLight.intensity = 0.8;
+      setMaterialMode(false);
+    } else if (mode === 'golden') {
+      monAmbLight.color.setHex(0xffd7a3);
+      monAmbLight.intensity = 1.05;
+      monDirLight.color.setHex(0xff9a3c);
+      monDirLight.intensity = 2.45;
+      if (monFillLight) {
+        monFillLight.color.setHex(0xc26d3a);
+        monFillLight.intensity = 1.15;
+      }
+      monPointLight.color.setHex(0xffb85c);
+      monPointLight.intensity = 1.65;
       setMaterialMode(false);
     } else if (mode === 'night') {
       monAmbLight.color.setHex(0x1a2238);

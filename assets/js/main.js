@@ -3055,8 +3055,8 @@ function buildStoneChariotModel(group) {
       });
     });
 
-    // Heritage Map region cards -> open dedicated region.html subwebpage
-    document.querySelectorAll('#map .heritage-monument-card[data-region]').forEach((card) => {
+    // Heritage Map & Sacred Sites cards -> open dedicated region.html subwebpage
+    document.querySelectorAll('.heritage-monument-card[data-region]').forEach((card) => {
       const openRegion = () => {
         const slug = card.getAttribute('data-region');
         if (slug) {

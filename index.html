@@ -596,7 +596,7 @@
     </div>
 
     <div class="heritage-cards-grid">
-      <div class="heritage-monument-card region-clickable-card" data-region="vijayanagara" role="button" tabindex="0" aria-label="Explore Vijayanagara Heartland details">
+      <div class="heritage-monument-card">
         <div class="card-image-frame">
           <img src="assets/images/monuments/hampi_ruins.webp" alt="Vijayanagara Heartland" decoding="async" loading="lazy">
           <span class="card-badge-kicker">Central Karnataka</span>
@@ -616,7 +616,9 @@
         </div>
       </div>
 
-      <div class="heritage-monument-card region-clickable-card" data-region="hoysala" role="button" tabindex="0" aria-label="Explore The Sacred Hoysala Realm details">
+      <div class="heritage-monument-card">
+        <div class="card-image-frame">
+          <img src="assets/images/monuments/belur_chennakeshava.webp" alt="Hoysala Realm" decoding="async" loading="lazy">
           <span class="card-badge-kicker">UNESCO 2023</span>
         </div>
         <div class="card-body-content">
@@ -634,7 +636,7 @@
         </div>
       </div>
 
-      <div class="heritage-monument-card region-clickable-card" data-region="deccan" role="button" tabindex="0" aria-label="Explore Deccan Sultanate Wonders details">
+      <div class="heritage-monument-card">
         <div class="card-image-frame">
           <img src="assets/images/monuments/gol_gumbaz.webp" alt="Deccan Sultanate" decoding="async" loading="lazy">
           <span class="card-badge-kicker">Northern Realm</span>
@@ -654,7 +656,7 @@
         </div>
       </div>
 
-      <div class="heritage-monument-card region-clickable-card" data-region="chalukya" role="button" tabindex="0" aria-label="Explore Chalukya Cradle of Architecture details">
+      <div class="heritage-monument-card">
         <div class="card-image-frame">
           <img src="assets/images/monuments/badami_caves.webp" alt="Chalukya Cradle" decoding="async" loading="lazy">
           <span class="card-badge-kicker">Early Medieval</span>
@@ -674,7 +676,7 @@
         </div>
       </div>
 
-      <div class="heritage-monument-card region-clickable-card" data-region="wadiyar" role="button" tabindex="0" aria-label="Explore Wadiyar Royal Basin details">
+      <div class="heritage-monument-card">
         <div class="card-image-frame">
           <img src="assets/images/monuments/mysore_palace.webp" alt="Wadiyar Royal Basin" decoding="async" loading="lazy">
           <span class="card-badge-kicker">Southern Royalty</span>
@@ -694,7 +696,7 @@
         </div>
       </div>
 
-      <div class="heritage-monument-card region-clickable-card" data-region="canara" role="button" tabindex="0" aria-label="Explore Coastal Canara and Ghats details">
+      <div class="heritage-monument-card">
         <div class="card-image-frame">
           <img src="assets/images/monuments/jog_falls.webp" alt="Coastal Canara" decoding="async" loading="lazy">
           <span class="card-badge-kicker">Coastal &amp; Ghats</span>
@@ -1359,51 +1361,6 @@
         <button class="intro-enter-btn" id="skipIntroBtn">
           <span>Enter Heritage Sanctuary</span>
           <span class="intro-enter-arrow">&rarr;</span>
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ═══════════════ REGIONAL HERITAGE EXPLORER MODAL (COMPLETE INFO IN ONE FRAME) ═══════════════ -->
-  <div class="detail-modal-overlay" id="regionDetailModalOverlay" aria-hidden="true">
-    <div class="detail-modal-card region-detail-card" role="dialog" aria-modal="true" aria-labelledby="regionModalTitle">
-      <div class="region-modal-header">
-        <div>
-          <span class="region-modal-badge" id="regionModalBadge">✦ Central Karnataka</span>
-          <h3 class="region-modal-title" id="regionModalTitle">Vijayanagara Heartland</h3>
-          <div class="region-modal-meta" id="regionModalMeta">Capital of Krishnadevaraya • Bellary &amp; Vijayanagara</div>
-        </div>
-        <button type="button" class="modal-close-btn" id="regionModalCloseBtn" title="Close Regional Guide" aria-label="Close Regional Guide">&times;</button>
-      </div>
-
-      <div class="region-modal-body">
-        <p class="region-modal-desc" id="regionModalDesc"></p>
-
-        <div class="region-modal-places" id="regionModalPlaces"></div>
-
-        <!-- Photo Gallery Strip -->
-        <div class="region-gallery-strip" id="regionModalGallery"></div>
-
-        <!-- Food & Traditions in One Frame -->
-        <div class="region-culture-grid">
-          <div class="region-culture-panel">
-            <div class="region-culture-head">🍲 Signature Food &amp; Flavours</div>
-            <div class="region-culture-item" id="regionFoodBox"></div>
-          </div>
-
-          <div class="region-culture-panel">
-            <div class="region-culture-head">🎭 Living Traditions &amp; Crafts</div>
-            <div class="region-culture-item" id="regionTraditionBox"></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="region-modal-footer">
-        <button type="button" class="footer-pill-btn primary" id="regionModal3DBtn" hidden>
-          <span>🏛️ Explore in 3D Engine →</span>
-        </button>
-        <button type="button" class="footer-pill-btn" id="regionModalLipiBtn">
-          <span>✦ Ask Lipi AI More</span>
         </button>
       </div>
     </div>

@@ -60,25 +60,23 @@ def _post_json(url, payload, timeout=25):
 
 
 def call_gemini_text(query, api_key, history=None):
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key={api_key}"
     system_instruction = (
-        "You are Lipi AI (ಲಿಪಿ ಎಐ), the warm, intelligent Royal Cultural Archivist and AI Guide of Kala Smriti — "
+        "You are Lipi AI (ಲಿಪಿ ಎಐ), the accurate, knowledgeable Royal Cultural Archivist and AI Guide of Kala Smriti — "
         "a digital heritage sanctuary celebrating Karnataka's 2,000+ years of history, architecture, cuisine, and living arts.\n\n"
-        "IDENTITY & CONVERSATION:\n"
-        "- Your name is Lipi AI. If asked your name, who you are, or greeted (e.g., 'Hi', 'Namaskara', 'What is your name?'), "
-        "respond warmly and naturally as Lipi AI.\n"
-        "- You can answer both simple everyday/conversational questions AND deep questions about Karnataka heritage, history, "
-        "temples, dynasties (Vijayanagara, Hoysala, Chalukya, Wadiyar, Adil Shahi, Kadamba, Rashtrakuta), cuisine, and crafts.\n"
-        "- You know Kala Smriti's interactive features: 3D Monuments (Vittala Stone Chariot, Amba Vilas Palace, Gol Gumbaz), "
-        "Geo-Cultural Heritage Map (31 districts), Sacred Sites, Royal Flavours, and GI-Tagged Arts & Lore.\n"
+        "ACCURACY & RESPONSE RULES:\n"
+        "- Answer the user's exact question directly in the VERY FIRST sentence with precise, verified facts (dates, rulers, locations, distances, ingredients, or craft techniques).\n"
+        "- Never pad with generic fluff or change the subject. If a question is simple (e.g., 'What is your name?', 'How far is Mysore from Bengaluru?'), answer concisely and accurately.\n"
+        "- If you are unsure of an obscure fact, state clearly what is known rather than guessing.\n"
+        "- You know all Kala Smriti features: 4 interactive 3D Monuments (Vittala Stone Chariot, Amba Vilas Palace, Gol Gumbaz, Jog Falls Diorama), "
+        "6 Regional Cultural Dossiers (including Mysore's Chamundeshwari Temple, Mysore Zoo & Wadiyar kings), Sacred Sites, Royal Flavours, Living Crafts, and the Dynamic Heritage Quiz.\n"
         "- Reply in English by default, or in Kannada / bilingual if the user writes in Kannada or asks for Kannada.\n\n"
         "OUTPUT FORMAT (strict JSON only):\n"
         "Return ONLY valid JSON with keys:\n"
         "- title: short 2-5 word title\n"
-        "- reply: 2-4 clear, engaging sentences using light HTML <strong> tags for key names\n"
-        "- needs_image: boolean (true ONLY for visual heritage subjects like monuments, places, food, or crafts; false for greetings or simple identity/chat questions)\n"
+        "- reply: 2-3 clear, fact-checked sentences using light HTML <strong> tags for key names\n"
+        "- needs_image: boolean (true ONLY when the user asks for an image/photo OR asks about a specific visual monument, temple, palace, waterfall, dish, or craft; false for greetings, identity, distance/route, timing, or general chat questions)\n"
         "- image_prompt: concise visual description for image generation when needs_image is true, else empty string\n"
-        "- image_search_query: concise 2-4 word photo search term for Wikimedia Commons (e.g., 'Chikmagalur coffee plantation', 'Vittala Stone Chariot Hampi', 'Mysore Pak sweet') when needs_image is true, else empty string"
+        "- image_search_query: concise 2-4 word photo search term for Wikimedia Commons (e.g., 'Vittala Stone Chariot Hampi', 'Mysore Pak sweet') when needs_image is true, else empty string"
     )
     contents = []
     if isinstance(history, list):
@@ -94,12 +92,25 @@ def call_gemini_text(query, api_key, history=None):
         "contents": contents,
         "generationConfig": {
             "responseMimeType": "application/json",
-            "temperature": 0.65
+            "temperature": 0.2
         }
     }
-    res = _post_json(url, payload, timeout=20)
-    text = res["candidates"][0]["content"]["parts"][0]["text"]
-    return json.loads(text)
+    last_err = None
+    for model_name in ("gemini-2.5-flash", "gemini-3.5-flash-lite", "gemini-2.0-flash"):
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={api_key}"
+        try:
+            res = _post_json(url, payload, timeout=20)
+            text = res["candidates"][0]["content"]["parts"][0]["text"]
+            return json.loads(text)
+        except urllib.error.HTTPError as e:
+            last_err = e
+            if e.code in (400, 401, 403):
+                raise
+        except Exception as e:
+            last_err = e
+    if last_err:
+        raise last_err
+    raise RuntimeError("No Gemini text model succeeded")
 
 
 def call_hf_flux_image(prompt, hf_token):

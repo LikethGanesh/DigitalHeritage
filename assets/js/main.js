@@ -2368,9 +2368,9 @@ function buildStoneChariotModel(group) {
             lipiChatHistory.push({ role: 'user', text: cleanQuery });
             lipiChatHistory.push({ role: 'model', text: apiData.reply });
             const matchedLocal = heritageKnowledge.find(item => item.keywords.some(k => lower.includes(k)));
-            const needsImg = apiData.needs_image !== false;
+            const needsImg = apiData.needs_image === true;
             const fallbackImg = needsImg ? (matchedLocal?.image || '') : '';
-            const primaryImg = apiData.image || fallbackImg;
+            const primaryImg = needsImg ? (apiData.image || fallbackImg) : '';
             const title = apiData.title || cleanQuery;
             lipiQueryCache.set(lower, { cleanAnswer: apiData.reply, primaryImg, pageTitle: title, fallbackImg });
             appendBotAnswerWithImage(apiData.reply, primaryImg, title, fallbackImg);

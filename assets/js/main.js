@@ -3088,7 +3088,7 @@ function buildStoneChariotModel(group) {
       if (cat.includes('chitradurga')) return { img: 'assets/images/monuments/chitradurga_fort.webp', badge: '✦ Granite Citadel', caption: 'Chitradurga Fort' };
       if (cat.includes('channapatna')) return { img: 'assets/images/crafts/channapatna_toys.webp', badge: '✦ GI Toy Craft', caption: 'Channapatna Wooden Toys' };
       if (cat.includes('ksic') || cat.includes('mysore silk')) return { img: 'assets/images/crafts/mysore_silk.webp', badge: '✦ Royal Looms', caption: 'Royal Mysore Silk & Zari' };
-      if (cat.includes('yakshagana')) return { img: 'assets/images/crafts/yakshagana.webp', badge: '✦ Coastal Theatre', caption: 'Yakshagana Folk Drama' };
+      if (cat.includes('yakshagana') || cat.includes('coastal canara') || cat.includes('muguta')) return { img: 'assets/images/crafts/yakshagana.webp', badge: '✦ Coastal Theatre', caption: 'Yakshagana Folk Drama' };
       if (cat.includes('ilkal') || cat.includes('tope teni')) return { img: 'assets/images/crafts/ilkal_saree.webp', badge: '✦ Bagalkot Looms', caption: 'Ilkal Handloom & Kasuti' };
       if (cat.includes('dharwad')) return { img: 'assets/images/food/dharwad_peda.webp', badge: '✦ GI Sweet', caption: 'Dharwad Milk Peda' };
       if (cat.includes('ragi mudde')) return { img: 'assets/images/food/ragi_mudde_steaming.webp', badge: '✦ Rural Staple', caption: 'Ragi Mudde & Bassaru' };

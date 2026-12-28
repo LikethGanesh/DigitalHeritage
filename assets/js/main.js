@@ -3070,6 +3070,31 @@ function buildStoneChariotModel(group) {
     const QUESTIONS_PER_ROUND = 8;
     let lastRoundQuestions = new Set();
     let questions = [];
+    let userAnswers = [];
+
+    function getVisualForQuestion(q) {
+      const cat = (q.category + ' ' + q.question).toLowerCase();
+      if (cat.includes('chariot')) return { img: 'assets/images/monuments/vittala_stone_chariot.webp', badge: '✦ Interactive 3D', caption: 'Vittala Stone Chariot · Hampi' };
+      if (cat.includes('amba vilas') || cat.includes('dasara')) return { img: 'assets/images/monuments/mysore_palace.webp', badge: '✦ Interactive 3D', caption: 'Amba Vilas Palace · Mysore' };
+      if (cat.includes('gol gumbaz')) return { img: 'assets/images/monuments/gol_gumbaz.webp', badge: '✦ Interactive 3D', caption: 'Gol Gumbaz · Vijayapura' };
+      if (cat.includes('jog falls')) return { img: 'assets/images/monuments/jog_falls.webp', badge: '✦ Interactive 3D', caption: 'Jog Falls · Shivamogga' };
+      if (cat.includes('shravanabelagola')) return { img: 'assets/images/monuments/shravanabelagola.webp', badge: '✦ Sacred Monolith', caption: 'Gommateshwara · Shravanabelagola' };
+      if (cat.includes('mysore pak')) return { img: 'assets/images/food/mysore_pak_royal.webp', badge: '✦ Royal Kitchen', caption: 'Royal Mysore Pak · 1935' };
+      if (cat.includes('coffee') || cat.includes('chikmagalur')) return { img: 'assets/images/food/filter_coffee.webp', badge: '✦ Malnad Heritage', caption: 'Chikmagalur Filter Coffee' };
+      if (cat.includes('bidriware')) return { img: 'assets/images/crafts/bidriware.webp', badge: '✦ GI Craft · Bidar', caption: 'Bidriware Silver Inlay' };
+      if (cat.includes('badami')) return { img: 'assets/images/monuments/badami_caves.webp', badge: '✦ Rock-Cut Heritage', caption: 'Badami Cave Temples' };
+      if (cat.includes('pattadakal')) return { img: 'assets/images/monuments/pattadakal.webp', badge: '✦ UNESCO 1987', caption: 'Pattadakal Temples' };
+      if (cat.includes('belur')) return { img: 'assets/images/monuments/belur_chennakeshava.webp', badge: '✦ UNESCO 2023', caption: 'Chennakeshava Temple · Belur' };
+      if (cat.includes('chitradurga')) return { img: 'assets/images/monuments/chitradurga_fort.webp', badge: '✦ Granite Citadel', caption: 'Chitradurga Fort' };
+      if (cat.includes('channapatna')) return { img: 'assets/images/crafts/channapatna_toys.webp', badge: '✦ GI Toy Craft', caption: 'Channapatna Wooden Toys' };
+      if (cat.includes('ksic') || cat.includes('mysore silk')) return { img: 'assets/images/crafts/mysore_silk.webp', badge: '✦ Royal Looms', caption: 'Royal Mysore Silk & Zari' };
+      if (cat.includes('yakshagana')) return { img: 'assets/images/crafts/yakshagana.webp', badge: '✦ Coastal Theatre', caption: 'Yakshagana Folk Drama' };
+      if (cat.includes('ilkal') || cat.includes('tope teni')) return { img: 'assets/images/crafts/ilkal_saree.webp', badge: '✦ Bagalkot Looms', caption: 'Ilkal Handloom & Kasuti' };
+      if (cat.includes('dharwad')) return { img: 'assets/images/food/dharwad_peda.webp', badge: '✦ GI Sweet', caption: 'Dharwad Milk Peda' };
+      if (cat.includes('ragi mudde')) return { img: 'assets/images/food/ragi_mudde_steaming.webp', badge: '✦ Rural Staple', caption: 'Ragi Mudde & Bassaru' };
+      if (cat.includes('kinhal')) return { img: 'assets/images/crafts/kinhal_craft_royal.webp', badge: '✦ Chitragar Guild', caption: 'Kinhal Lacquered Woodcraft' };
+      return { img: 'assets/images/monuments/hampi_ruins.webp', badge: '✦ UNESCO 1986', caption: 'Vijayanagara Heartland · Hampi' };
+    }
 
     function shuffleArray(arr) {
       const copy = arr.slice();
@@ -3085,6 +3110,7 @@ function buildStoneChariotModel(group) {
       const seen = shuffleArray(questionBank.filter((q) => lastRoundQuestions.has(q.question)));
       const picked = [...unseen, ...seen].slice(0, QUESTIONS_PER_ROUND);
       lastRoundQuestions = new Set(picked.map((q) => q.question));
+      userAnswers = new Array(picked.length).fill(null);
 
       questions = picked.map((q) => {
         const indexedOptions = q.options.map((text, idx) => ({
@@ -3092,12 +3118,16 @@ function buildStoneChariotModel(group) {
           isCorrect: idx === q.correct
         }));
         const shuffledOptions = shuffleArray(indexedOptions);
+        const visual = getVisualForQuestion(q);
         return {
           category: q.category,
           question: q.question,
           options: shuffledOptions.map((o) => o.text),
           correct: shuffledOptions.findIndex((o) => o.isCorrect),
-          explanation: q.explanation
+          explanation: q.explanation,
+          image: visual.img,
+          badge: visual.badge,
+          caption: visual.caption
         };
       });
     }
@@ -3107,13 +3137,20 @@ function buildStoneChariotModel(group) {
     const stepLabel = document.getElementById('quizStepLabel');
     const categoryPill = document.getElementById('quizCategoryPill');
     const scorePill = document.getElementById('quizScorePill');
+    const xpPill = document.getElementById('quizXpPill');
     const progressFill = document.getElementById('quizProgressFill');
+    const timelineNodes = document.getElementById('quizTimelineNodes');
+    const dotsRow = document.getElementById('quizDotsRow');
+    const archwayImg = document.getElementById('quizArchwayImg');
+    const archwayBadge = document.getElementById('quizArchwayBadge');
+    const archwayCaption = document.getElementById('quizArchwayCaption');
     const questionStage = document.getElementById('quizQuestionStage');
     const questionText = document.getElementById('quizQuestionText');
     const optionsGrid = document.getElementById('quizOptionsGrid');
     const feedbackBox = document.getElementById('quizFeedbackBox');
     const feedbackBadge = document.getElementById('quizFeedbackBadge');
     const feedbackText = document.getElementById('quizFeedbackText');
+    const prevBtn = document.getElementById('quizPrevBtn');
     const nextBtn = document.getElementById('quizNextBtn');
     const resultsStage = document.getElementById('quizResultsStage');
     const resultsRank = document.getElementById('quizResultsRank');
@@ -3124,11 +3161,54 @@ function buildStoneChariotModel(group) {
 
     let currentIdx = 0;
     let score = 0;
-    let answered = false;
+
+    function updateProgressUI() {
+      const pct = questions.length > 1 ? (currentIdx / (questions.length - 1)) * 100 : 100;
+      if (progressFill) progressFill.style.width = `${pct}%`;
+
+      if (timelineNodes) {
+        timelineNodes.innerHTML = questions.map((_, idx) => {
+          let cls = 'quiz-timeline-node';
+          if (idx === currentIdx) cls += ' is-current';
+          else if (userAnswers[idx] !== null || idx < currentIdx) cls += ' is-done';
+          return `<span class="${cls}">${idx + 1}</span>`;
+        }).join('');
+      }
+
+      if (dotsRow) {
+        dotsRow.innerHTML = questions.map((_, idx) => {
+          let cls = 'quiz-dot';
+          if (idx === currentIdx) cls += ' is-current';
+          else if (userAnswers[idx] !== null || idx < currentIdx) cls += ' is-done';
+          return `<span class="${cls}"></span>`;
+        }).join('');
+      }
+    }
+
+    function applyAnsweredUI(selectedIdx) {
+      const q = questions[currentIdx];
+      const buttons = optionsGrid.querySelectorAll('.quiz-option-btn');
+      const isCorrect = selectedIdx === q.correct;
+
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === q.correct) btn.classList.add('is-correct');
+        else if (idx === selectedIdx) btn.classList.add('is-wrong');
+      });
+
+      feedbackBox.hidden = false;
+      feedbackBox.classList.remove('is-correct', 'is-wrong');
+      feedbackBox.classList.add(isCorrect ? 'is-correct' : 'is-wrong');
+      feedbackBadge.textContent = isCorrect ? '✓ Correct! +100 XP · Heritage Mastered' : '✕ Not quite — Here is what we learned:';
+      feedbackText.textContent = q.explanation;
+
+      nextBtn.textContent = currentIdx === questions.length - 1 ? 'See My Results →' : 'Next Question →';
+      nextBtn.hidden = false;
+    }
 
     function renderQuestion() {
       const q = questions[currentIdx];
-      answered = false;
+      const existingAns = userAnswers[currentIdx];
 
       questionStage.hidden = false;
       resultsStage.hidden = true;
@@ -3136,11 +3216,23 @@ function buildStoneChariotModel(group) {
       feedbackBox.classList.remove('is-correct', 'is-wrong');
       nextBtn.hidden = true;
 
-      stepLabel.textContent = `Question ${currentIdx + 1} of ${questions.length}`;
+      const pad = (n) => String(n).padStart(2, '0');
+      stepLabel.textContent = `QUESTION ${pad(currentIdx + 1)} OF ${pad(questions.length)}`;
       categoryPill.textContent = q.category;
       scorePill.textContent = `Score: ${score} / ${questions.length}`;
-      progressFill.style.width = `${((currentIdx + 1) / questions.length) * 100}%`;
-      questionText.textContent = q.question;
+      if (xpPill) xpPill.textContent = `+${score * 100} XP`;
+      if (prevBtn) prevBtn.disabled = currentIdx === 0;
+
+      if (archwayImg) {
+        archwayImg.src = q.image;
+        archwayImg.alt = q.caption;
+      }
+      if (archwayBadge) archwayBadge.textContent = q.badge;
+      if (archwayCaption) archwayCaption.textContent = q.caption;
+
+      const firstChar = q.question.charAt(0);
+      const restText = q.question.slice(1);
+      questionText.innerHTML = `<span class="quiz-dropcap">${firstChar}</span>${restText}`;
 
       optionsGrid.innerHTML = '';
       const keys = ['A', 'B', 'C', 'D'];
@@ -3152,38 +3244,31 @@ function buildStoneChariotModel(group) {
         btn.addEventListener('click', () => handleAnswer(idx));
         optionsGrid.appendChild(btn);
       });
+
+      if (existingAns !== null) {
+        applyAnsweredUI(existingAns);
+      }
+
+      updateProgressUI();
     }
 
     function handleAnswer(selectedIdx) {
-      if (answered) return;
-      answered = true;
+      if (userAnswers[currentIdx] !== null) return;
+      userAnswers[currentIdx] = selectedIdx;
 
       const q = questions[currentIdx];
-      const buttons = optionsGrid.querySelectorAll('.quiz-option-btn');
-      const isCorrect = selectedIdx === q.correct;
-
-      if (isCorrect) score += 1;
+      if (selectedIdx === q.correct) score += 1;
       scorePill.textContent = `Score: ${score} / ${questions.length}`;
+      if (xpPill) xpPill.textContent = `+${score * 100} XP`;
 
-      buttons.forEach((btn, idx) => {
-        btn.disabled = true;
-        if (idx === q.correct) btn.classList.add('is-correct');
-        else if (idx === selectedIdx) btn.classList.add('is-wrong');
-      });
-
-      feedbackBox.hidden = false;
-      feedbackBox.classList.add(isCorrect ? 'is-correct' : 'is-wrong');
-      feedbackBadge.textContent = isCorrect ? '✓ Correct! Heritage Mastered' : '✕ Not quite — Here is what we learned:';
-      feedbackText.textContent = q.explanation;
-
-      nextBtn.textContent = currentIdx === questions.length - 1 ? 'See My Results →' : 'Next Question →';
-      nextBtn.hidden = false;
+      applyAnsweredUI(selectedIdx);
+      updateProgressUI();
     }
 
     function showResults() {
       questionStage.hidden = true;
       resultsStage.hidden = false;
-      progressFill.style.width = '100%';
+      if (progressFill) progressFill.style.width = '100%';
 
       let rank = 'Karnataka Explorer';
       let summary = 'A great start! Explore the 3D Monuments, Royal Flavours, and Crafts sections again or ask Lipi AI to uncover more stories.';
@@ -3199,8 +3284,17 @@ function buildStoneChariotModel(group) {
       }
 
       resultsRank.textContent = rank;
-      resultsScore.textContent = `Final Score: ${score} / ${questions.length}`;
+      resultsScore.textContent = `Final Score: ${score} / ${questions.length} (${score * 100} XP)`;
       resultsSummary.textContent = summary;
+    }
+
+    if (prevBtn) {
+      prevBtn.addEventListener('click', () => {
+        if (currentIdx > 0) {
+          currentIdx -= 1;
+          renderQuestion();
+        }
+      });
     }
 
     nextBtn.addEventListener('click', () => {

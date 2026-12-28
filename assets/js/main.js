@@ -3056,4 +3056,280 @@ function buildStoneChariotModel(group) {
     });
   }
 
+  // =========================================================================
+  // 13. REGIONAL HERITAGE EXPLORER MODAL (COMPLETE INFO IN ONE FRAME)
+  // =========================================================================
+  initRegionExplorerModal();
+
+  function initRegionExplorerModal() {
+    const overlay = document.getElementById('regionDetailModalOverlay');
+    if (!overlay) return;
+
+    const badgeEl = document.getElementById('regionModalBadge');
+    const titleEl = document.getElementById('regionModalTitle');
+    const metaEl = document.getElementById('regionModalMeta');
+    const descEl = document.getElementById('regionModalDesc');
+    const placesEl = document.getElementById('regionModalPlaces');
+    const galleryEl = document.getElementById('regionModalGallery');
+    const foodBoxEl = document.getElementById('regionFoodBox');
+    const traditionBoxEl = document.getElementById('regionTraditionBox');
+    const closeBtn = document.getElementById('regionModalCloseBtn');
+    const view3DBtn = document.getElementById('regionModal3DBtn');
+    const askLipiBtn = document.getElementById('regionModalLipiBtn');
+
+    const regionData = {
+      vijayanagara: {
+        badge: '✦ Central Karnataka',
+        title: 'Vijayanagara Heartland',
+        meta: 'Capital of Krishnadevaraya • Bellary & Vijayanagara',
+        desc: 'Along the sacred Tungabhadra river, Hampi rose as one of the richest cities in the 16th-century world under the Vijayanagara Empire. More than 1,600 granite temples, royal enclosures, stepped pushkaranis, and musical pillar halls survive across 41 square kilometers of boulder-strewn hills.',
+        places: ['Hampi UNESCO Site', 'Vijaya Vittala Temple', 'Virupaksha Bazaar', 'Anegundi', 'Sandur'],
+        gallery: [
+          { src: 'assets/images/monuments/hampi_ruins.webp', caption: 'Hampi Granite Landscapes' },
+          { src: 'assets/images/monuments/virupaksha_hampi.webp', caption: 'Sri Virupaksha Gopuram' },
+          { src: 'assets/images/monuments/chitradurga_fort.webp', caption: 'Deccan Stone Ramparts' }
+        ],
+        food: {
+          img: 'assets/images/food/ragi_mudde_steaming.webp?v=2',
+          name: 'Ragi Mudde, Bassaru & Jolada Rotti',
+          desc: 'Wholesome millet staples paired with spicy herb-lentil bassaru, roasted brinjal ennegayi, and jaggery obbattu served in temple towns.'
+        },
+        tradition: {
+          img: 'assets/images/crafts/kinhal_craft_royal.webp?v=2',
+          name: 'Kinhal Woodcraft & Virupaksha Rathotsava',
+          desc: 'Royal Chitragar artisans descended from Hampi temple painters craft lacquered Kinhal wood figures alongside grand chariot processions and Purandara Dasa music.'
+        },
+        model3d: 'chariot',
+        lipiQuery: 'Tell me about the history, food, and traditions of Vijayanagara Heartland in Hampi'
+      },
+      hoysala: {
+        badge: '✦ UNESCO 2023',
+        title: 'The Sacred Hoysala Realm',
+        meta: 'Chloritic Schist Mastery • Hassan & Mandya',
+        desc: 'Inscribed as a UNESCO World Heritage ensemble in 2023, the Sacred Ensembles of the Hoysalas showcase stellate (star-shaped) soapstone temples carved by master sculptors under Vishnuvardhana and Ballala II, famous for lathe-turned pillars and mirror-like Madanika brackets.',
+        places: ['Belur Chennakeshava', 'Halebidu Hoysaleswara', 'Somanathapura', 'Shravanabelagola'],
+        gallery: [
+          { src: 'assets/images/monuments/belur_chennakeshava.webp', caption: 'Belur Chennakeshava Temple' },
+          { src: 'assets/images/monuments/shravanabelagola.webp', caption: '57-ft Gommateshwara Monolith' },
+          { src: 'assets/images/monuments/somanathapura.webp', caption: 'Somanathapura Trikuta' }
+        ],
+        food: {
+          img: 'assets/images/food/thatte_idli.webp',
+          name: 'Malnad Akki Rotti & Thatte Idli',
+          desc: 'Steaming plate-sized fermented rice idlis, crispy rice-flour akki rotti with fresh butter, and fragrant coconut-jaggery kayi holige.'
+        },
+        tradition: {
+          img: 'assets/images/crafts/channapatna_toys.webp',
+          name: 'Mahamastakabhisheka & Stone Shilpakala',
+          desc: 'Once-in-12-years sacred anointing of Bahubali at Shravanabelagola, paired with classical Hoysala soapstone sculpting and doll crafting.'
+        },
+        model3d: null,
+        lipiQuery: 'Tell me about the Sacred Hoysala Realm temples, food, and traditions'
+      },
+      deccan: {
+        badge: '✦ Northern Realm',
+        title: 'Deccan Sultanate Wonders',
+        meta: 'Adil Shahi & Bahmani • Vijayapura & Bidar',
+        desc: 'Across North Karnataka’s basalt plateau, the Adil Shahi and Bahmani dynasties engineered monumental domes, Persian-inspired arched madrasas, and acoustic marvels like Gol Gumbaz—whose 44-meter unsupported dome carries whispers 11 times.',
+        places: ['Gol Gumbaz', 'Ibrahim Rauza', 'Bidar Fort', 'Mahmud Gawan Madrasa', 'Kalaburagi'],
+        gallery: [
+          { src: 'assets/images/monuments/gol_gumbaz.webp', caption: 'Gol Gumbaz Whispering Dome' },
+          { src: 'assets/images/monuments/badami_caves.webp', caption: 'Northern Deccan Cliffs' },
+          { src: 'assets/images/crafts/bidriware.webp', caption: 'Bidar Silver Inlay Heritage' }
+        ],
+        food: {
+          img: 'assets/images/food/dharwad_peda.webp',
+          name: 'Dharwad Peda & Jolada Rotti Meals',
+          desc: 'Slow-caramelized buffalo-milk pedas, crisp sorghum bhakri, stuffed brinjal curry, and fiery North Karnataka shenga chutney.'
+        },
+        tradition: {
+          img: 'assets/images/crafts/bidriware.webp',
+          name: 'Bidriware Silver Inlay & Ilkal Looms',
+          desc: '14th-century zinc-copper vessels inlaid with pure silver wire and blackened using mineral soil gathered from inside Bidar Fort ramparts.'
+        },
+        model3d: 'dome',
+        lipiQuery: 'Tell me about Deccan Sultanate architecture, Gol Gumbaz, food, and Bidriware'
+      },
+      chalukya: {
+        badge: '✦ Early Medieval',
+        title: 'Chalukya Cradle of Architecture',
+        meta: 'Rock-Cut Sanctuaries • Bagalkot & Malaprabha',
+        desc: 'The Badami Chalukyas transformed red sandstone cliffs around Agastya Lake into ornate Hindu and Jain cave sanctuaries, and pioneered the Vesara fusion of North Nagara and South Dravida temple spires at UNESCO-listed Pattadakal and Aihole.',
+        places: ['Badami Cave Temples', 'Pattadakal UNESCO', 'Aihole Durga Temple', 'Agastya Lake'],
+        gallery: [
+          { src: 'assets/images/monuments/badami_caves.webp', caption: 'Badami Sandstone Caves' },
+          { src: 'assets/images/monuments/pattadakal.webp', caption: 'Pattadakal Coronation Complex' },
+          { src: 'assets/images/crafts/ilkal_saree.webp', caption: 'Bagalkot Weaving Guilds' }
+        ],
+        food: {
+          img: 'assets/images/food/bisi_bele_bath.webp',
+          name: 'Kharabath, Khichdi & Girmit',
+          desc: 'Aromatic spiced rice-lentil dishes, puffed-rice street girmit with mirchi bajji, and sesame-stuffed holige.'
+        },
+        tradition: {
+          img: 'assets/images/crafts/ilkal_saree.webp',
+          name: 'Ilkal Tope Teni Handloom & Kasuti',
+          desc: 'Bagalkot weavers interlock crimson silk pallus onto handloom cotton sarees and embroider temple motifs using geometric Kasuti stitches.'
+        },
+        model3d: null,
+        lipiQuery: 'Tell me about Chalukya architecture in Badami and Pattadakal, plus local food and Ilkal traditions'
+      },
+      wadiyar: {
+        badge: '✦ Southern Royalty',
+        title: 'Wadiyar Royal Basin',
+        meta: 'Cultural Capital • Mysore & Srirangapatna',
+        desc: 'Centered around the Indo-Saracenic Amba Vilas Palace, the Wadiyar dynasty nurtured Carnatic music, classical painting, silk weaving, and the world-famous Mysore Dasara—when 97,000 golden incandescent bulbs illuminate the palace courtyard.',
+        places: ['Amba Vilas Palace', 'Chamundi Hill', 'Srirangapatna', 'Nanjangud', 'Channapatna'],
+        gallery: [
+          { src: 'assets/images/monuments/mysore_palace.webp', caption: 'Amba Vilas Palace' },
+          { src: 'assets/images/food/mysore_pak_royal.webp?v=2', caption: 'Royal Palace Kitchens' },
+          { src: 'assets/images/crafts/mysore_silk.webp', caption: 'KSIC Pure Zari Silk' }
+        ],
+        food: {
+          img: 'assets/images/food/mysore_pak_royal.webp?v=2',
+          name: 'Royal Mysore Pak & Bisi Bele Bath',
+          desc: 'Invented in 1935 by palace chef Kakasura Madappa with pure desi ghee and gram flour, alongside royal saffron-spiced Bisi Bele Bath.'
+        },
+        tradition: {
+          img: 'assets/images/crafts/mysore_silk.webp',
+          name: 'Mysore Dasara, Pure Zari Silk & Channapatna Toys',
+          desc: 'Grand Jamboo Savari elephant processions, KSIC mulberry silk woven with 24k gold zari, and vegetable-dyed ivory-wood Channapatna toys.'
+        },
+        model3d: 'palace',
+        lipiQuery: 'Tell me about Mysore Palace, Wadiyar Dasara traditions, Mysore Pak, and Mysore Silk'
+      },
+      canara: {
+        badge: '✦ Coastal & Ghats',
+        title: 'Coastal Canara & Ghats',
+        meta: 'Arabian Sea & Rainforests • Udupi & Uttara Kannada',
+        desc: 'Where the misty Western Ghats plunge 253 meters at Jog Falls into emerald valleys and meet the Arabian Sea at Gokarna and Murudeshwar, Coastal Canara preserves ancient temple cuisine, coffee estates, and dramatic all-night Yakshagana theatre.',
+        places: ['Jog Falls', 'Murudeshwar', 'Udupi Sri Krishna', 'Gokarna', 'Chikmagalur'],
+        gallery: [
+          { src: 'assets/images/monuments/jog_falls.webp', caption: 'Jog Falls (253m Plunge)' },
+          { src: 'assets/images/monuments/murudeshwar.webp', caption: 'Murudeshwar Sea Shrine' },
+          { src: 'assets/images/crafts/yakshagana.webp', caption: 'Yakshagana Night Theatre' }
+        ],
+        food: {
+          img: 'assets/images/food/filter_coffee.webp',
+          name: 'Udupi Neer Dosa & Chikmagalur Filter Coffee',
+          desc: 'Lacy rice crepes, coastal coconut curries, and brass-brewed chicory-roasted Arabica coffee from Baba Budan’s misty Western Ghats.'
+        },
+        tradition: {
+          img: 'assets/images/crafts/yakshagana.webp',
+          name: 'Yakshagana Folk Theatre & Kambala',
+          desc: 'All-night Mahabharata and Ramayana dance-dramas lit by oil lamps, featuring towering golden Muguta crowns and thunderous Chande drums.'
+        },
+        model3d: 'waterfall',
+        lipiQuery: 'Tell me about Coastal Canara, Jog Falls, Udupi food, Chikmagalur coffee, and Yakshagana'
+      }
+    };
+
+    let activeRegion = null;
+
+    function openRegionModal(key) {
+      const data = regionData[key];
+      if (!data) return;
+      activeRegion = data;
+
+      badgeEl.textContent = data.badge;
+      titleEl.textContent = data.title;
+      metaEl.textContent = data.meta;
+      descEl.textContent = data.desc;
+
+      placesEl.innerHTML = data.places
+        .map((place) => `<span class="region-place-chip">📍 ${place}</span>`)
+        .join('');
+
+      galleryEl.innerHTML = data.gallery
+        .map(
+          (shot) => `
+          <div class="region-gallery-shot">
+            <img src="${shot.src}" alt="${shot.caption}" loading="lazy" decoding="async">
+            <div class="region-gallery-caption">${shot.caption}</div>
+          </div>`
+        )
+        .join('');
+
+      foodBoxEl.innerHTML = `
+        <img src="${data.food.img}" alt="${data.food.name}" class="region-culture-thumb" loading="lazy" decoding="async">
+        <div>
+          <div class="region-culture-name">${data.food.name}</div>
+          <div class="region-culture-desc">${data.food.desc}</div>
+        </div>
+      `;
+
+      traditionBoxEl.innerHTML = `
+        <img src="${data.tradition.img}" alt="${data.tradition.name}" class="region-culture-thumb" loading="lazy" decoding="async">
+        <div>
+          <div class="region-culture-name">${data.tradition.name}</div>
+          <div class="region-culture-desc">${data.tradition.desc}</div>
+        </div>
+      `;
+
+      if (data.model3d) {
+        view3DBtn.hidden = false;
+      } else {
+        view3DBtn.hidden = true;
+      }
+
+      overlay.classList.add('active');
+      overlay.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeRegionModal() {
+      overlay.classList.remove('active');
+      overlay.setAttribute('aria-hidden', 'true');
+    }
+
+    document.querySelectorAll('#map .heritage-monument-card[data-region]').forEach((card) => {
+      card.addEventListener('click', () => {
+        openRegionModal(card.getAttribute('data-region'));
+      });
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openRegionModal(card.getAttribute('data-region'));
+        }
+      });
+    });
+
+    if (closeBtn) closeBtn.addEventListener('click', closeRegionModal);
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay) closeRegionModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && overlay.classList.contains('active')) {
+        closeRegionModal();
+      }
+    });
+
+    if (view3DBtn) {
+      view3DBtn.addEventListener('click', () => {
+        const modelKey = activeRegion && activeRegion.model3d;
+        closeRegionModal();
+        const section = document.getElementById('monuments3d');
+        if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (modelKey) {
+          document.querySelector(`.monument-chip-btn[data-model="${modelKey}"]`)?.click();
+        }
+      });
+    }
+
+    if (askLipiBtn) {
+      askLipiBtn.addEventListener('click', () => {
+        const q = activeRegion ? activeRegion.lipiQuery : 'Tell me about Karnataka heritage';
+        closeRegionModal();
+        if (!chatbotWindow || !chatbotWindow.classList.contains('open')) {
+          document.getElementById('lipiStandingTrigger')?.click();
+        }
+        setTimeout(() => {
+          if (chatUserInput && chatbotForm) {
+            chatUserInput.value = q;
+            chatbotForm.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
+          }
+        }, 280);
+      });
+    }
+  }
+
 });

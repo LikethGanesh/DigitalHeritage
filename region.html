@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kala Smriti · Cultural Region Dossier</title>
+  <link rel="icon" type="image/png" href="assets/images/kala_smriti_crest.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <style>
+    /* Subpage Editorial Frame — matches Kala Smriti's Royal Espresso & Gold UI */
+    body.region-subpage {
+      min-height: 100vh;
+      background-color: #160906;
+      color: #f4ebd4;
+    }
+
+    .region-nav-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.8rem clamp(1rem, 4vw, 3rem);
+      background: rgba(24, 10, 8, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(217, 169, 89, 0.28);
+    }
+
+    .region-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.55rem 1.15rem;
+      border-radius: 999px;
+      border: 1px solid rgba(217, 169, 89, 0.45);
+      background: rgba(62, 31, 20, 0.82);
+      color: #ffe6a3;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .region-back-btn:hover {
+      transform: translateY(-1px);
+      background: rgba(217, 169, 89, 0.22);
+      border-color: #f3d27a;
+    }
+
+    .region-switcher-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.45rem;
+      max-width: 1180px;
+      margin: 1.4rem auto 0;
+      padding: 0 1rem;
+    }
+
+    .region-switch-pill {
+      padding: 0.44rem 0.95rem;
+      border-radius: 999px;
+      border: 1px solid rgba(217, 169, 89, 0.28);
+      background: rgba(36, 17, 12, 0.78);
+      color: #dfd0b4;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .region-switch-pill:hover {
+      border-color: rgba(243, 210, 122, 0.75);
+      color: #fff3d6;
+    }
+
+    .region-switch-pill.active {
+      background: linear-gradient(135deg, #f3d27a, #d4af37);
+      color: #24110c;
+      border-color: transparent;
+      box-shadow: 0 6px 18px rgba(212, 175, 55, 0.28);
+    }
+
+    /* Unified Single-Frame Dossier Container */
+    .region-frame-shell {
+      position: relative;
+      z-index: 2;
+      max-width: 1160px;
+      margin: 1.4rem auto 3.2rem;
+      padding: clamp(1.25rem, 3.2vw, 2.6rem);
+      border-radius: 28px;
+      background: linear-gradient(165deg, rgba(44, 21, 15, 0.94), rgba(24, 10, 8, 0.97));
+      border: 1.5px solid rgba(217, 169, 89, 0.36);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 232, 185, 0.14);
+    }
+
+    .region-hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 2rem;
+      align-items: center;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid rgba(217, 169, 89, 0.2);
+    }
+
+    .region-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.34rem 0.88rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #ffe6a3;
+      background: rgba(217, 169, 89, 0.14);
+      border: 1px solid rgba(217, 169, 89, 0.38);
+      margin-bottom: 0.85rem;
+    }
+
+    .region-title {
+      margin: 0 0 0.65rem;
+      font-family: "Cinzel", "Playfair Display", Georgia, serif;
+      font-size: clamp(1.9rem, 4vw, 3rem);
+      line-height: 1.15;
+      color: #f8edd5;
+    }
+
+    .region-subtitle {
+      margin: 0 0 1.2rem;
+      font-size: 1rem;
+      line-height: 1.7;
+      color: #e6d7bb;
+    }
+
+    .region-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+
+    .region-meta-box {
+      padding: 0.75rem 0.95rem;
+      border-radius: 14px;
+      background: rgba(24, 10, 8, 0.72);
+      border: 1px solid rgba(217, 169, 89, 0.22);
+    }
+
+    .region-meta-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #d4af37;
+      margin-bottom: 0.22rem;
+    }
+
+    .region-meta-value {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #f4ebd4;
+    }
+
+    .region-hero-media {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1.5px solid rgba(217, 169, 89, 0.35);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+      aspect-ratio: 4 / 3;
+    }
+
+    .region-hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .region-hero-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 0.85rem 1rem;
+      background: linear-gradient(180deg, transparent, rgba(16, 6, 4, 0.92));
+      font-size: 0.84rem;
+      color: #f3d9a4;
+      font-weight: 600;
+    }
+
+    .region-block {
+      padding: 2rem 0;
+      border-bottom: 1px solid rgba(217, 169, 89, 0.16);
+    }
+
+    .region-block:last-of-type {
+      border-bottom: none;
+      padding-bottom: 0.5rem;
+    }
+
+    .region-block-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .region-block-title {
+      margin: 0;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+      color: #ffe6a3;
+    }
+
+    .region-block-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #d4af37;
+    }
+
+    .region-story-text {
+      margin: 0 0 1.4rem;
+      font-size: 0.98rem;
+      line-height: 1.78;
+      color: #e4d4b7;
+    }
+
+    .region-cards-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.15rem;
+    }
+
+    .region-subcard {
+      border-radius: 18px;
+      overflow: hidden;
+      background: rgba(25, 11, 9, 0.8);
+      border: 1px solid rgba(217, 169, 89, 0.24);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+
+    .region-subcard:hover {
+      transform: translateY(-4px);
+      border-color: rgba(243, 210, 122, 0.65);
+    }
+
+    .region-subcard-img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      display: block;
+    }
+
+    .region-subcard-body {
+      padding: 1rem 1.1rem 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.42rem;
+    }
+
+    .region-subcard-kicker {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #d9a959;
+    }
+
+    .region-subcard-title {
+      margin: 0;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.12rem;
+      color: #f8edd5;
+    }
+
+    .region-subcard-desc {
+      margin: 0;
+      font-size: 0.88rem;
+      line-height: 1.58;
+      color: #d8c7a8;
+    }
+
+    .region-pager {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(217, 169, 89, 0.2);
+    }
+
+    @media (max-width: 900px) {
+      .region-hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .region-cards-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .region-cards-row,
+      .region-meta-grid {
+        grid-template-columns: 1fr;
+      }
+      .region-frame-shell {
+        margin: 1rem 0.65rem 2.2rem;
+        border-radius: 20px;
+      }
+    }
+  </style>
+</head>
+<body class="region-subpage">
+  <div class="ks-heritage-backdrop" aria-hidden="true">
+    <div class="ks-heritage-bg-layer"></div>
+    <div class="ks-temple-sunbeams"></div>
+  </div>
+
+  <header class="region-nav-bar">
+    <a href="index.html#map" class="brand-wrapper" aria-label="Kala Smriti Home">
+      <img src="assets/images/kala_smriti_crest.png" alt="Kala Smriti" class="brand-crest">
+      <div class="brand-title-group">
+        <span class="brand-main-title">KALA SMRITI</span>
+        <span class="brand-sub-title">Regional Heritage Dossier</span>
+      </div>
+    </a>
+
+    <a href="index.html#map" class="region-back-btn">
+      <span>← Back to Heritage Map</span>
+    </a>
+  </header>
+
+  <nav class="region-switcher-strip" id="regionSwitcher" aria-label="Switch Cultural Region"></nav>
+
+  <main class="region-frame-shell" id="regionFrameShell">
+    <section class="region-hero-grid">
+      <div>
+        <div class="region-kicker" id="regionKicker"></div>
+        <h1 class="region-title" id="regionTitle"></h1>
+        <p class="region-subtitle" id="regionSubtitle"></p>
+        <div class="region-meta-grid" id="regionMetaGrid"></div>
+      </div>
+      <div class="region-hero-media">
+        <img id="regionHeroImg" src="" alt="" decoding="async" />
+        <div class="region-hero-caption" id="regionHeroCaption"></div>
+      </div>
+    </section>
+
+    <section class="region-block">
+      <div class="region-block-header">
+        <h2 class="region-block-title">Historical Legacy &amp; Iconic Landmarks</h2>
+        <span class="region-block-tag">✦ Architecture &amp; Heritage</span>
+      </div>
+      <p class="region-story-text" id="regionStoryText"></p>
+      <div class="region-cards-row" id="regionLandmarksRow"></div>
+    </section>
+
+    <section class="region-block">
+      <div class="region-block-header">
+        <h2 class="region-block-title">Regional Flavours &amp; Royal Kitchens</h2>
+        <span class="region-block-tag">✦ Culinary Heritage</span>
+      </div>
+      <div class="region-cards-row" id="regionFoodRow"></div>
+    </section>
+
+    <section class="region-block">
+      <div class="region-block-header">
+        <h2 class="region-block-title">Living Traditions, Crafts &amp; Festivals</h2>
+        <span class="region-block-tag">✦ Arts &amp; Folklore</span>
+      </div>
+      <div class="region-cards-row" id="regionTraditionsRow"></div>
+    </section>
+
+    <div class="region-pager">
+      <a href="#" class="region-back-btn" id="prevRegionBtn">← Previous Realm</a>
+      <a href="index.html#heritageQuiz" class="region-back-btn">Test Your Knowledge 🏆</a>
+      <a href="#" class="region-back-btn" id="nextRegionBtn">Next Realm →</a>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const REGIONS = {
+        vijayanagara: {
+          pill: 'Vijayanagara Heartland',
+          kicker: '✦ Central Karnataka · Tungabhadra Basin',
+          title: 'Vijayanagara Heartland',
+          subtitle: 'The radiant imperial capital founded by Harihara and Bukka in 1336 CE and brought to its zenith under Emperor Krishnadevaraya—where granite boulders meet monumental Dravidian stonecraft.',
+          heroImg: 'assets/images/monuments/hampi_ruins.webp',
+          heroCaption: 'Hampi Sacred Center & Tungabhadra Granite Landscape',
+          meta: [
+            { label: 'Imperial Dynasty', value: 'Sangama, Saluva & Tuluva (1336–1565 CE)' },
+            { label: 'Key Districts', value: 'Vijayanagara & Ballari' },
+            { label: 'Iconic Towns', value: 'Hampi, Anegundi, Sandur' },
+            { label: 'UNESCO Status', value: 'World Heritage Site (1986)' }
+          ],
+          story: 'Stretching across 41 square kilometers of surreal granite hills along the Tungabhadra River, the Vijayanagara Heartland preserves over 1,600 monuments—from towering temple gopurams and musical stone pillars to royal aqueducts, elephant stables, and bustling stone-pillared bazaars where merchants traded pearls, spices, and Arabian steeds.',
+          landmarks: [
+            {
+              img: 'assets/images/monuments/virupaksha_hampi.webp',
+              kicker: '7th–16th C. CE · Living Temple',
+              title: 'Virupaksha Temple & Hampi Bazaar',
+              desc: 'An unbroken center of Shiva worship crowned by a 50-meter eastern gopuram overlooking the ancient colonnaded market street.'
+            },
+            {
+              img: 'assets/images/monuments/hampi_ruins.webp',
+              kicker: 'Vijaya Vittala Complex',
+              title: 'Vittala Stone Chariot & Musical Pillars',
+              desc: 'A granite Garuda shrine with carved stone wheels surrounded by 56 pillars tuned to emit classical Carnatic musical notes.'
+            },
+            {
+              img: 'assets/images/monuments/chitradurga_fort.webp',
+              kicker: 'Granite Citadel Nearby',
+              title: 'Anegundi & Chitradurga Bastions',
+              desc: 'Ancient river crossings, rock-shelter paintings, and seven-ringed granite fortresses guarding the Tungabhadra frontier.'
+            }
+          ],
+          foods: [
+            {
+              img: 'assets/images/food/ragi_mudde_steaming.webp',
+              kicker: 'Heartland Staple',
+              title: 'Ragi Mudde, Jolada Rotti & Bassaru',
+              desc: 'Nutritious finger-millet balls and crisp jowar flatbreads paired with spiced lentil-green stew, roasted brinjal ennegayi, and sesame chutney.'
+            },
+            {
+              img: 'assets/images/food/bisi_bele_bath.webp',
+              kicker: 'Temple & Feast Classic',
+              title: 'Hampi Temple Huggi & Bisi Bele Bath',
+              desc: 'Fragrant ghee-tempered rice and lentils slow-cooked with roasted spices, curry leaves, and cashews offered at temple festivals.'
+            },
+            {
+              img: 'assets/images/food/filter_coffee.webp',
+              kicker: 'Morning Ritual',
+              title: 'Brass-Filter Kaapi & Banana Fritters',
+              desc: 'Frothy South Indian filter coffee served along the Tungabhadra ghats beside crisp mirchi bajji and sweet cardamom obbattu.'
+            }
+          ],
+          traditions: [
+            {
+              img: 'assets/images/crafts/kinhal_craft_royal.webp',
+              kicker: 'Chitragar Royal Guild',
+              title: 'Kinhal Lacquered Woodcraft',
+              desc: 'Hand-carved lightwood panels and temple figures painted with natural mineral pigments and silver leaf by Vijayanagara-era artisan lineages.'
+            },
+            {
+              img: 'assets/images/crafts/ilkal_saree.webp',
+              kicker: 'North-Central Looms',
+              title: 'Ilkal Handloom & Temple Borders',
+              desc: 'Traditional cotton-silk weaves featuring red tope-teni pallus and geometric kasuti motifs worn during Hampi Utsav.'
+            },
+            {
+              img: 'assets/images/crafts/yakshagana.webp',
+              kicker: 'Cultural Celebration',
+              title: 'Hampi Utsav & Classical Dance',
+              desc: 'Annual festival lighting the stone pavilions with classical music, folk theatre, stone-carving showcases, and torchlit processions.'
+            }
+          ]
+        },
+        hoysala: {
+          pill: 'Hoysala Realm',
+          kicker: '✦ Southern Interior · UNESCO 2023 Ensembles',
+          title: 'The Sacred Hoysala Realm',
+          subtitle: 'Masterpieces of stellate soapstone architecture sculpted between the 11th and 14th centuries—celebrated for intricate madanika bracket figures and lathe-turned pillars.',
+          heroImg: 'assets/images/monuments/belur_chennakeshava.webp',
+          heroCaption: 'Chennakeshava Temple, Belur — Hoysala Architectural Jewel',
+          meta: [
+            { label: 'Royal Dynasty', value: 'Hoysala Empire (1026–1343 CE)' },
+            { label: 'Key Districts', value: 'Hassan, Chikkamagaluru & Mysuru' },
+            { label: 'Iconic Towns', value: 'Belur, Halebidu, Somanathapura' },
+            { label: 'UNESCO Status', value: 'Sacred Ensembles (2023)' }
+          ],
+          story: 'Using soft, fine-grained chloritic schist (soapstone) that hardens upon exposure to air, Hoysala master sculptors like Jakanachari carved star-shaped temple platforms wrapped in miles of narrative friezes depicting elephants, celestial dancers, and scenes from the Ramayana and Mahabharata.',
+          landmarks: [
+            {
+              img: 'assets/images/monuments/belur_chennakeshava.webp',
+              kicker: '1117 CE · King Vishnuvardhana',
+              title: 'Chennakeshava Temple, Belur',
+              desc: 'Commissioned to commemorate the Hoysala victory at Talakad, famed for its Gravity Pillar and 42 sculpted shilabalika bracket nymphs.'
+            },
+            {
+              img: 'assets/images/monuments/somanathapura.webp',
+              kicker: '1268 CE · Trikuta Shrine',
+              title: 'Keshava Temple, Somanathapura',
+              desc: 'A symmetrical three-shrined marvel resting on a 16-pointed star plinth, surrounded by a cloistered courtyard of 64 shrines.'
+            },
+            {
+              img: 'assets/images/monuments/shravanabelagola.webp',
+              kicker: '10th C. CE · Vindhyagiri Hill',
+              title: 'Gommateshwara, Shravanabelagola',
+              desc: 'The 57-foot monolithic granite statue of Bahubali standing serene above 600 rock-cut steps in Hassan district.'
+            }
+          ],
+          foods: [
+            {
+              img: 'assets/images/food/thatte_idli.webp',
+              kicker: 'Malnad & Old Mysuru',
+              title: 'Steaming Thatte Idli & Akki Rotti',
+              desc: 'Fluffy plate-sized steamed rice cakes and roasted rice-flour flatbreads served with fresh coconut-coriander chutney and spicy sagu.'
+            },
+            {
+              img: 'assets/images/food/ragi_mudde_steaming.webp',
+              kicker: 'Hassan Countryside',
+              title: 'Ragi Mudde & Upsaaru',
+              desc: 'Wholesome finger-millet dumplings paired with rustic salted-greens broth, avarekalu beans, and fiery red chili chutney.'
+            },
+            {
+              img: 'assets/images/food/filter_coffee.webp',
+              kicker: 'Chikkamagaluru Estates',
+              title: 'Western Ghats Estate Filter Coffee',
+              desc: 'Single-origin Arabica coffee harvested from the neighboring Baba Budan hills, brewed fresh in traditional brass filters.'
+            }
+          ],
+          traditions: [
+            {
+              img: 'assets/images/crafts/channapatna_toys.webp',
+              kicker: 'Old Mysuru Craft',
+              title: 'Stone Sculpture & Wood Turning',
+              desc: 'Centuries-old hereditary guilds of Hoysala-lineage sthapathis and ivory-wood toy artisans preserving natural lacquer traditions.'
+            },
+            {
+              img: 'assets/images/crafts/mysore_silk.webp',
+              kicker: 'Festival Attire',
+              title: 'Mahamastakabhisheka & Temple Silk',
+              desc: 'The once-in-twelve-years sacred anointing of Bahubali with saffron, milk, and sandalwood amid traditional silk banners.'
+            },
+            {
+              img: 'assets/images/crafts/yakshagana.webp',
+              kicker: 'Sacred Storytelling',
+              title: 'Harikatha & Classical Bharatanatyam',
+              desc: 'Temple courtyards alive with rhythmic mridangam, classical dance inspired by Belur’s madanikas, and epic storytelling.'
+            }
+          ]
+        },
+        deccan: {
+          pill: 'Deccan Sultanate',
+          kicker: '✦ Northern Plateau · Adil Shahi & Bahmani',
+          title: 'Deccan Sultanate Wonders',
+          subtitle: 'An era of monumental domes, whispering galleries, Indo-Persian arches, and turquoise-glazed madrasas rising across the basalt plains of Vijayapura and Bidar.',
+          heroImg: 'assets/images/monuments/gol_gumbaz.webp',
+          heroCaption: 'Gol Gumbaz, Vijayapura — World’s Second-Largest Unsupported Dome',
+          meta: [
+            { label: 'Dynasties', value: 'Bahmani & Adil Shahi (1347–1686 CE)' },
+            { label: 'Key Districts', value: 'Vijayapura, Bidar & Kalaburagi' },
+            { label: 'Iconic Towns', value: 'Bijapur, Bidar, Gulbarga' },
+            { label: 'Signature Marvel', value: '44m Whispering Dome' }
+          ],
+          story: 'Across northern Karnataka’s black-basalt plateau, Bahmani and Adil Shahi architects fused Persian geometry with Deccan stonecraft—engineering massive unsupported domes, underground water channels (karez), and fortified citadels.',
+          landmarks: [
+            {
+              img: 'assets/images/monuments/gol_gumbaz.webp',
+              kicker: '1656 CE · Vijayapura',
+              title: 'Gol Gumbaz & Whispering Gallery',
+              desc: 'Built for Sultan Mohammed Adil Shah, its 44-meter dome and circular gallery carry a faint whisper clearly across the hall up to 11 times.'
+            },
+            {
+              img: 'assets/images/monuments/pattadakal.webp',
+              kicker: 'Deccan Heritage Belt',
+              title: 'Ibrahim Rauza & Malaprabha Forts',
+              desc: 'Symmetrical mausoleums, slender minarets, and carved basalt pavilions reflecting in serene stone-lined pools.'
+            },
+            {
+              img: 'assets/images/monuments/chitradurga_fort.webp',
+              kicker: '15th C. CE · Bidar',
+              title: 'Bidar Fort & Mahmud Gawan Madrasa',
+              desc: 'Formidable laterite-and-basalt bastions housing Persian mosaic arches and medieval underground aqueducts.'
+            }
+          ],
+          foods: [
+            {
+              img: 'assets/images/food/dharwad_peda.webp',
+              kicker: 'GI-Tagged Sweet',
+              title: 'Dharwad & Vijayapura Milk Peda',
+              desc: 'Slow-caramelized buffalo-milk fudge dusted with fine sugar, a beloved specialty across northern Karnataka.'
+            },
+            {
+              img: 'assets/images/food/ragi_mudde_steaming.webp',
+              kicker: 'Uttara Karnataka Thali',
+              title: 'Jolada Rotti, Shenga Chutney & Ennegayi',
+              desc: 'Hand-patted sorghum rotis served with stuffed baby brinjal curry, roasted peanut powder, and fresh curd.'
+            },
+            {
+              img: 'assets/images/food/bisi_bele_bath.webp',
+              kicker: 'Deccan Spice Craft',
+              title: 'Bidar Tahari & Spiced Lentil Rice',
+              desc: 'Aromatic Deccan rice dishes infused with whole cloves, cinnamon, caramelized onions, and saffron.'
+            }
+          ],
+          traditions: [
+            {
+              img: 'assets/images/crafts/bidriware.webp',
+              kicker: '14th C. CE · GI Tagged',
+              title: 'Bidriware Silver Inlay Metalwork',
+              desc: 'Zinc-copper vessels inlaid with pure silver wire and blackened using mineral soil gathered exclusively from inside Bidar Fort.'
+            },
+            {
+              img: 'assets/images/crafts/ilkal_saree.webp',
+              kicker: 'Bagalkot & Kalaburagi',
+              title: 'Ilkal Handloom & Kasuti Embroidery',
+              desc: 'Hand-woven sarees adorned with intricate geometric stitches depicting temple chariots, lotuses, and peacocks.'
+            },
+            {
+              img: 'assets/images/crafts/kinhal_craft_royal.webp',
+              kicker: 'Deccan Craftsmanship',
+              title: 'Calligraphy & Turko-Deccan Motifs',
+              desc: 'Fine stonework rosettes, Persian floral arabesques, and brass inlay lamps crafted across Bidar and Vijayapura.'
+            }
+          ]
+        },
+        chalukya: {
+          pill: 'Chalukya Cradle',
+          kicker: '✦ Early Medieval · Bagalkot & Malaprabha',
+          title: 'Chalukya Cradle of Architecture',
+          subtitle: 'The experimental birthplace of Indian temple architecture—where 6th-century Badami Chalukya sculptors carved sandstone cliffs and blended Nagara and Dravida styles into Vesara.',
+          heroImg: 'assets/images/monuments/badami_caves.webp',
+          heroCaption: 'Badami Rock-Cut Cave Temples overlooking Agastya Lake',
+          meta: [
+            { label: 'Royal Dynasty', value: 'Badami Chalukyas (543–757 CE)' },
+            { label: 'Key District', value: 'Bagalkot (Malaprabha Valley)' },
+            { label: 'Iconic Towns', value: 'Badami, Aihole, Pattadakal' },
+            { label: 'UNESCO Status', value: 'Pattadakal (1987)' }
+          ],
+          story: 'Long before later empires, the Chalukyas of Vatapi (Badami) turned red sandstone gorges into living laboratories of temple design. At Aihole they tested over 120 temple forms, at Badami they hollowed four monumental rock-cut caves, and at Pattadakal they crowned their kings beside ten grand shrines.',
+          landmarks: [
+            {
+              img: 'assets/images/monuments/badami_caves.webp',
+              kicker: '6th C. CE · Vatapi',
+              title: 'Badami Sandstone Cave Temples',
+              desc: 'Four cliff-carved Hindu and Jain sanctuaries featuring 18-armed Nataraja and Trivikrama reliefs overlooking Agastya Tirtha.'
+            },
+            {
+              img: 'assets/images/monuments/pattadakal.webp',
+              kicker: 'UNESCO 1987 · Coronation Town',
+              title: 'Pattadakal Virupaksha & Papanatha',
+              desc: 'Ten royal sandstone temples showcasing northern Nagara towers and southern Dravidian vimanas side by side.'
+            },
+            {
+              img: 'assets/images/monuments/hampi_ruins.webp',
+              kicker: '5th–8th C. CE · Aihole',
+              title: 'Durga Temple & Lad Khan, Aihole',
+              desc: 'An apsidal colonnaded sanctuary modeled like a Buddhist chaitya, famed as the cradle of Hindu stone temple architecture.'
+            }
+          ],
+          foods: [
+            {
+              img: 'assets/images/food/dharwad_peda.webp',
+              kicker: 'North Karnataka Sweet',
+              title: 'Dharwad Peda & Karadantu',
+              desc: 'Rich edible-gum and dry-fruit confections from Gokak alongside slow-cooked caramelized milk peda.'
+            },
+            {
+              img: 'assets/images/food/ragi_mudde_steaming.webp',
+              kicker: 'Malaprabha Harvest',
+              title: 'Jolada Rotti & Kaalu Palya',
+              desc: 'Sun-ripened sorghum flatbreads paired with sprouted-gram curries, spicy garlic chutney, and homemade butter.'
+            },
+            {
+              img: 'assets/images/food/filter_coffee.webp',
+              kicker: 'Savory & Sweet',
+              title: 'Girmit, Mirchi & Spiced Tea',
+              desc: 'Crisp puffed-rice girmit tossed with tangy tamarind-spice paste, popular around Bagalkot and Badami markets.'
+            }
+          ],
+          traditions: [
+            {
+              img: 'assets/images/crafts/ilkal_saree.webp',
+              kicker: 'Bagalkot Heritage',
+              title: 'Ilkal Sarees & Tope Teni Weave',
+              desc: 'Woven right in Bagalkot district using interlocking cotton warp and silk weft, paired with hand-stitched Kasuti patterns.'
+            },
+            {
+              img: 'assets/images/crafts/kinhal_craft_royal.webp',
+              kicker: 'Stone & Wood Reliefs',
+              title: 'Chalukyan Motif Carving',
+              desc: 'Traditional artisans still carve mythical makaras, lotus medallions, and flying gandharvas inspired by Badami’s cave ceilings.'
+            },
+            {
+              img: 'assets/images/crafts/yakshagana.webp',
+              kicker: 'Annual Dance Festival',
+              title: 'Chalukya Utsava & Folk Arts',
+              desc: 'Classical dance, dollu kunitha drumming, and heritage walks held against the illuminated red cliffs of Badami and Pattadakal.'
+            }
+          ]
+        },
+        wadiyar: {
+          pill: 'Wadiyar Royal Basin',
+          kicker: '✦ Southern Royalty · Kaveri Heartland',
+          title: 'Wadiyar Royal Basin',
+          subtitle: 'The cultural capital of Karnataka—renowned for the illuminated Amba Vilas Palace, grand Dasara processions, sandalwood artisans, and royal Mysore kitchens.',
+          heroImg: 'assets/images/monuments/mysore_palace.webp',
+          heroCaption: 'Amba Vilas Palace, Mysore — Illuminated with 97,000 Bulbs',
+          meta: [
+            { label: 'Royal Dynasty', value: 'Wadiyar Dynasty (1399–1950 CE)' },
+            { label: 'Key Districts', value: 'Mysuru, Mandya & Chamarajanagara' },
+            { label: 'Iconic Towns', value: 'Mysore, Srirangapatna, Nanjangud' },
+            { label: 'Royal Festival', value: 'Mysuru Dasara (Nada Habba)' }
+          ],
+          story: 'Framed by the sacred Kaveri River and Chamundi Hill, the Wadiyar Royal Basin became South India’s premier patron of classical Carnatic music, Mysore painting, pure silk weaving, and Indo-Saracenic architecture.',
+          landmarks: [
+            {
+              img: 'assets/images/monuments/mysore_palace.webp',
+              kicker: '1912 CE · Henry Irwin',
+              title: 'Amba Vilas Palace (Mysore)',
+              desc: 'A three-story granite and marble palace with rosewood ceilings, stained-glass peacock pavilions, and the golden Ambari throne.'
+            },
+            {
+              img: 'assets/images/monuments/somanathapura.webp',
+              kicker: 'Kaveri River Basin',
+              title: 'Srirangapatna & Ranganathaswamy',
+              desc: 'An island fortress town steeped in 18th-century history, riverside temple ghats, and summer palaces.'
+            },
+            {
+              img: 'assets/images/monuments/belur_chennakeshava.webp',
+              kicker: 'Sacred Hilltop',
+              title: 'Chamundi Hill & Nandi Monolith',
+              desc: 'A 1,000-step stone stairway leading past the giant monolithic Nandi bull to the hilltop Chamundeshwari shrine.'
+            }
+          ],
+          foods: [
+            {
+              img: 'assets/images/food/mysore_pak_royal.webp',
+              kicker: '1935 · Royal Kitchen',
+              title: 'Royal Mysore Pak',
+              desc: 'Invented by palace chef Kakasura Madappa using pure desi ghee, gram flour, and saffron sugar syrup—melting effortlessly on the tongue.'
+            },
+            {
+              img: 'assets/images/food/bisi_bele_bath.webp',
+              kicker: 'Palace Court Classic',
+              title: 'Bisi Bele Bath & Mysore Masala Dosa',
+              desc: 'Spicy-tangy lentil-rice medley and crisp ghee-roasted dosas smeared with fiery red garlic-chili chutney.'
+            },
+            {
+              img: 'assets/images/food/thatte_idli.webp',
+              kicker: 'Mysuru–Bengaluru Highway',
+              title: 'Bidadi Thatte Idli & Filter Kaapi',
+              desc: 'Steaming plate-sized idlis topped with fresh farm butter, paired with frothy Chikmagalur filter coffee.'
+            }
+          ],
+          traditions: [
+            {
+              img: 'assets/images/crafts/mysore_silk.webp',
+              kicker: 'KSIC Royal Looms',
+              title: 'Royal Mysore Silk & Pure Zari',
+              desc: 'Lustrous mulberry silk sarees woven with genuine silver and 24-karat gold zari threads originally patronized for royal coronations.'
+            },
+            {
+              img: 'assets/images/crafts/channapatna_toys.webp',
+              kicker: 'Gombegala Ooru · GI Tagged',
+              title: 'Channapatna Lacquered Wooden Toys',
+              desc: 'Eco-friendly ivory-wood toys colored with natural turmeric, indigo, and kumkum dyes, cherished for Dasara doll displays.'
+            },
+            {
+              img: 'assets/images/crafts/kinhal_craft_royal.webp',
+              kicker: 'Royal Art Guilds',
+              title: 'Mysore Dasara & Gold-Leaf Painting',
+              desc: 'Ten days of royal elephant processions (Jamboo Savari), palace illumination, and traditional gesso-and-gold-leaf Mysore paintings.'
+            }
+          ]
+        },
+        canara: {
+          pill: 'Coastal Canara & Ghats',
+          kicker: '✦ Karavali & Malnad · Arabian Sea to Sahyadri',
+          title: 'Coastal Canara & Ghats',
+          subtitle: 'Where misty Western Ghats waterfalls plunge toward golden Arabian Sea beaches, ancient Shiva shrines, and all-night Yakshagana folk theatre.',
+          heroImg: 'assets/images/monuments/jog_falls.webp',
+          heroCaption: 'Jog Falls, Shivamogga — 253m Plunge Waterfall in the Western Ghats',
+          meta: [
+            { label: 'Geography', value: 'Western Ghats & Konkan Coast' },
+            { label: 'Key Districts', value: 'Udupi, Uttara Kannada & Shivamogga' },
+            { label: 'Iconic Towns', value: 'Gokarna, Udupi, Murudeshwar' },
+            { label: 'Signature Marvel', value: 'Jog Falls & Yakshagana' }
+          ],
+          story: 'Stretching from the emerald rainforests of Shivamogga and Kodagu down to the palm-fringed shores of Udupi and Gokarna, Coastal Canara blends nature’s grandeur with centuries-old maritime spice trade, temple hospitality, and vibrant coastal theatre.',
+          landmarks: [
+            {
+              img: 'assets/images/monuments/jog_falls.webp',
+              kicker: '253m Plunge · Sharavathi River',
+              title: 'Jog Falls (Raja, Rani, Roarer, Rocket)',
+              desc: 'India’s second-highest plunge waterfall thundering into a misty rainforest gorge in four distinct cascades.'
+            },
+            {
+              img: 'assets/images/monuments/murudeshwar.webp',
+              kicker: 'Arabian Sea Headland',
+              title: 'Murudeshwar & Gokarna Shrines',
+              desc: 'A 123-foot coastal Shiva statue flanked by the sea and a towering 20-story Raja Gopuram near ancient Gokarna.'
+            },
+            {
+              img: 'assets/images/monuments/virupaksha_hampi.webp',
+              kicker: '13th C. CE · Dvaita Seat',
+              title: 'Udupi Sri Krishna Matha',
+              desc: 'A revered coastal temple complex famous for Kanakana Kindi, sacred car streets, and unbroken community feasts.'
+            }
+          ],
+          foods: [
+            {
+              img: 'assets/images/food/thatte_idli.webp',
+              kicker: 'Udupi Vegetarian Heritage',
+              title: 'Udupi Neer Dosa, Goli Baje & Idli',
+              desc: 'Delicate lacy rice crepes, crispy mangalore buns, and spiced temple sambar prepared with fresh coastal coconut and jaggery.'
+            },
+            {
+              img: 'assets/images/food/filter_coffee.webp',
+              kicker: 'Malnad Mist Hills',
+              title: 'Chikmagalur & Kodagu Filter Coffee',
+              desc: 'Aromatic shade-grown coffee rooted in the 17th-century Baba Budan hills, enjoyed warm amid monsoon rains.'
+            },
+            {
+              img: 'assets/images/food/bisi_bele_bath.webp',
+              kicker: 'Temple Prasada',
+              title: 'Coastal Temple Anna Prasada',
+              desc: 'Wholesome sattvic meals served on fresh plantain leaves with coconut payasa, kosambari, and kokum-spiced rasam.'
+            }
+          ],
+          traditions: [
+            {
+              img: 'assets/images/crafts/yakshagana.webp',
+              kicker: 'Coastal Epic Theatre',
+              title: 'Yakshagana All-Night Dance Drama',
+              desc: 'Dazzling hand-painted facial makeup, towering golden muguta crowns, and thunderous chande-maddale drumming from dusk till dawn.'
+            },
+            {
+              img: 'assets/images/crafts/mysore_silk.webp',
+              kicker: 'Temple Festivals',
+              title: 'Paryaya & Kambala Traditions',
+              desc: 'Udupi’s biennial Paryaya procession, temple chariot festivals (Rathotsava), and coastal agrarian celebrations.'
+            },
+            {
+              img: 'assets/images/crafts/channapatna_toys.webp',
+              kicker: 'Malnad Craft',
+              title: 'Areca-Leaf, Bamboo & Sandalwood Craft',
+              desc: 'Sustainable rainforest crafts, woven mats, and fragrant sandalwood carvings crafted by Malnad and Karavali artisans.'
+            }
+          ]
+        }
+      };
+
+      const ORDER = ['vijayanagara', 'hoysala', 'deccan', 'chalukya', 'wadiyar', 'canara'];
+      const params = new URLSearchParams(window.location.search);
+      const rawKey = (params.get('region') || 'vijayanagara').toLowerCase();
+      const key = REGIONS[rawKey] ? rawKey : 'vijayanagara';
+      const data = REGIONS[key];
+
+      document.title = `Kala Smriti · ${data.title}`;
+
+      const switcher = document.getElementById('regionSwitcher');
+      if (switcher) {
+        switcher.innerHTML = ORDER.map((slug) => {
+          const r = REGIONS[slug];
+          const cls = slug === key ? 'region-switch-pill active' : 'region-switch-pill';
+          return `<a href="region.html?region=${slug}" class="${cls}">${r.pill}</a>`;
+        }).join('');
+      }
+
+      document.getElementById('regionKicker').textContent = data.kicker;
+      document.getElementById('regionTitle').textContent = data.title;
+      document.getElementById('regionSubtitle').textContent = data.subtitle;
+      const heroImg = document.getElementById('regionHeroImg');
+      heroImg.src = data.heroImg;
+      heroImg.alt = data.title;
+      document.getElementById('regionHeroCaption').textContent = data.heroCaption;
+      document.getElementById('regionStoryText').textContent = data.story;
+
+      document.getElementById('regionMetaGrid').innerHTML = data.meta.map((m) => `
+        <div class="region-meta-box">
+          <div class="region-meta-label">${m.label}</div>
+          <div class="region-meta-value">${m.value}</div>
+        </div>
+      `).join('');
+
+      function renderCards(containerId, items) {
+        const el = document.getElementById(containerId);
+        if (!el) return;
+        el.innerHTML = items.map((item) => `
+          <article class="region-subcard">
+            <img class="region-subcard-img" src="${item.img}" alt="${item.title}" loading="lazy" decoding="async" />
+            <div class="region-subcard-body">
+              <div class="region-subcard-kicker">${item.kicker}</div>
+              <h3 class="region-subcard-title">${item.title}</h3>
+              <p class="region-subcard-desc">${item.desc}</p>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      renderCards('regionLandmarksRow', data.landmarks);
+      renderCards('regionFoodRow', data.foods);
+      renderCards('regionTraditionsRow', data.traditions);
+
+      const idx = ORDER.indexOf(key);
+      const prevSlug = ORDER[(idx - 1 + ORDER.length) % ORDER.length];
+      const nextSlug = ORDER[(idx + 1) % ORDER.length];
+      const prevBtn = document.getElementById('prevRegionBtn');
+      const nextBtn = document.getElementById('nextRegionBtn');
+      if (prevBtn) {
+        prevBtn.href = `region.html?region=${prevSlug}`;
+        prevBtn.textContent = `← ${REGIONS[prevSlug].pill}`;
+      }
+      if (nextBtn) {
+        nextBtn.href = `region.html?region=${nextSlug}`;
+        nextBtn.textContent = `${REGIONS[nextSlug].pill} →`;
+      }
+    })();
+  </script>
+</body>
+</html>

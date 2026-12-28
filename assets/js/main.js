@@ -2824,7 +2824,7 @@ function buildStoneChariotModel(group) {
     const shell = document.getElementById('heritageQuizShell');
     if (!shell) return;
 
-    const questions = [
+    const questionBank = [
       {
         category: '✦ 3D Monuments · Hampi',
         question: 'Which celestial deity is the 16th-century Vittala Stone Chariot at Hampi dedicated to, and which Indian currency note features it?',
@@ -2920,8 +2920,189 @@ function buildStoneChariotModel(group) {
         ],
         correct: 2,
         explanation: 'Bidriware artisans engrave a zinc-copper alloy with pure silver wire and blacken it using mineral-rich soil collected from inside Bidar Fort.'
+      },
+      {
+        category: '✦ Sacred Sites · Badami',
+        question: 'Which 6th-century dynasty carved the red sandstone cave temples overlooking Agastya Lake at Badami?',
+        options: [
+          'Badami Chalukyas',
+          'Hoysala Empire',
+          'Wadiyar Dynasty',
+          'Adil Shahi Sultanate'
+        ],
+        correct: 0,
+        explanation: 'The Badami Chalukyas (543–757 CE) hollowed four monumental Hindu and Jain cave sanctuaries at Vatapi (Badami) and pioneered the Vesara style.'
+      },
+      {
+        category: '✦ Sacred Sites · Pattadakal',
+        question: 'Which UNESCO World Heritage site in Bagalkot blends northern Nagara and southern Dravidian temple towers side by side?',
+        options: [
+          'Pattadakal Monumental Ensembles',
+          'Chitradurga Stone Fortress',
+          'Murudeshwar Raja Gopuram',
+          'Chamundi Hill Shrine'
+        ],
+        correct: 0,
+        explanation: 'Pattadakal (UNESCO 1987) served as the Chalukya coronation town and showcases ten grand sandstone temples uniting Nagara and Dravida architecture.'
+      },
+      {
+        category: '✦ Sacred Sites · Belur',
+        question: 'Which Hoysala king commissioned the Chennakeshava Temple at Belur in 1117 CE?',
+        options: [
+          'King Vishnuvardhana',
+          'Pulakeshin II',
+          'Emperor Krishnadevaraya',
+          'Yaduraya Wodeyar'
+        ],
+        correct: 0,
+        explanation: 'King Vishnuvardhana commissioned the Chennakeshava Temple at Belur, celebrated for its chloritic schist soapstone carvings and 42 madanika bracket figures.'
+      },
+      {
+        category: '✦ Sacred Sites · Chitradurga',
+        question: 'What is Chitradurga Fort popularly known as in Kannada due to its seven concentric defensive walls?',
+        options: [
+          'Yelu Suttina Kote (The Seven-Ringed Citadel)',
+          'Nava Ratna Durga',
+          'Swarna Giri Kote',
+          'Tungabhadra Watchtower'
+        ],
+        correct: 0,
+        explanation: 'Chitradurga Fort is famous as Yelu Suttina Kote—the Seven-Ringed Citadel—renowned for its granitic ramparts, secret water reservoirs, and Onake Obavva’s heroism.'
+      },
+      {
+        category: '✦ Living Traditions · Channapatna',
+        question: 'Which natural wood is traditionally hand-turned and colored with vegetable dyes to craft Channapatna toys?',
+        options: [
+          'Wrightia tinctoria (Ivory Wood)',
+          'Black Basalt',
+          'Burmese Teak',
+          'Chloritic Schist'
+        ],
+        correct: 0,
+        explanation: 'Artisans in Channapatna ("Gombegala Ooru") turn Wrightia tinctoria (Ivory Wood) and finish each toy with safe vegetable dyes and shellac polish.'
+      },
+      {
+        category: '✦ Living Traditions · Mysore',
+        question: 'Which royal silk weaving institution produces GI-tagged Mysore Silk with pure silver and 24-karat gold zari?',
+        options: [
+          'KSIC Royal Looms',
+          'Vijayanagara Chitragar Guild',
+          'Bagalkot Tope Teni Looms',
+          'Bidar Silver Guild'
+        ],
+        correct: 0,
+        explanation: 'KSIC Royal Looms weave pure mulberry silk electroplated with 0.65% pure silver and 0.06% 24-karat gold zari thread.'
+      },
+      {
+        category: '✦ Living Traditions · Coastal Canara',
+        question: 'Which traditional all-night folk theatre of Coastal Karnataka features towering Muguta headgear and Chande drumming?',
+        options: [
+          'Yakshagana',
+          'Dollu Kunitha',
+          'Harikatha',
+          'Kamsale'
+        ],
+        correct: 0,
+        explanation: 'Yakshagana brings Mahabharata and Ramayana epics to life through all-night performances with vibrant makeup, Muguta crowns, and Chande percussion.'
+      },
+      {
+        category: '✦ Living Traditions · Bagalkot',
+        question: 'What is the signature interlocking red silk pallu joint technique famous on Ilkal handloom sarees?',
+        options: [
+          'Tope Teni',
+          'Gesso Gold Leaf',
+          'Bidri Inlay',
+          'Vesara Arch'
+        ],
+        correct: 0,
+        explanation: 'Ilkal sarees are renowned for the "Tope Teni" interlocking loop technique joining the cotton body to the red silk pallu, often paired with Kasuti embroidery.'
+      },
+      {
+        category: '✦ Royal Flavours · Dharwad',
+        question: 'What is the key dairy ingredient that gives GI-protected Dharwad Peda its rich caramelized flavor?',
+        options: [
+          'Dharwadi buffalo milk solids',
+          'Coconut cream',
+          'Ragi malt',
+          'Cashew paste'
+        ],
+        correct: 0,
+        explanation: 'Dharwad Peda is slow-roasted from caramelized milk solids of Dharwadi buffalo milk and dusted with fine castor sugar.'
+      },
+      {
+        category: '✦ Royal Flavours · Old Mysuru',
+        question: 'Which traditional steamed finger-millet dish is paired with herbal lentil broth (Bassaru) across rural Karnataka?',
+        options: [
+          'Ragi Mudde',
+          'Dharwad Peda',
+          'Neer Dosa',
+          'Chitranna'
+        ],
+        correct: 0,
+        explanation: 'Ragi Mudde (steamed finger-millet balls) served with steaming Bassaru or Upsaaru broth is a nutrient-rich staple of Old Mysuru and Hassan.'
+      },
+      {
+        category: '✦ Heritage Map · Hampi',
+        question: 'Along which sacred river did Harihara and Bukka establish the Vijayanagara imperial capital in 1336 CE?',
+        options: [
+          'Tungabhadra River',
+          'Sharavathi River',
+          'Malaprabha River',
+          'Netravati River'
+        ],
+        correct: 0,
+        explanation: 'The Vijayanagara Heartland flourished along the granite banks of the Tungabhadra River, preserving over 1,600 monuments across 41 square kilometers.'
+      },
+      {
+        category: '✦ Living Traditions · Kinhal',
+        question: 'Which Vijayanagara-era artisan guild lineage crafts Kinhal lacquered woodcraft using natural mineral pigments?',
+        options: [
+          'Chitragar artisans',
+          'Adil Shahi masons',
+          'Channapatna turners',
+          'Bidriware smiths'
+        ],
+        correct: 0,
+        explanation: 'Kinhal lacquered woodcraft is preserved by Chitragar descendants of the artists who carved royal thrones and murals in Hampi.'
       }
     ];
+
+    const QUESTIONS_PER_ROUND = 8;
+    let lastRoundQuestions = new Set();
+    let questions = [];
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function buildRoundQuestions() {
+      const unseen = shuffleArray(questionBank.filter((q) => !lastRoundQuestions.has(q.question)));
+      const seen = shuffleArray(questionBank.filter((q) => lastRoundQuestions.has(q.question)));
+      const picked = [...unseen, ...seen].slice(0, QUESTIONS_PER_ROUND);
+      lastRoundQuestions = new Set(picked.map((q) => q.question));
+
+      questions = picked.map((q) => {
+        const indexedOptions = q.options.map((text, idx) => ({
+          text,
+          isCorrect: idx === q.correct
+        }));
+        const shuffledOptions = shuffleArray(indexedOptions);
+        return {
+          category: q.category,
+          question: q.question,
+          options: shuffledOptions.map((o) => o.text),
+          correct: shuffledOptions.findIndex((o) => o.isCorrect),
+          explanation: q.explanation
+        };
+      });
+    }
+
+    buildRoundQuestions();
 
     const stepLabel = document.getElementById('quizStepLabel');
     const categoryPill = document.getElementById('quizCategoryPill');
@@ -3034,6 +3215,7 @@ function buildStoneChariotModel(group) {
     retakeBtn.addEventListener('click', () => {
       currentIdx = 0;
       score = 0;
+      buildRoundQuestions();
       renderQuestion();
     });
 
